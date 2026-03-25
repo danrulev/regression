@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Щебень гранитный фр. 5-20",
+    "category_id": 1,
+    "created_at": 0,
+    "updated_at": 0
+  },
+  {
+    "name": "Песок кварцевый",
+    "category_id": 1,
+    "created_at": 0,
+    "updated_at": 0
+  },
+  {
+    "name": "Минеральный порошок",
+    "category_id": 3,
+    "created_at": 0,
+    "updated_at": 0
+  },
+  {
+    "name": "Битум БНД 60/90",
+    "category_id": 2,
+    "created_at": 0,
+    "updated_at": 0
+  },
+  {
+    "name": "Битум БНД 90/130",
+    "category_id": 2,
+    "created_at": 0,
+    "updated_at": 0
+  },
+  {
+    "name": "Зола-унос",
+    "category_id": 4,
+    "created_at": 0,
+    "updated_at": 0
+  },
+  {
+    "name": "Хризотил",
+    "category_id": 4,
+    "created_at": 0,
+    "updated_at": 0
+  },
+  {
+    "name": "Сера гранулированная",
+    "category_id": 4,
+    "created_at": 0,
+    "updated_at": 0
+  },
+  {
+    "name": "Доменный шлак",
+    "category_id": 4,
+    "created_at": 0,
+    "updated_at": 0
+  }
+]
