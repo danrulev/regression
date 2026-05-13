@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-
 	"regression/pkg/valid"
+	"time"
 
 	"github.com/joho/godotenv"
 	"github.com/spf13/viper"
@@ -38,11 +38,21 @@ type LoggerConfig struct {
 	ErrorOutputPaths  []string `mapstructure:"error_output_paths"`
 }
 
+type ServerConfig struct {
+	Host           string        `mapstructure:"host" validate:"required"`
+	Port           string        `mapstructure:"port" validate:"required"`
+	ReadTimeout    time.Duration `mapstructure:"read_timeout" validate:"required"`
+	WriteTimeout   time.Duration `mapstructure:"write_timeout" validate:"required"`
+	IdleTimeout    time.Duration `mapstructure:"idle_timeout" validate:"required"`
+	MaxHeaderBytes int           `mapstructure:"max_header_bytes" validate:"required"`
+}
+
 // Config корневая структура конфигурации
 type Config struct {
 	App    AppConfig    `mapstructure:"app"`
 	DB     DBConfig     `mapstructure:"db"`
 	Logger LoggerConfig `mapstructure:"logger"`
+	Server ServerConfig `mapstructure:"server"`
 }
 
 // NewConfig загружает конфигурацию с приоритетами:

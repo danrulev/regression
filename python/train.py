@@ -122,7 +122,7 @@ def main():
     print(f"🎯 Targets: {len(target_order)}")
     print(f"💾 Saved: {args.output}")
     print("\n🔄 Next step: Run Go app in predict mode")
-    print(f"   $ go run cmd/regression/main.go predict")
+    print(f"   $ go run main.go predict")
     print("✨"*30 + "\n")
     
     return 0

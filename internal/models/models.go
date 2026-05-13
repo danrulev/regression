@@ -8,11 +8,12 @@ type Category struct {
 
 // Ingredient соответствует таблице ingredients
 type Ingredient struct {
-	ID         int64  `db:"id" json:"id"`
-	Name       string `db:"name" json:"name"`
-	CategoryID int64  `db:"category_id" json:"category_id"`
-	CreatedAt  int64  `db:"created_at" json:"created_at"` // Unix timestamp
-	UpdatedAt  int64  `db:"updated_at" json:"updated_at"` // Unix timestamp
+	ID         int64    `db:"id" json:"id"`
+	Name       string   `db:"name" json:"name"`
+	Density    *float64 `db:"density" json:"density"`
+	CategoryID int64    `db:"category_id" json:"category_id"`
+	CreatedAt  int64    `db:"created_at" json:"created_at"` // Unix timestamp
+	UpdatedAt  int64    `db:"updated_at" json:"updated_at"` // Unix timestamp
 }
 
 // TargetProperty соответствует таблице target_properties
@@ -85,6 +86,17 @@ type ExportFullSample struct {
 	Granulometric Granulometric                   `json:"granulometric"`
 	TestResults   []TestResult                    `json:"test_results"`
 	Coefficients  []IngredientActivityCoefficient `json:"coefficients"`
+}
+
+type PredictRequest struct {
+	Recipe        []RecipeRequest `json:"recipe"`
+	Granulometric Granulometric   `json:"granulometric"`
+}
+
+type RecipeRequest struct {
+	IngredientID int64    `db:"ingredient_id" json:"ingredient_id"`
+	Density      *float64 `db:"density" json:"density"` // Nullable (NULL если не указано)
+	MassKg       float64  `db:"mass_kg" json:"mass_kg"` // CHECK >= 0
 }
 
 type FlatSampleData struct {

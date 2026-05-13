@@ -1,10 +1,12 @@
 package service
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
 	"regression/internal/models"
+	"regression/internal/repository"
 )
 
 // PredictionModel структура загруженной модели
@@ -14,6 +16,8 @@ type PredictionModel struct {
 	FeatureOrder []string                      `json:"feature_order"`
 	TargetOrder  []string                      `json:"target_order"`
 	NormParams   map[string]NormParam          `json:"norm_params"`
+
+	repo *repository.Repository
 }
 
 // NormParam параметры нормализации
@@ -24,7 +28,7 @@ type NormParam struct {
 }
 
 // LoadPredictionModel загружает модель из JSON
-func LoadPredictionModel(filepath string) (*PredictionModel, error) {
+func LoadPredictionModel(filepath string, repo *repository.Repository) (*PredictionModel, error) {
 	data, err := os.ReadFile(filepath)
 	if err != nil {
 		return nil, fmt.Errorf("read model file: %w", err)
@@ -43,12 +47,28 @@ func LoadPredictionModel(filepath string) (*PredictionModel, error) {
 	fmt.Printf("🔍 DEBUG: Loaded %d norm params\n", len(model.NormParams))
 	fmt.Printf("🔍 DEBUG: Sample param (bitumen_mass): %+v\n", model.NormParams["bitumen_mass"])
 
+	model.repo = repo
+
 	return &model, nil
 }
 
 // Predict предсказывает свойства для образца
 // service/prediction.go
-func (m *PredictionModel) Predict(sample *models.ExportFullSample, debug bool) (map[string]float64, error) {
+func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest, debug bool) (map[string]float64, error) {
+	enrichedRecipe, err := enrichRecipe(ctx, m.repo, req.Recipe)
+	if err != nil {
+		return nil, err
+	}
+	sample := &models.ExportFullSample{
+		Sample: models.Sample{
+			ID:   -1, // признак "нового" образца
+			Name: "prediction_request",
+		},
+		Recipe:        enrichedRecipe,
+		Granulometric: req.Granulometric,
+		// TestResults и Coefficients не нужны для инференса
+	}
+
 	// 1. Извлекаем признаки
 	features, err := extractFeatures(sample)
 	if err != nil {
@@ -195,4 +215,54 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 	features["sieve_10000"] = sample.Granulometric.Sieve10000
 
 	return features, nil
+}
+
+// enrichRecipe подставляет CategoryID и плотность для каждого компонента
+func enrichRecipe(
+	ctx context.Context,
+	repo *repository.Repository,
+	requestRecipe []models.RecipeRequest,
+) ([]models.RecipeComposition, error) {
+	result := make([]models.RecipeComposition, 0, len(requestRecipe))
+
+	// Дефолтные плотности по категориям (если не указаны в БД/запросе)
+	// Значения усреднённые по справочнику материалов
+	defaultDensities := map[int64]float64{
+		1: 2.65, // aggregate: щебень/песок
+		2: 1.02, // binder: битум
+		3: 2.80, // filler: мин. порошок, цемент
+		4: 2.20, // modifier: зола, шлак, волокна
+		5: 1.00, // water
+	}
+
+	for _, reqItem := range requestRecipe {
+		// 1. Получаем ингредиент из БД для определения категории
+		ing, err := repo.GetIngredient(ctx, reqItem.IngredientID)
+		if err != nil {
+			return nil, fmt.Errorf("get ingredient %d: %w", reqItem.IngredientID, err)
+		}
+
+		// 2. Определяем плотность: приоритет → запрос → БД → дефолт по категории
+		density := reqItem.Density
+		if density == nil {
+			ingredient, err := repo.GetIngredient(ctx, reqItem.IngredientID)
+			if err != nil {
+				defaultVal := defaultDensities[ing.CategoryID]
+				density = &defaultVal
+			} else {
+				density = ingredient.Density
+			}
+		}
+
+		// 3. Формируем RecipeComposition с обязательным CategoryID
+		item := models.RecipeComposition{
+			IngredientID: reqItem.IngredientID,
+			CategoryID:   ing.CategoryID, // 🔑 критически важно для extractFeatures!
+			Density:      density,
+			MassKg:       reqItem.MassKg,
+		}
+		result = append(result, item)
+	}
+
+	return result, nil
 }

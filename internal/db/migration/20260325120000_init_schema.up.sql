@@ -16,6 +16,7 @@ INSERT OR IGNORE INTO categories (name) VALUES
 CREATE TABLE IF NOT EXISTS ingredients (
     id INTEGER PRIMARY KEY,  
     name TEXT NOT NULL UNIQUE,
+    density REAL NOT NULL,
     category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
     created_at INTEGER DEFAULT (strftime('%s', 'now')),
     updated_at INTEGER DEFAULT (strftime('%s', 'now'))

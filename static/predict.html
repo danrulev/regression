@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Прогноз свойств асфальтобетона</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #22c55e;
+      --error: #ef4444;
+      --warning: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+      grid-column: 1 / -1;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .form-row.single { grid-template-columns: 1fr; }
+    .recipe-item {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .recipe-item select { grid-column: 1 / 2; }
+    .recipe-item input { grid-column: 2 / 3; }
+    .recipe-item button {
+      grid-column: 3 / 4;
+      background: var(--error);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .recipe-item button:hover { background: #dc2626; }
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:disabled {
+      background: var(--text-muted);
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #64748b;
+      margin-top: 10px;
+    }
+    .btn-secondary:hover { background: #475569; }
+    .results {
+      display: grid;
+      gap: 16px;
+    }
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+      background: #f0f9ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+    }
+    .result-item.success {
+      background: #f0fdf4;
+      border-left-color: var(--success);
+    }
+    .result-label {
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .result-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .result-unit {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-left: 4px;
+    }
+    .error {
+      background: #fef2f2;
+      color: var(--error);
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 4px solid var(--error);
+      margin-bottom: 16px;
+      display: none;
+    }
+    .error.show { display: block; }
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      display: none;
+    }
+    .loading.show { display: block; }
+    .spinner {
+      width: 24px;
+      height: 24px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .granulometry-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .granulometry-grid { grid-template-columns: repeat(2, 1fr); }
+      .recipe-item { grid-template-columns: 1fr; }
+      .recipe-item select, .recipe-item input, .recipe-item button {
+        grid-column: 1 / -1;
+      }
+    }
+    .hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔬 Прогноз свойств асфальтобетона</h1>
+
+    <!-- Левая колонка: Форма ввода -->
+    <div class="card">
+      <h2>📋 Параметры смеси</h2>
+      
+      <div id="errorBox" class="error"></div>
+
+      <form id="predictForm">
+        <!-- Гранулометрия -->
+        <h3 style="margin: 20px 0 12px; font-size: 1.1rem;">Гранулометрический состав, %</h3>
+        <div class="granulometry-grid">
+          <div>
+            <label for="sieve_0071">Остаток на сите 0.071 мм</label>
+            <input type="number" id="sieve_0071" name="sieve_0071" step="0.1" min="0" max="100" required value="4.2">
+          </div>
+          <div>
+            <label for="sieve_0315">Остаток на сите 0.315 мм</label>
+            <input type="number" id="sieve_0315" name="sieve_0315" step="0.1" min="0" max="100" required value="12.5">
+          </div>
+          <div>
+            <label for="sieve_0630">Остаток на сите 0.63 мм</label>
+            <input type="number" id="sieve_0630" name="sieve_0630" step="0.1" min="0" max="100" required value="28.1">
+          </div>
+          <div>
+            <label for="sieve_2500">Остаток на сите 2.5 мм</label>
+            <input type="number" id="sieve_2500" name="sieve_2500" step="0.1" min="0" max="100" required value="65.3">
+          </div>
+          <div>
+            <label for="sieve_5000">Остаток на сите 5.0 мм</label>
+            <input type="number" id="sieve_5000" name="sieve_5000" step="0.1" min="0" max="100" required value="88.7">
+          </div>
+          <div>
+            <label for="sieve_10000">Остаток на сите 10.0 мм</label>
+            <input type="number" id="sieve_10000" name="sieve_10000" step="0.1" min="0" max="100" required value="98.2">
+          </div>
+        </div>
+
+        <!-- Рецепт -->
+        <h3 style="margin: 24px 0 12px; font-size: 1.1rem;">Состав смеси</h3>
+        <div id="recipeContainer">
+          <!-- Динамические строки добавляются здесь -->
+        </div>
+        <button type="button" id="addIngredientBtn" class="btn btn-secondary">+ Добавить компонент</button>
+
+        <button type="submit" id="predictBtn" class="btn" style="margin-top: 24px;">🚀 Рассчитать прогноз</button>
+      </form>
+    </div>
+
+    <!-- Правая колонка: Результаты -->
+    <div class="card">
+      <h2>📊 Результаты прогноза</h2>
+      
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <div>Выполняется расчёт...</div>
+      </div>
+
+      <div id="results" class="results" style="display: none;">
+        <div class="result-item success">
+          <span class="result-label">Прочность на сжатие</span>
+          <span>
+            <span id="strengthValue" class="result-value">—</span>
+            <span class="result-unit">МПа</span>
+          </span>
+        </div>
+        <div class="result-item success">
+          <span class="result-label">Плотность</span>
+          <span>
+            <span id="densityValue" class="result-value">—</span>
+            <span class="result-unit">г/см³</span>
+          </span>
+        </div>
+        <div class="result-item success">
+          <span class="result-label">Коэффициент водостойкости</span>
+          <span>
+            <span id="waterValue" class="result-value">—</span>
+            <span class="result-unit">доли ед.</span>
+          </span>
+        </div>
+      </div>
+
+      <div id="emptyState" style="text-align: center; padding: 40px; color: var(--text-muted);">
+        <div style="font-size: 3rem; margin-bottom: 12px;">🎯</div>
+        <div>Заполните параметры смеси и нажмите «Рассчитать прогноз»</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // === Глобальные переменные ===
+    let ingredients = [];
+    let recipeCounter = 0;
+
+    // === DOM элементы ===
+    const form = document.getElementById('predictForm');
+    const recipeContainer = document.getElementById('recipeContainer');
+    const addBtn = document.getElementById('addIngredientBtn');
+    const predictBtn = document.getElementById('predictBtn');
+    const errorBox = document.getElementById('errorBox');
+    const loading = document.getElementById('loading');
+    const results = document.getElementById('results');
+    const emptyState = document.getElementById('emptyState');
+
+    // === Инициализация ===
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadIngredients();
+      addIngredientRow(); // Добавить первую строку по умолчанию
+      setupEventListeners();
+    });
+
+    // === Загрузка ингредиентов с сервера ===
+    async function loadIngredients() {
+      try {
+        const res = await fetch('/ingredients');
+        if (!res.ok) throw new Error('Failed to load ingredients');
+        ingredients = await res.json();
+        console.log('Loaded ingredients:', ingredients.length);
+      } catch (err) {
+        showError('Не удалось загрузить список ингредиентов. Проверьте подключение к серверу.');
+        console.error(err);
+        // Fallback: пустой список
+        ingredients = [];
+      }
+    }
+
+    // === Обработчики событий ===
+    function setupEventListeners() {
+      addBtn.addEventListener('click', () => addIngredientRow());
+      form.addEventListener('submit', handlePredict);
+    }
+
+    // === Добавление строки рецепта ===
+    function addIngredientRow(ingredientId = null, mass = '') {
+      const rowId = `recipe_${recipeCounter++}`;
+      
+      const row = document.createElement('div');
+      row.className = 'recipe-item';
+      row.dataset.rowId = rowId;
+      
+      row.innerHTML = `
+        <select name="ingredient_id" required>
+          <option value="">Выберите ингредиент</option>
+          ${ingredients.map(ing => 
+            `<option value="${ing.id}" ${ing.id === ingredientId ? 'selected' : ''}>${escapeHtml(ing.name)}</option>`
+          ).join('')}
+        </select>
+        <input type="number" name="mass_kg" placeholder="Масса, кг" step="0.1" min="0" required value="${mass}">
+        <button type="button" class="remove-btn">✕</button>
+      `;
+      
+      recipeContainer.appendChild(row);
+      
+      // Обработчик удаления
+      row.querySelector('.remove-btn').addEventListener('click', () => {
+        row.remove();
+      });
+    }
+
+    // === Обработка отправки формы ===
+    async function handlePredict(e) {
+      e.preventDefault();
+      hideError();
+      
+      // Сбор данных формы
+      const formData = new FormData(form);
+      
+      // Гранулометрия
+      const granulometric = {
+        sieve_0071: parseFloat(formData.get('sieve_0071')),
+        sieve_0315: parseFloat(formData.get('sieve_0315')),
+        sieve_0630: parseFloat(formData.get('sieve_0630')),
+        sieve_2500: parseFloat(formData.get('sieve_2500')),
+        sieve_5000: parseFloat(formData.get('sieve_5000')),
+        sieve_10000: parseFloat(formData.get('sieve_10000')),
+      };
+      
+      // Рецепт
+      const recipeItems = document.querySelectorAll('.recipe-item');
+      const recipe = [];
+      
+      for (const item of recipeItems) {
+        const ingredientId = parseInt(item.querySelector('[name="ingredient_id"]').value);
+        const massKg = parseFloat(item.querySelector('[name="mass_kg"]').value);
+        
+        if (!ingredientId || isNaN(massKg) || massKg <= 0) {
+          showError('Проверьте заполнение всех компонентов рецепта');
+          return;
+        }
+        
+        recipe.push({
+          ingredient_id: ingredientId,
+          mass_kg: massKg
+        });
+      }
+      
+      if (recipe.length === 0) {
+        showError('Добавьте хотя бы один компонент в рецепт');
+        return;
+      }
+      
+      // Подготовка запроса
+      const payload = {
+        recipe,
+        granulometric
+      };
+      
+      // UI: показ загрузки
+      setLoading(true);
+      
+      try {
+        const res = await fetch('/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.error || `HTTP ${res.status}`);
+        }
+        
+        const data = await res.json();
+        displayResults(data.predictions);
+        
+      } catch (err) {
+        console.error('Prediction error:', err);
+        showError(`Ошибка прогноза: ${err.message}`);
+        results.style.display = 'none';
+        emptyState.style.display = 'block';
+        
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    // === Отображение результатов ===
+    function displayResults(predictions) {
+      // Обновляем значения
+      document.getElementById('strengthValue').textContent = 
+        predictions.strength_mpa?.toFixed(2) || '—';
+      document.getElementById('densityValue').textContent = 
+        predictions.density_gcm3?.toFixed(3) || '—';
+      document.getElementById('waterValue').textContent = 
+        predictions.water_resistance?.toFixed(3) || '—';
+      
+      // Показываем результаты
+      emptyState.style.display = 'none';
+      results.style.display = 'grid';
+    }
+
+    // === Управление состоянием UI ===
+    function setLoading(isLoading) {
+      predictBtn.disabled = isLoading;
+      addBtn.disabled = isLoading;
+      loading.classList.toggle('show', isLoading);
+      
+      if (!isLoading) {
+        // Разблокировать поля формы
+        form.querySelectorAll('input, select').forEach(el => {
+          el.disabled = false;
+        });
+      }
+    }
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.classList.add('show');
+    }
+
+    function hideError() {
+      errorBox.classList.remove('show');
+    }
+
+    // === Утилита: экранирование HTML ===
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

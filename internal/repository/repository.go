@@ -249,7 +249,7 @@ func (r *Repository) GetIngredientsByCategory(ctx context.Context, categoryID in
 
 // GetIngredient возвращает ингредиент по ID
 func (r *Repository) GetIngredient(ctx context.Context, ingredientID int64) (*models.Ingredient, error) {
-	query := `SELECT id, name, category_id, created_at, updated_at FROM ingredients WHERE id = ?`
+	query := `SELECT id, name, density, category_id, created_at, updated_at FROM ingredients WHERE id = ?`
 	var ingredient models.Ingredient
 	err := r.db.GetContext(ctx, &ingredient, query, ingredientID)
 	if err != nil {
@@ -263,7 +263,7 @@ func (r *Repository) GetIngredient(ctx context.Context, ingredientID int64) (*mo
 
 // GetIngredientByName возвращает ингредиент по имени (регистронезависимый поиск)
 func (r *Repository) GetIngredientByName(ctx context.Context, ingredientName string) (*models.Ingredient, error) {
-	query := `SELECT id, name, category_id, created_at, updated_at FROM ingredients WHERE LOWER(name) = LOWER(?)`
+	query := `SELECT id, name, density, category_id, created_at, updated_at FROM ingredients WHERE LOWER(name) = LOWER(?)`
 	var ingredient models.Ingredient
 	err := r.db.GetContext(ctx, &ingredient, query, ingredientName)
 	if err != nil {
@@ -378,9 +378,9 @@ func (r *Repository) GetActivityCoefficient(ctx context.Context, ingredientID, t
 
 func (r Repository) CreateIngredient(ctx context.Context, ingredient models.Ingredient) (int64, error) {
 	query := `
-		INSERT INTO ingredients (name, category_id, created_at, updated_at) VALUES (?, ?, ?, ?)
+		INSERT INTO ingredients (name, density, category_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?)
 	`
-	res, err := r.db.ExecContext(ctx, query, ingredient.Name, ingredient.CategoryID, time.Now().Unix(), time.Now().Unix())
+	res, err := r.db.ExecContext(ctx, query, ingredient.Name, ingredient.Density, ingredient.CategoryID, time.Now().Unix(), time.Now().Unix())
 	if err != nil {
 		return 0, fmt.Errorf("create ingredient: %w", err)
 	}

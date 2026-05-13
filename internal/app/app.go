@@ -5,12 +5,17 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"os/signal"
 	"path/filepath"
 	"regression/internal/config"
 	"regression/internal/db"
+	"regression/internal/handler"
 	"regression/internal/repository"
+	"regression/internal/server"
 	"regression/internal/service"
 	"regression/pkg/logger"
+	"syscall"
+	"time"
 
 	"github.com/jmoiron/sqlx"
 	"go.uber.org/zap"
@@ -49,7 +54,7 @@ func Run() {
 
 	logInstance, err := logger.New(cfg.Logger)
 	if err != nil {
-		log.Fatalf("failed to init logger: %w", err)
+		log.Fatalf("failed to init logger: %v", err)
 		return
 	}
 
@@ -87,7 +92,6 @@ func runPrepareMode(
 	repo *repository.Repository,
 	log *zap.Logger,
 ) {
-
 	svc := service.NewNormalizationService(repo)
 
 	// Создаём директорию экспорта
@@ -121,7 +125,7 @@ func runPredictMode(
 	log *zap.Logger,
 ) {
 	// 1. Загружаем обученную модель
-	model, err := service.LoadPredictionModel(filepath.Join(cfg.DB.ExportDir, "model_coeffs.json"))
+	model, err := service.LoadPredictionModel(filepath.Join(cfg.DB.ExportDir, "model_coeffs.json"), repo)
 	if err != nil {
 		log.Fatal("load model failed", zap.Error(err))
 	}
@@ -130,39 +134,31 @@ func runPredictMode(
 		zap.Strings("targets", model.TargetOrder),
 	)
 
-	// 2. Загружаем образец для прогноза (пример: последний валидный)
-	// В реальности: получать образец из HTTP-запроса / CLI-аргументов / файла
-	sample, err := repo.GetFullSample(ctx, 2) // ← заменить на реальную логику выбора
-	if err != nil {
-		log.Fatal("load sample for prediction", zap.Error(err))
-	}
+	ingredients := service.NewIngredientsService(repo)
 
-	debug := false
-	for _, arg := range os.Args {
-		if arg == "--debug" {
-			debug = true
-			break
+	hand := handler.NewHandler(model, ingredients, log)
+
+	srv := server.NewServer(cfg.Server, hand.Init())
+
+	log.Info("Starting server", zap.String("address", cfg.Server.Host+":"+cfg.Server.Port))
+	go func() {
+		if err := srv.Start(); err != nil {
+			log.Fatal("server stopped", zap.Error(err))
 		}
-	}
+	}()
 
-	// 3. Делаем прогноз
-	predictions, err := model.Predict(sample, debug)
+	log.Info("server started")
+
+	signalChan := make(chan os.Signal, 1)
+	signal.Notify(signalChan, syscall.SIGINT, syscall.SIGTERM)
+	<-signalChan
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+
+	err = srv.Shutdown(ctx)
 	if err != nil {
-		log.Fatal("prediction failed", zap.Error(err))
-	}
-
-	// 4. Выводим результат
-	log.Info("✓ Prediction completed",
-		zap.Int64("sample_id", sample.Sample.ID),
-	)
-
-	fmt.Println("\n🔮 Prediction results:")
-	for _, target := range model.TargetOrder {
-		fmt.Printf("   %s: %.4f %s\n",
-			target,
-			predictions[target],
-			getTargetUnit(target), // вспомогательная функция
-		)
+		log.Fatal("server shutdown failed", zap.Error(err))
 	}
 }
 
@@ -216,4 +212,5 @@ func runSeedMode(ctx context.Context,
 	if err := db.Seed(ctx, cfg.DB.DataDir, repo); err != nil {
 		log.Warn("seed error", zap.Error(err))
 	}
+	log.Info("Seed complete. Next step is to run the PREPARE mode")
 }

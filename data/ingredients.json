@@ -1,56 +1,33 @@
 [
-  {
-    "name": "Щебень гранитный фр. 5-20",
-    "category_id": 1,
-    "created_at": 0,
-    "updated_at": 0
-  },
-  {
-    "name": "Песок кварцевый",
-    "category_id": 1,
-    "created_at": 0,
-    "updated_at": 0
-  },
-  {
-    "name": "Минеральный порошок",
-    "category_id": 3,
-    "created_at": 0,
-    "updated_at": 0
-  },
-  {
-    "name": "Битум БНД 60/90",
-    "category_id": 2,
-    "created_at": 0,
-    "updated_at": 0
-  },
-  {
-    "name": "Битум БНД 90/130",
-    "category_id": 2,
-    "created_at": 0,
-    "updated_at": 0
-  },
-  {
-    "name": "Зола-унос",
-    "category_id": 4,
-    "created_at": 0,
-    "updated_at": 0
-  },
-  {
-    "name": "Хризотил",
-    "category_id": 4,
-    "created_at": 0,
-    "updated_at": 0
-  },
-  {
-    "name": "Сера гранулированная",
-    "category_id": 4,
-    "created_at": 0,
-    "updated_at": 0
-  },
-  {
-    "name": "Доменный шлак",
-    "category_id": 4,
-    "created_at": 0,
-    "updated_at": 0
-  }
+  { "name": "Щебень гранитный фр. 5-20", "category_id": 1, "density": 2.70, "created_at": 0, "updated_at": 0 },
+  { "name": "Щебень известняковый фр. 5-20", "category_id": 1, "density": 2.60, "created_at": 0, "updated_at": 0 },
+  { "name": "Щебень гравийный фр. 5-20", "category_id": 1, "density": 2.65, "created_at": 0, "updated_at": 0 },
+  { "name": "Песок кварцевый", "category_id": 1, "density": 2.65, "created_at": 0, "updated_at": 0 },
+  { "name": "Песок речной", "category_id": 1, "density": 2.63, "created_at": 0, "updated_at": 0 },
+  { "name": "Песок морской", "category_id": 1, "density": 2.64, "created_at": 0, "updated_at": 0 },
+  { "name": "Отсев дробления", "category_id": 1, "density": 2.68, "created_at": 0, "updated_at": 0 },
+  { "name": "Шлаковый песок", "category_id": 1, "density": 2.45, "created_at": 0, "updated_at": 0 },
+  
+  { "name": "Битум БНД 60/90", "category_id": 2, "density": 1.02, "created_at": 0, "updated_at": 0 },
+  { "name": "Битум БНД 90/130", "category_id": 2, "density": 1.01, "created_at": 0, "updated_at": 0 },
+  { "name": "Битум ПБВ 60", "category_id": 2, "density": 1.03, "created_at": 0, "updated_at": 0 },
+  { "name": "Битумная эмульсия ЭБК-1", "category_id": 2, "density": 1.05, "created_at": 0, "updated_at": 0 },
+  
+  { "name": "Минеральный порошок", "category_id": 3, "density": 2.80, "created_at": 0, "updated_at": 0 },
+  { "name": "Цемент портландский ЦЕМ I 42.5Н", "category_id": 3, "density": 3.15, "created_at": 0, "updated_at": 0 },
+  { "name": "Известь гидратная", "category_id": 3, "density": 2.24, "created_at": 0, "updated_at": 0 },
+  { "name": "Микрокремнезем", "category_id": 3, "density": 2.20, "created_at": 0, "updated_at": 0 },
+  { "name": "Метакаолин", "category_id": 3, "density": 2.50, "created_at": 0, "updated_at": 0 },
+  { "name": "Зола-унос", "category_id": 3, "density": 2.20, "created_at": 0, "updated_at": 0 },
+  
+  { "name": "Сера гранулированная", "category_id": 4, "density": 2.07, "created_at": 0, "updated_at": 0 },
+  { "name": "Хризотил", "category_id": 4, "density": 2.50, "created_at": 0, "updated_at": 0 },
+  { "name": "Доменный шлак", "category_id": 4, "density": 2.40, "created_at": 0, "updated_at": 0 },
+  { "name": "Базальтовое волокно", "category_id": 4, "density": 2.65, "created_at": 0, "updated_at": 0 },
+  { "name": "Полипропиленовое волокно", "category_id": 4, "density": 0.91, "created_at": 0, "updated_at": 0 },
+  { "name": "Резиновая крошка фр. 0-2 мм", "category_id": 4, "density": 1.15, "created_at": 0, "updated_at": 0 },
+  { "name": "ПЭТ-крошка фр. 0-3 мм", "category_id": 4, "density": 1.38, "created_at": 0, "updated_at": 0 },
+  { "name": "Латекс СКС-65ГП", "category_id": 4, "density": 1.05, "created_at": 0, "updated_at": 0 },
+  
+  { "name": "Вода техническая", "category_id": 5, "density": 1.00, "created_at": 0, "updated_at": 0 }
 ]
