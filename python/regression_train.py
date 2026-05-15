@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-train.py — Обучение модели регрессии для прогноза свойств асфальтобетона.
+regression_train.py — Обучение модели регрессии для прогноза свойств асфальтобетона.
 
 Использование:
-    python train.py
-    python train.py --alpha 2.0
-    python train.py --no-validate
+    python regression_train.py
+    python regression_train.py --alpha 2.0
+    python regression_train.py --no-validate
 """
 
 import argparse
@@ -17,18 +17,17 @@ import pandas as pd
 import numpy as np
 from sklearn.linear_model import Ridge
 from sklearn.multioutput import MultiOutputRegressor
+from sklearn.metrics import mean_squared_error
+from sklearn.model_selection import cross_val_predict
 
 # 🔧 АВТОМАТИЧЕСКОЕ ОПРЕДЕЛЕНИЕ ПУТЕЙ
-# Вычисляем пути относительно расположения этого скрипта
 SCRIPT_DIR = Path(__file__).parent.absolute()
 PROJECT_ROOT = SCRIPT_DIR.parent
 
-# Пути по умолчанию
 DEFAULT_INPUT = PROJECT_ROOT / 'export' / 'training_data.csv'
 DEFAULT_PARAMS = PROJECT_ROOT / 'export' / 'norm_params.json'
 DEFAULT_OUTPUT = PROJECT_ROOT / 'export' / 'model_coeffs.json'
 
-# Добавляем utils в path для импортов
 sys.path.insert(0, str(SCRIPT_DIR))
 
 from utils.data_loader import load_training_data
@@ -69,14 +68,12 @@ def main():
         print("\n💡 Solution: Run 'go run ./cmd/main.go prepare' first to export data")
         return 1
     
-    # Проверка на малое количество данных
     if len(X) < 30:
         print(f"⚠️  Warning: Only {len(X)} samples. Results may be unstable.")
         print("   Consider collecting more data or increasing regularization.")
     
     # 2. Создание модели
     print(f"\n🔧 Creating Ridge model (alpha={args.alpha})...")
-    # MultiOutputRegressor позволяет предсказывать несколько таргетов одновременно
     base_model = Ridge(alpha=args.alpha, random_state=42, fit_intercept=True)
     model = MultiOutputRegressor(base_model)
     
@@ -86,11 +83,28 @@ def main():
     print("   ✓ Training complete")
     
     # 4. Валидация (кросс-валидация)
+        # 4. Валидация (кросс-валидация)
     if not args.no_validate:
         print("\n🔍 Running cross-validation...")
         cv_results = evaluate_model_cv(model, X, y, target_order, n_splits=5)
         print_validation_report(cv_results)
         
+        # 📏 Расчет и вывод RMSE по кросс-валидации
+        print("\n📏 RMSE (Cross-Validation):")
+        
+        # Получаем предсказания через кросс-валидацию
+        y_pred_cv = cross_val_predict(model, X, y, cv=5)
+        
+        # Преобразуем в numpy массивы для корректной индексации
+        y_np = y.values if hasattr(y, 'values') else np.array(y)
+        y_pred_np = y_pred_cv.values if hasattr(y_pred_cv, 'values') else np.array(y_pred_cv)
+
+        for i, target in enumerate(target_order):
+            # Вычисляем MSE и берем корень вручную для совместимости со всеми версиями sklearn
+            mse = mean_squared_error(y_np[:, i], y_pred_np[:, i])
+            rmse = np.sqrt(mse)
+            print(f"   {target}: {rmse:.4f}")
+            
         # Предупреждение если качество низкое
         for target, metrics in cv_results.items():
             if metrics['r2'] < 0.5:
@@ -101,8 +115,6 @@ def main():
     
     # 5. Экспорт модели для Go
     print(f"\n💾 Exporting model to {args.output}...")
-    
-    # Создаём директорию если нет
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     
     export_data = export_model_for_go(

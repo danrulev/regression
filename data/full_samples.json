@@ -2405,5 +2405,553 @@
       { "target_property": "density", "property_value": 2.41 },
       { "target_property": "water_resistance", "property_value": 0.92 }
     ]
+  },
+  {
+    "sample": { "name": "sample_131", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 5.2, "sieve_0315": 13.7, "sieve_0630": 28.9,
+      "sieve_2500": 66.9, "sieve_5000": 90.6, "sieve_10000": 99.0
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.71, "mass_kg": 1094.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 460.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 93.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 69.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.4 },
+      { "target_property": "density", "property_value": 2.41 },
+      { "target_property": "water_resistance", "property_value": 0.91 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_132", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 3.9, "sieve_0315": 11.3, "sieve_0630": 25.3,
+      "sieve_2500": 62.0, "sieve_5000": 87.1, "sieve_10000": 97.9
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень известняковый фр. 5-20", "density": 2.61, "mass_kg": 1157.0 },
+      { "ingredient_name": "Песок речной", "density": 2.63, "mass_kg": 426.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 84.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 64.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.7 },
+      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "water_resistance", "property_value": 0.90 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_133", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 7.1, "sieve_0315": 17.3, "sieve_0630": 34.2,
+      "sieve_2500": 72.5, "sieve_5000": 94.5, "sieve_10000": 99.7
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.70, "mass_kg": 1012.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.64, "mass_kg": 528.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 111.0 },
+      { "ingredient_name": "Битум БНД 90/130", "density": 1.01, "mass_kg": 77.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 2.7 },
+      { "target_property": "density", "property_value": 2.37 },
+      { "target_property": "water_resistance", "property_value": 0.92 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_134", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 3.6, "sieve_0315": 10.5, "sieve_0630": 23.8,
+      "sieve_2500": 60.1, "sieve_5000": 85.4, "sieve_10000": 97.4
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.73, "mass_kg": 1195.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.66, "mass_kg": 399.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 78.0 },
+      { "ingredient_name": "Битум ПБВ 60", "density": 1.03, "mass_kg": 67.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 4.2 },
+      { "target_property": "density", "property_value": 2.45 },
+      { "target_property": "water_resistance", "property_value": 0.94 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_135", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 5.6, "sieve_0315": 14.4, "sieve_0630": 29.9,
+      "sieve_2500": 68.2, "sieve_5000": 91.5, "sieve_10000": 99.2
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гравийный фр. 5-20", "density": 2.66, "mass_kg": 1078.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 472.0 },
+      { "ingredient_name": "Зола-унос", "density": 2.20, "mass_kg": 31.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 92.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 69.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.5 },
+      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "water_resistance", "property_value": 0.92 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_136", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 4.9, "sieve_0315": 13.0, "sieve_0630": 28.0,
+      "sieve_2500": 65.3, "sieve_5000": 89.5, "sieve_10000": 98.7
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.72, "mass_kg": 1107.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 448.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 91.0 },
+      { "ingredient_name": "Известь гидратная", "density": 2.24, "mass_kg": 22.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 67.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.8 },
+      { "target_property": "density", "property_value": 2.42 },
+      { "target_property": "water_resistance", "property_value": 0.93 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_137", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 7.5, "sieve_0315": 18.2, "sieve_0630": 35.6,
+      "sieve_2500": 74.1, "sieve_5000": 95.5, "sieve_10000": 99.8
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.69, "mass_kg": 985.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 552.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 115.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 78.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 2.6 },
+      { "target_property": "density", "property_value": 2.36 },
+      { "target_property": "water_resistance", "property_value": 0.91 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_138", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 3.3, "sieve_0315": 9.8, "sieve_0630": 22.5,
+      "sieve_2500": 58.7, "sieve_5000": 84.1, "sieve_10000": 97.0
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.74, "mass_kg": 1220.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.66, "mass_kg": 376.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 73.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 58.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 4.0 },
+      { "target_property": "density", "property_value": 2.46 },
+      { "target_property": "water_resistance", "property_value": 0.89 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_139", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 5.8, "sieve_0315": 14.7, "sieve_0630": 30.8,
+      "sieve_2500": 69.5, "sieve_5000": 92.5, "sieve_10000": 99.4
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.71, "mass_kg": 1065.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.64, "mass_kg": 479.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 98.0 },
+      { "ingredient_name": "Базальтовое волокно", "density": 2.65, "mass_kg": 3.2 },
+      { "ingredient_name": "Битум ПБВ 60", "density": 1.03, "mass_kg": 72.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 4.4 },
+      { "target_property": "density", "property_value": 2.42 },
+      { "target_property": "water_resistance", "property_value": 0.95 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_140", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 4.5, "sieve_0315": 12.2, "sieve_0630": 27.0,
+      "sieve_2500": 63.7, "sieve_5000": 88.3, "sieve_10000": 98.3
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень известняковый фр. 5-20", "density": 2.62, "mass_kg": 1138.0 },
+      { "ingredient_name": "Песок речной", "density": 2.63, "mass_kg": 439.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 86.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 66.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.6 },
+      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "water_resistance", "property_value": 0.91 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_141", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 6.4, "sieve_0315": 15.5, "sieve_0630": 32.2,
+      "sieve_2500": 70.5, "sieve_5000": 93.2, "sieve_10000": 99.5
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.70, "mass_kg": 1044.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 494.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 103.0 },
+      { "ingredient_name": "Битум БНД 90/130", "density": 1.01, "mass_kg": 75.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 2.9 },
+      { "target_property": "density", "property_value": 2.39 },
+      { "target_property": "water_resistance", "property_value": 0.92 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_142", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 5.1, "sieve_0315": 13.5, "sieve_0630": 28.6,
+      "sieve_2500": 66.4, "sieve_5000": 90.2, "sieve_10000": 98.9
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.72, "mass_kg": 1098.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 455.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 94.0 },
+      { "ingredient_name": "Резиновая крошка фр. 0-2 мм", "density": 1.15, "mass_kg": 18.0 },
+      { "ingredient_name": "Битум ПБВ 60", "density": 1.03, "mass_kg": 70.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.9 },
+      { "target_property": "density", "property_value": 2.39 },
+      { "target_property": "water_resistance", "property_value": 0.93 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_143", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 3.1, "sieve_0315": 9.3, "sieve_0630": 21.4,
+      "sieve_2500": 57.5, "sieve_5000": 83.0, "sieve_10000": 96.6
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.74, "mass_kg": 1232.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.66, "mass_kg": 362.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 69.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 56.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 4.1 },
+      { "target_property": "density", "property_value": 2.47 },
+      { "target_property": "water_resistance", "property_value": 0.88 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_144", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 5.7, "sieve_0315": 14.6, "sieve_0630": 30.2,
+      "sieve_2500": 68.5, "sieve_5000": 91.8, "sieve_10000": 99.3
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гравийный фр. 5-20", "density": 2.66, "mass_kg": 1073.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 474.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 96.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 69.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.4 },
+      { "target_property": "density", "property_value": 2.41 },
+      { "target_property": "water_resistance", "property_value": 0.92 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_145", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 4.3, "sieve_0315": 11.9, "sieve_0630": 26.2,
+      "sieve_2500": 62.9, "sieve_5000": 87.9, "sieve_10000": 98.2
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.73, "mass_kg": 1162.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 426.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 84.0 },
+      { "ingredient_name": "Метакаолин", "density": 2.50, "mass_kg": 28.0 },
+      { "ingredient_name": "Битум ПБВ 60", "density": 1.03, "mass_kg": 67.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 4.0 },
+      { "target_property": "density", "property_value": 2.43 },
+      { "target_property": "water_resistance", "property_value": 0.94 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_146", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 6.6, "sieve_0315": 16.1, "sieve_0630": 33.0,
+      "sieve_2500": 71.4, "sieve_5000": 93.9, "sieve_10000": 99.6
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.70, "mass_kg": 1035.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.64, "mass_kg": 503.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 106.0 },
+      { "ingredient_name": "Битум БНД 90/130", "density": 1.01, "mass_kg": 76.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 2.8 },
+      { "target_property": "density", "property_value": 2.38 },
+      { "target_property": "water_resistance", "property_value": 0.91 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_147", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 4.8, "sieve_0315": 12.9, "sieve_0630": 27.7,
+      "sieve_2500": 64.7, "sieve_5000": 89.0, "sieve_10000": 98.6
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень известняковый фр. 5-20", "density": 2.61, "mass_kg": 1122.0 },
+      { "ingredient_name": "Песок речной", "density": 2.63, "mass_kg": 447.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 90.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 67.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.5 },
+      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "water_resistance", "property_value": 0.91 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_148", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 6.0, "sieve_0315": 15.0, "sieve_0630": 31.2,
+      "sieve_2500": 69.8, "sieve_5000": 92.4, "sieve_10000": 99.4
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.71, "mass_kg": 1060.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.64, "mass_kg": 485.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 100.0 },
+      { "ingredient_name": "Полипропиленовое волокно", "density": 0.91, "mass_kg": 2.6 },
+      { "ingredient_name": "Битум ПБВ 60", "density": 1.03, "mass_kg": 72.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 4.3 },
+      { "target_property": "density", "property_value": 2.42 },
+      { "target_property": "water_resistance", "property_value": 0.95 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_149", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 4.1, "sieve_0315": 11.4, "sieve_0630": 25.4,
+      "sieve_2500": 62.1, "sieve_5000": 87.1, "sieve_10000": 97.9
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.73, "mass_kg": 1175.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.66, "mass_kg": 402.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 80.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 61.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.9 },
+      { "target_property": "density", "property_value": 2.45 },
+      { "target_property": "water_resistance", "property_value": 0.90 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_150", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 5.5, "sieve_0315": 14.2, "sieve_0630": 29.6,
+      "sieve_2500": 67.6, "sieve_5000": 91.2, "sieve_10000": 99.2
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.71, "mass_kg": 1087.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 465.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 95.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 70.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.3 },
+      { "target_property": "density", "property_value": 2.41 },
+      { "target_property": "water_resistance", "property_value": 0.92 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_151", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 3.7, "sieve_0315": 10.6, "sieve_0630": 23.9,
+      "sieve_2500": 60.2, "sieve_5000": 85.5, "sieve_10000": 97.4
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.74, "mass_kg": 1196.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.66, "mass_kg": 392.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 78.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 60.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 4.0 },
+      { "target_property": "density", "property_value": 2.46 },
+      { "target_property": "water_resistance", "property_value": 0.89 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_152", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 6.2, "sieve_0315": 15.3, "sieve_0630": 31.9,
+      "sieve_2500": 70.3, "sieve_5000": 93.1, "sieve_10000": 99.5
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гравийный фр. 5-20", "density": 2.66, "mass_kg": 1062.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 486.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 102.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 73.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.1 },
+      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "water_resistance", "property_value": 0.92 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_153", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 4.6, "sieve_0315": 12.5, "sieve_0630": 27.3,
+      "sieve_2500": 64.0, "sieve_5000": 88.6, "sieve_10000": 98.5
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень известняковый фр. 5-20", "density": 2.62, "mass_kg": 1133.0 },
+      { "ingredient_name": "Песок речной", "density": 2.63, "mass_kg": 442.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 88.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 66.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.6 },
+      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "water_resistance", "property_value": 0.91 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_154", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 5.9, "sieve_0315": 14.9, "sieve_0630": 31.1,
+      "sieve_2500": 69.3, "sieve_5000": 92.2, "sieve_10000": 99.3
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.71, "mass_kg": 1069.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.64, "mass_kg": 478.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 99.0 },
+      { "ingredient_name": "Известь гидратная", "density": 2.24, "mass_kg": 20.0 },
+      { "ingredient_name": "Битум ПБВ 60", "density": 1.03, "mass_kg": 71.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 4.2 },
+      { "target_property": "density", "property_value": 2.42 },
+      { "target_property": "water_resistance", "property_value": 0.94 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_155", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 3.9, "sieve_0315": 11.0, "sieve_0630": 24.6,
+      "sieve_2500": 60.9, "sieve_5000": 86.2, "sieve_10000": 97.7
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.73, "mass_kg": 1182.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.66, "mass_kg": 406.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 81.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 61.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.9 },
+      { "target_property": "density", "property_value": 2.45 },
+      { "target_property": "water_resistance", "property_value": 0.90 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_156", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 7.2, "sieve_0315": 17.6, "sieve_0630": 34.5,
+      "sieve_2500": 72.8, "sieve_5000": 94.7, "sieve_10000": 99.7
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.69, "mass_kg": 1005.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 535.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 112.0 },
+      { "ingredient_name": "Битум БНД 90/130", "density": 1.01, "mass_kg": 76.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 2.7 },
+      { "target_property": "density", "property_value": 2.37 },
+      { "target_property": "water_resistance", "property_value": 0.92 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_157", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 5.2, "sieve_0315": 13.8, "sieve_0630": 28.7,
+      "sieve_2500": 66.7, "sieve_5000": 90.5, "sieve_10000": 99.0
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.72, "mass_kg": 1094.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 459.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 93.0 },
+      { "ingredient_name": "Зола-унос", "density": 2.20, "mass_kg": 30.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 68.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.5 },
+      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "water_resistance", "property_value": 0.92 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_158", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 4.4, "sieve_0315": 12.1, "sieve_0630": 26.6,
+      "sieve_2500": 63.4, "sieve_5000": 88.1, "sieve_10000": 98.2
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень известняковый фр. 5-20", "density": 2.61, "mass_kg": 1148.0 },
+      { "ingredient_name": "Песок речной", "density": 2.63, "mass_kg": 432.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 85.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 65.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.7 },
+      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "water_resistance", "property_value": 0.90 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_159", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 6.5, "sieve_0315": 15.8, "sieve_0630": 32.6,
+      "sieve_2500": 70.9, "sieve_5000": 93.6, "sieve_10000": 99.6
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.70, "mass_kg": 1038.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.64, "mass_kg": 499.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 104.0 },
+      { "ingredient_name": "Битум ПБВ 60", "density": 1.03, "mass_kg": 74.5 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.2 },
+      { "target_property": "density", "property_value": 2.39 },
+      { "target_property": "water_resistance", "property_value": 0.93 }
+    ]
+  },
+  {
+    "sample": { "name": "sample_160", "is_valid_for_training": 1 },
+    "granulometric": {
+      "sieve_0071": 5.0, "sieve_0315": 13.4, "sieve_0630": 28.3,
+      "sieve_2500": 65.9, "sieve_5000": 90.0, "sieve_10000": 98.8
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 5-20", "density": 2.72, "mass_kg": 1101.0 },
+      { "ingredient_name": "Песок кварцевый", "density": 2.65, "mass_kg": 456.0 },
+      { "ingredient_name": "Минеральный порошок", "density": 2.80, "mass_kg": 92.0 },
+      { "ingredient_name": "Битум БНД 60/90", "density": 1.02, "mass_kg": 69.0 }
+    ],
+    "test_results": [
+      { "target_property": "strength", "property_value": 3.4 },
+      { "target_property": "density", "property_value": 2.41 },
+      { "target_property": "water_resistance", "property_value": 0.92 }
+    ]
   }
 ]
