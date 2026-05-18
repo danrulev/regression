@@ -4,14 +4,14 @@ package service
 import (
 	"context"
 	"encoding/csv"
+	"encoding/json"
 	"fmt"
 	"math"
 	"os"
-	"sort"
-	"strings"
-
 	"regression/internal/models"
 	"regression/internal/repository"
+	"sort"
+	"strings"
 )
 
 // NormParams параметры нормализации одного признака
@@ -57,7 +57,6 @@ func (s *NormalizationService) PrepareForPython(
 	outputCSVPath string,
 	outputParamsPath string,
 ) (*NormalizationResult, error) {
-
 	// 1. Загружаем данные
 	samples, err := s.repo.GetFullSamples(ctx)
 	if err != nil {
@@ -67,7 +66,7 @@ func (s *NormalizationService) PrepareForPython(
 		return nil, fmt.Errorf("no valid samples for training")
 	}
 
-	// 2. Преобразуем в плоскую структуру
+	// 2. Преобразуем в плоскую структуру (СЫРЫЕ данные)
 	flatData := make([]FlatRecord, 0, len(samples))
 	for _, sample := range samples {
 		record, err := s.flattenSample(sample)
@@ -77,32 +76,115 @@ func (s *NormalizationService) PrepareForPython(
 		flatData = append(flatData, *record)
 	}
 
-	// 3. Вычисляем параметры нормализации (Z-score)
+	// 3. Вычисляем параметры нормализации (Z-score) на основе СЫРЫХ данных
 	featureParams, targetParams := s.computeNormParams(flatData)
 
-	// 4. Нормализуем данные
+	// 4. Нормализуем данные только для внутреннего использования (если нужно вернуть результат)
+	// Но для CSV мы будем использовать СЫРЫЕ данные!
 	normalized := s.normalizeData(flatData, featureParams, targetParams)
 
 	// 5. Собираем результат
 	result := &NormalizationResult{
-		Samples:       normalized,
+		Samples:       normalized, // Это нормализованные данные (для Go-тестов, если нужно)
 		FeatureParams: featureParams,
 		TargetParams:  targetParams,
 		FeatureOrder:  getSortedKeys(featureParams),
 		TargetOrder:   getSortedKeys(targetParams),
 	}
 
-	// 6. Экспортируем CSV для Python
-	if err := s.exportToCSV(result, outputCSVPath); err != nil {
-		return nil, fmt.Errorf("export csv: %w", err)
+	// 6. 🔧 КРИТИЧНО: Экспортируем в CSV СЫРЫЕ данные, а не нормализованные!
+	// Python должен видеть реальные физические величины, чтобы правильно обучиться и посчитать свои mean/std.
+	if err := s.exportRawToCSV(flatData, result.FeatureOrder, result.TargetOrder, outputCSVPath); err != nil {
+		return nil, fmt.Errorf("export raw csv: %w", err)
 	}
 
-	// 7. Сохраняем параметры нормализации (для инференса в Go)
+	// 7. Сохраняем параметры нормализации (вычисленные из сырых данных) для инференса в Go
 	if err := s.exportParamsJSON(result, outputParamsPath); err != nil {
 		return nil, fmt.Errorf("export params: %w", err)
 	}
 
 	return result, nil
+}
+
+// exportRawToCSV сохраняет СЫРЫЕ данные в формате для pandas
+func (s *NormalizationService) exportRawToCSV(
+	data []FlatRecord,
+	featureOrder, targetOrder []string,
+	filepath string,
+) error {
+	file, err := os.Create(filepath)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+
+	writer := csv.NewWriter(file)
+	defer writer.Flush()
+
+	// Заголовок
+	header := []string{"sample_id"}
+	header = append(header, featureOrder...)
+	header = append(header, targetOrder...)
+	if err := writer.Write(header); err != nil {
+		return err
+	}
+
+	// Данные (СЫРЫЕ!)
+	for _, rec := range data {
+		row := []string{fmt.Sprintf("%d", rec.SampleID)}
+
+		// Признаки
+		for _, fname := range featureOrder {
+			val := rec.Features[fname]
+			// Обработка NaN/Inf для CSV
+			if math.IsNaN(val) || math.IsInf(val, 0) {
+				row = append(row, "0.0")
+			} else {
+				row = append(row, fmt.Sprintf("%.8f", val))
+			}
+		}
+		// Таргеты
+		for _, tname := range targetOrder {
+			val := rec.Targets[tname]
+			if math.IsNaN(val) || math.IsInf(val, 0) {
+				row = append(row, "0.0")
+			} else {
+				row = append(row, fmt.Sprintf("%.8f", val))
+			}
+		}
+
+		if err := writer.Write(row); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (s *NormalizationService) exportParamsJSON(
+	result *NormalizationResult,
+	filepath string,
+) error {
+	type ExportParams struct {
+		FeatureParams map[string]NormParams `json:"feature_params"`
+		TargetParams  map[string]NormParams `json:"target_params"`
+		FeatureOrder  []string              `json:"feature_order"`
+		TargetOrder   []string              `json:"target_order"`
+	}
+
+	params := ExportParams{
+		FeatureParams: result.FeatureParams,
+		TargetParams:  result.TargetParams,
+		FeatureOrder:  result.FeatureOrder,
+		TargetOrder:   result.TargetOrder,
+	}
+
+	data, err := json.MarshalIndent(params, "", "  ")
+	if err != nil {
+		return fmt.Errorf("marshal params JSON: %w", err)
+	}
+
+	return os.WriteFile(filepath, data, 0644)
 }
 
 // FlatRecord плоская запись для одного образца
@@ -116,7 +198,6 @@ type FlatRecord struct {
 func (s *NormalizationService) flattenSample(
 	sample models.ExportFullSample,
 ) (*FlatRecord, error) {
-
 	record := &FlatRecord{
 		SampleID: sample.Sample.ID,
 		Features: make(map[string]float64),
@@ -225,7 +306,6 @@ func (s *NormalizationService) flattenSample(
 func (s *NormalizationService) computeNormParams(
 	data []FlatRecord,
 ) (featureParams, targetParams map[string]NormParams) {
-
 	featureParams = make(map[string]NormParams)
 	targetParams = make(map[string]NormParams)
 
@@ -279,7 +359,6 @@ func (s *NormalizationService) normalizeData(
 	data []FlatRecord,
 	featureParams, targetParams map[string]NormParams,
 ) []NormalizedSample {
-
 	result := make([]NormalizedSample, 0, len(data))
 
 	for _, rec := range data {
@@ -314,7 +393,6 @@ func (s *NormalizationService) exportToCSV(
 	result *NormalizationResult,
 	filepath string,
 ) error {
-
 	file, err := os.Create(filepath)
 	if err != nil {
 		return err
@@ -353,32 +431,6 @@ func (s *NormalizationService) exportToCSV(
 	return nil
 }
 
-// exportParamsJSON сохраняет параметры нормализации для инференса
-func (s *NormalizationService) exportParamsJSON(
-	result *NormalizationResult,
-	filepath string,
-) error {
-
-	// Простой JSON без внешних зависимостей
-	content := fmt.Sprintf(`{
-  "feature_params": {
-%s
-  },
-  "target_params": {
-%s
-  },
-  "feature_order": ["%s"],
-  "target_order": ["%s"]
-}`,
-		formatParams(result.FeatureParams),
-		formatParams(result.TargetParams),
-		strings.Join(result.FeatureOrder, `", "`),
-		strings.Join(result.TargetOrder, `", "`),
-	)
-
-	return os.WriteFile(filepath, []byte(content), 0644)
-}
-
 // DenormalizeTarget обратное преобразование прогноза (для интерпретации)
 func DenormalizeTarget(normalizedValue float64, params NormParams) float64 {
 	if params.Std < 1e-10 {
@@ -392,7 +444,6 @@ func (s *NormalizationService) TransformOne(
 	sample *models.ExportFullSample,
 	params map[string]NormParams,
 ) (map[string]float64, error) {
-
 	record, err := s.flattenSample(*sample)
 	if err != nil {
 		return nil, err

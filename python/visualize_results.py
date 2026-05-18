@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-visualize_results.py — Построение графиков прогноза для статьи.
+visualize_results.py — Построение графиков прогноза vs факт для статьи.
 
+Поддерживает обе модели: Ridge и DecisionTreeRegressor.
 Использование:
-    python visualize_results.py --model ../export/model_coeffs.json --data ../export/training_data.csv
+    python python/visualize_results.py --model export/model_tree.json --data export/training_data.csv
+    python python/visualize_results.py --model export/model_ridge.json --data export/training_data.csv
 """
 
 import argparse
@@ -13,47 +15,96 @@ from pathlib import Path
 
 import pandas as pd
 import numpy as np
+import matplotlib
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 
-# Добавляем utils в path
-sys.path.insert(0, str(Path(__file__).parent))
-from utils.data_loader import load_training_data, load_sample_for_prediction
+# 🔧 Non-interactive backend для стабильной работы в скриптах/CI
+matplotlib.use('Agg')
+
+# 🔧 Надёжное определение корня проекта
+PROJECT_ROOT = Path(__file__).parent.parent.resolve()
 
 
-def load_model_for_prediction(model_path: str):
-    """Загружает модель из JSON для локального прогнозирования"""
-    with open(model_path, 'r', encoding='utf-8') as f:
-        return json.load(f)
+# ============================================================================
+# 🔮 ФУНКЦИИ ПРЕДСКАЗАНИЯ
+# ============================================================================
+
+def _traverse_tree(node: dict, features: dict) -> float:
+    """Рекурсивный обход узла дерева решений до листа."""
+    if node['type'] == 'leaf':
+        return node['value']
+    
+    feat_val = features.get(node['feature'], 0.0)
+    # sklearn использует <= для левой ветви
+    if feat_val <= node['threshold']:
+        return _traverse_tree(node['left'], features)
+    return _traverse_tree(node['right'], features)
 
 
 def predict_batch(model_data: dict, X_raw: pd.DataFrame) -> pd.DataFrame:
-    """Векторизованный прогноз для набора образцов"""
-    # Нормализация признаков
+    """
+    Векторизованный прогноз для набора образцов.
+    Поддерживает: Ridge, DecisionTreeRegressor
+    """
+    # 1. Нормализация признаков
     X_norm = pd.DataFrame(index=X_raw.index)
+    norm_params = model_data.get('norm_params', {})
+    
     for fname in model_data['feature_order']:
         if fname not in X_raw.columns:
             continue
-        param = model_data['norm_params'].get(fname, {})
-        mean, std = param.get('mean', 0), param.get('std', 1)
-        if std > 1e-10:
-            X_norm[fname] = (X_raw[fname] - mean) / std
-        else:
-            X_norm[fname] = X_raw[fname]
+        param = norm_params.get(fname, {})
+        mean = param.get('mean', 0.0)
+        std = param.get('std', 1.0)
+        X_norm[fname] = (X_raw[fname] - mean) / std if std > 1e-10 else X_raw[fname]
     
-    # Прогноз: Y = intercept + X @ coef
-    predictions = {}
-    for target in model_data['target_order']:
-        value = np.full(len(X_norm), model_data['intercept'][target])
-        for fname in model_data['feature_order']:
-            if fname in X_norm.columns and fname in model_data['coefficients']:
-                coef = model_data['coefficients'][fname].get(target, 0)
-                value += coef * X_norm[fname].values
-        predictions[target] = value
+    # 2. Определение типа модели
+    model_type = model_data.get('model_type')
+    if not model_type:
+        # Автоопределение, если поле отсутствует в старых экспортах
+        model_type = 'DecisionTreeRegressor' if 'trees' in model_data else 'Ridge'
+        
+    predictions = pd.DataFrame(index=X_raw.index)
     
-    return pd.DataFrame(predictions, index=X_raw.index)
+    # 3. Прогноз в зависимости от типа
+    if model_type == 'Ridge':
+        intercepts = model_data['intercept']
+        coefficients = model_data['coefficients']
+        
+        for target in model_data['target_order']:
+            value = np.full(len(X_norm), intercepts[target])
+            for fname in model_data['feature_order']:
+                if fname in X_norm.columns and fname in coefficients:
+                    coef = coefficients[fname].get(target, 0.0)
+                    value += coef * X_norm[fname].values
+            predictions[target] = value
+            
+    elif model_type == 'DecisionTreeRegressor':
+        trees = model_data['trees']
+        for target in model_data['target_order']:
+            if target not in trees:
+                predictions[target] = np.nan
+                continue
+                
+            tree = trees[target]
+            # Обход дерева для каждого образца
+            preds = [
+                _traverse_tree(tree, row.to_dict()) 
+                for _, row in X_norm.iterrows()
+            ]
+            predictions[target] = preds
+            
+    else:
+        raise ValueError(f"Неподдерживаемый тип модели: {model_type}")
+        
+    return predictions
 
+
+# ============================================================================
+# 📊 ВИЗУАЛИЗАЦИЯ
+# ============================================================================
 
 def plot_predicted_vs_actual(
     y_true: pd.Series,
@@ -68,10 +119,10 @@ def plot_predicted_vs_actual(
     fig, ax = plt.subplots(figsize=(6, 6), dpi=300)
     
     # Основная диаграмма рассеяния
-    scatter = ax.scatter(
+    ax.scatter(
         y_true, y_pred, 
         alpha=0.6, edgecolors='black', linewidth=0.3,
-        c='steelblue', s=35, label='Образцы'
+        c='steelblue', s=40, label='Образцы'
     )
     
     # Линия идеального прогноза (y = x)
@@ -80,17 +131,16 @@ def plot_predicted_vs_actual(
     ax.plot([min_val, max_val], [min_val, max_val], 
             'r--', linewidth=1.5, label='Идеальный прогноз (y = x)')
     
-    # Нормативные границы (если заданы)
+    # Нормативные границы (ГОСТ)
     if gost_min is not None and gost_max is not None:
-        ax.axvline(gost_min, color='green', linestyle=':', linewidth=1, label='ГОСТ диапазон')
-        ax.axvline(gost_max, color='green', linestyle=':', linewidth=1)
-        ax.axhline(gost_min, color='green', linestyle=':', linewidth=1)
-        ax.axhline(gost_max, color='green', linestyle=':', linewidth=1)
-        # Залинка допустимой области
+        ax.axvline(gost_min, color='green', linestyle=':', linewidth=1.2)
+        ax.axvline(gost_max, color='green', linestyle=':', linewidth=1.2)
+        ax.axhline(gost_min, color='green', linestyle=':', linewidth=1.2)
+        ax.axhline(gost_max, color='green', linestyle=':', linewidth=1.2)
         ax.fill_between([gost_min, gost_max], gost_min, gost_max, 
-                       color='green', alpha=0.05, label='Нормативная область')
+                       color='green', alpha=0.08, label='Нормативная область')
     
-    # Метрики на графике
+    # Метрики
     r2 = r2_score(y_true, y_pred)
     mae = mean_absolute_error(y_true, y_pred)
     rmse = np.sqrt(mean_squared_error(y_true, y_pred))
@@ -101,9 +151,8 @@ def plot_predicted_vs_actual(
                    f'n = {len(y_true)}')
     
     ax.text(0.03, 0.97, metrics_text, transform=ax.transAxes, fontsize=9,
-            verticalalignment='top', bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.3))
+            verticalalignment='top', bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.4))
     
-    # Оформление
     ax.set_xlabel(f'Фактическое значение, {unit}', fontsize=10)
     ax.set_ylabel(f'Прогноз модели, {unit}', fontsize=10)
     ax.set_title(f'{target_name}: прогноз vs факт', fontsize=11, fontweight='bold')
@@ -111,60 +160,68 @@ def plot_predicted_vs_actual(
     ax.grid(True, alpha=0.3, linestyle='--')
     ax.set_aspect('equal', 'box')
     
-    # Сохранение
     if output_path:
-        plt.tight_layout()
-        plt.savefig(output_path, dpi=300, bbox_inches='tight')
+        fig.tight_layout()
+        fig.savefig(output_path, dpi=300, bbox_inches='tight', facecolor='white')
         print(f"✓ Сохранён график: {output_path}")
-    plt.show()
+        
+    plt.close(fig)  # Освобождаем память
     return fig
 
 
+# ============================================================================
+# 🚀 MAIN
+# ============================================================================
+
 def main():
     parser = argparse.ArgumentParser(description='Visualize model predictions')
-    parser.add_argument('--model', type=str, default='../export/model_coeffs.json',
-                        help='Path to exported model JSON')
-    parser.add_argument('--data', type=str, default='../export/training_data.csv',
-                        help='Path to original data with targets')
-    parser.add_argument('--output-dir', type=str, default='../export/figures',
-                        help='Directory for saving figures')
+    parser.add_argument('--model', type=str, default=str(PROJECT_ROOT / 'export' / 'model_tree.json'))
+    parser.add_argument('--data', type=str, default=str(PROJECT_ROOT / 'export' / 'training_data.csv'))
+    parser.add_argument('--output-dir', type=str, default=str(PROJECT_ROOT / 'export' / 'figures'))
     args = parser.parse_args()
     
-    # Создаём директорию для графиков
-    Path(args.output_dir).mkdir(parents=True, exist_ok=True)
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
     
-    # Загружаем модель и данные
-    print("📥 Loading model and data...")
-    model_data = load_model_for_prediction(args.model)
-    
-    # Загружаем исходные данные (с целевыми переменными)
+    print(f"📥 Loading model: {args.model}")
+    model_path = Path(args.model)
+    if not model_path.exists():
+        print(f"❌ Model file not found: {model_path.absolute()}")
+        return 1
+        
+    with open(model_path, 'r', encoding='utf-8') as f:
+        model_data = json.load(f)
+        
+    print(f"📊 Loading data: {args.data}")
     df = pd.read_csv(args.data)
     
-    # Выделяем признаки и таргеты (согласно порядку из модели)
     feature_cols = [c for c in model_data['feature_order'] if c in df.columns]
     target_cols = model_data['target_order']
     
+    if not feature_cols or not target_cols:
+        print("❌ Не найдены признаки или таргеты в CSV, соответствующие модели.")
+        return 1
+        
     X_raw = df[feature_cols].copy()
     y_true = df[target_cols].copy()
     
-    # Прогноз
-    print("🔮 Making predictions...")
+    print(f"🔮 Making predictions ({model_data.get('model_type', 'Unknown')})...")
     y_pred = predict_batch(model_data, X_raw)
     
-    # Конфигурация для каждого таргета: (единица, ГОСТ-диапазон)
+    # Конфигурация для каждого таргета
     target_config = {
-        'strength_mpa': {'unit': 'МПа', 'gost_min': 2.0, 'gost_max': 4.5, 'name': 'Предел прочности при сжатии'},
+        'strength_mpa': {'unit': 'МПа', 'gost_min': 2.0, 'gost_max': 7, 'name': 'Предел прочности при сжатии'},
         'density_gcm3': {'unit': 'г/см³', 'gost_min': 2.30, 'gost_max': 2.50, 'name': 'Плотность уплотнённого образца'},
-        'water_resistance': {'unit': 'коэф.', 'gost_min': 0.5, 'gost_max': 0.9, 'name': 'Коэффициент водонасыщения'}
+        'water_resistance': {'unit': 'коэф.', 'gost_min': 0.7, 'gost_max': 1, 'name': 'Коэффициент водонасыщения'}
     }
     
-    # Построение графиков
     print("📊 Generating plots...")
     for target in target_cols:
-        if target not in target_config:
+        cfg = target_config.get(target)
+        if not cfg:
+            print(f"⚠️  Пропуск таргета '{target}' (нет конфигурации)")
             continue
-        cfg = target_config[target]
-        
+            
         plot_predicted_vs_actual(
             y_true=y_true[target],
             y_pred=y_pred[target],
@@ -172,24 +229,10 @@ def main():
             unit=cfg['unit'],
             gost_min=cfg['gost_min'],
             gost_max=cfg['gost_max'],
-            output_path=f"{args.output_dir}/{target}_predicted_vs_actual.png"
+            output_path=str(output_dir / f"{target}_predicted_vs_actual.png")
         )
     
-    # Дополнительный график: матрица корреляций признаков (для раздела "Материалы и методы")
-    print("📈 Generating correlation heatmap...")
-    plt.figure(figsize=(10, 8), dpi=300)
-    corr_matrix = X_raw.corr()
-    mask = np.triu(np.ones_like(corr_matrix, dtype=bool))
-    
-    sns.heatmap(corr_matrix, mask=mask, annot=True, fmt='.2f', cmap='coolwarm', 
-                center=0, square=True, linewidths=0.5, cbar_kws={"shrink": 0.8})
-    plt.title('Матрица корреляций входных признаков', fontsize=12, fontweight='bold')
-    plt.tight_layout()
-    plt.savefig(f"{args.output_dir}/feature_correlation_heatmap.png", dpi=300, bbox_inches='tight')
-    print(f"✓ Сохранена матрица корреляций: {args.output_dir}/feature_correlation_heatmap.png")
-    plt.show()
-    
-    print("\n✅ Visualization complete. Figures saved to:", args.output_dir)
+    print("\n✅ Visualization complete. Figures saved to:", output_dir.absolute())
     return 0
 
 

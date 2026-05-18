@@ -21,6 +21,21 @@ import (
 	"go.uber.org/zap"
 )
 
+func getParsedModelPath(defaultPath string) string {
+	// Поддерживаем: go run main.go predict --model export/model_tree.json
+	// Ищем флаг --model в os.Args
+	for i, arg := range os.Args {
+		if arg == "--model" && i+1 < len(os.Args) {
+			return os.Args[i+1]
+		}
+		// Также поддерживаем формат --model=path
+		if len(arg) > 8 && arg[:8] == "--model=" {
+			return arg[8:]
+		}
+	}
+	return defaultPath
+}
+
 func getModeFromArgs() string {
 	// go run main.go predict
 	// os.Args[0] = путь к main.go
@@ -124,8 +139,9 @@ func runPredictMode(
 	repo *repository.Repository,
 	log *zap.Logger,
 ) {
+	modelPath := getParsedModelPath(filepath.Join(cfg.DB.ExportDir, "model_coeffs.json"))
 	// 1. Загружаем обученную модель
-	model, err := service.LoadPredictionModel(filepath.Join(cfg.DB.ExportDir, "model_coeffs.json"), repo)
+	model, err := service.LoadPredictionModel(modelPath, repo)
 	if err != nil {
 		log.Fatal("load model failed", zap.Error(err))
 	}

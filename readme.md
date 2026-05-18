@@ -1,4 +1,9 @@
+1. Пайплайн
 seed -> prepare -> train -> predict
+
+train:
+python python/train_ridge.py
+python python/train_tree.py
 
 
 2. Генерация графиков
@@ -22,5 +27,5 @@ python visualize_correlation.py \
 python visualize_correlation.py --no-annotate
 
 4. Запуск приложения
-go run main.go predict --model export/model_coeffs.json   # Ridge
-go run main.go predict --model export/tree_model.json     # Tree
+go run main.go predict --model export/model_ridge.json   # Ridge
+go run main.go predict --model export/model_tree.json     # Tree
