@@ -2,118 +2,118 @@
   "feature_params": {
     "aggregate_density": {
       "feature_name": "aggregate_density",
-      "mean": 2.6402499999999964,
-      "std": 0.039476925829602987,
+      "mean": 2.641599999999995,
+      "std": 0.03561999325656858,
       "method": "zscore"
     },
     "aggregate_mass": {
       "feature_name": "aggregate_mass",
-      "mean": 1562.39375,
-      "std": 18.447988036060092,
+      "mean": 1562.445,
+      "std": 18.766938078016896,
       "method": "zscore"
     },
     "bitumen_density": {
       "feature_name": "bitumen_density",
-      "mean": 1.021562500000001,
-      "std": 0.007401077178102285,
+      "mean": 1.0217500000000017,
+      "std": 0.007189991648082607,
       "method": "zscore"
     },
     "bitumen_mass": {
       "feature_name": "bitumen_mass",
-      "mean": 64.2625,
-      "std": 8.271332244984375,
+      "mean": 65.0275,
+      "std": 8.092927227247733,
       "method": "zscore"
     },
     "bitumen_ratio": {
       "feature_name": "bitumen_ratio",
-      "mean": 0.03745304149766618,
-      "std": 0.004591365544554056,
+      "mean": 0.03781803033039224,
+      "std": 0.004496684032393733,
       "method": "zscore"
     },
     "filler_mass": {
       "feature_name": "filler_mass",
-      "mean": 85.40625,
-      "std": 24.530637210429035,
+      "mean": 88.535,
+      "std": 24.37662557393577,
       "method": "zscore"
     },
     "modifier_activity": {
       "feature_name": "modifier_activity",
-      "mean": 0.275,
-      "std": 0.44791620959461786,
+      "mean": 0.26,
+      "std": 0.43973495900468684,
       "method": "zscore"
     },
     "modifier_mass": {
       "feature_name": "modifier_mass",
-      "mean": 2.528125,
-      "std": 5.412751911432564,
+      "mean": 2.3714999999999997,
+      "std": 5.243846621225183,
       "method": "zscore"
     },
     "modifier_ratio": {
       "feature_name": "modifier_ratio",
-      "mean": 0.0014910014152949712,
-      "std": 0.0031885546050515463,
+      "mean": 0.0013944841339348243,
+      "std": 0.0030809701573787664,
       "method": "zscore"
     },
     "sieve_0071": {
       "feature_name": "sieve_0071",
-      "mean": 4.939375000000001,
-      "std": 1.0705959590560625,
+      "mean": 4.966499999999999,
+      "std": 1.0960998698216855,
       "method": "zscore"
     },
     "sieve_0315": {
       "feature_name": "sieve_0315",
-      "mean": 13.290000000000006,
-      "std": 2.107047175253116,
+      "mean": 13.326500000000003,
+      "std": 2.1399402964479664,
       "method": "zscore"
     },
     "sieve_0630": {
       "feature_name": "sieve_0630",
-      "mean": 28.547500000000007,
-      "std": 3.4797157044287106,
+      "mean": 28.568500000000007,
+      "std": 3.4933904209472244,
       "method": "zscore"
     },
     "sieve_10000": {
       "feature_name": "sieve_10000",
-      "mean": 98.571875,
-      "std": 0.9050641504071414,
+      "mean": 98.59300000000003,
+      "std": 0.8958592629958569,
       "method": "zscore"
     },
     "sieve_2500": {
       "feature_name": "sieve_2500",
-      "mean": 65.88312500000002,
-      "std": 4.21879922519616,
+      "mean": 65.93249999999999,
+      "std": 4.247493348875748,
       "method": "zscore"
     },
     "sieve_5000": {
       "feature_name": "sieve_5000",
-      "mean": 89.59500000000001,
-      "std": 3.157735834024796,
+      "mean": 89.67299999999999,
+      "std": 3.1706998735992364,
       "method": "zscore"
     },
     "total_mass": {
       "feature_name": "total_mass",
-      "mean": 1714.590625,
-      "std": 27.19350365650503,
+      "mean": 1718.3790000000001,
+      "std": 26.289556154756024,
       "method": "zscore"
     }
   },
   "target_params": {
     "density_gcm3": {
       "feature_name": "density_gcm3",
-      "mean": 2.4086874999999983,
-      "std": 0.03204010605828914,
+      "mean": 2.409049999999999,
+      "std": 0.031711600844812386,
       "method": "zscore"
     },
     "strength_mpa": {
       "feature_name": "strength_mpa",
-      "mean": 4.04125,
-      "std": 0.8891652151733184,
+      "mean": 4.0045,
+      "std": 0.8750188799111739,
       "method": "zscore"
     },
     "water_resistance": {
       "feature_name": "water_resistance",
-      "mean": 0.9224374999999997,
-      "std": 0.021740229497784785,
+      "mean": 0.9224999999999988,
+      "std": 0.021495587954450977,
       "method": "zscore"
     }
   },

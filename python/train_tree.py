@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
 train_tree.py — Обучение DecisionTreeRegressor с автоматической нормализацией.
+
+python python/train_tree.py
 """
 import argparse
 import sys

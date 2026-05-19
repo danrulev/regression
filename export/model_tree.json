@@ -4,57 +4,75 @@
     "strength_mpa": {
       "type": "split",
       "feature": "bitumen_mass",
-      "threshold": -0.30376000702381134,
+      "threshold": -0.404983252286911,
       "left": {
         "type": "split",
         "feature": "sieve_0630",
-        "threshold": -0.8901589214801788,
+        "threshold": -0.8926857709884644,
         "left": {
           "type": "split",
           "feature": "bitumen_ratio",
-          "threshold": -1.3430331945419312,
+          "threshold": -1.4524803757667542,
           "left": {
-            "type": "leaf",
-            "value": 4.855555555555555
+            "type": "split",
+            "feature": "sieve_2500",
+            "threshold": -1.267217993736267,
+            "left": {
+              "type": "leaf",
+              "value": 4.757142857142857
+            },
+            "right": {
+              "type": "leaf",
+              "value": 5.0
+            }
           },
           "right": {
             "type": "split",
             "feature": "filler_mass",
-            "threshold": -0.40383175015449524,
+            "threshold": -0.5347335934638977,
             "left": {
-              "type": "leaf",
-              "value": 4.1125
+              "type": "split",
+              "feature": "aggregate_mass",
+              "threshold": 1.7613422274589539,
+              "left": {
+                "type": "leaf",
+                "value": 4.175
+              },
+              "right": {
+                "type": "leaf",
+                "value": 4.05
+              }
             },
             "right": {
               "type": "split",
-              "feature": "bitumen_ratio",
-              "threshold": -0.5058073252439499,
+              "feature": "sieve_0630",
+              "threshold": -1.2075661420822144,
               "left": {
                 "type": "leaf",
                 "value": 3.983333333333333
               },
               "right": {
                 "type": "leaf",
-                "value": 3.9
+                "value": 3.8999999999999995
               }
             }
           }
         },
         "right": {
           "type": "split",
-          "feature": "sieve_5000",
-          "threshold": 0.3974366635084152,
+          "feature": "sieve_2500",
+          "threshold": 0.3808128386735916,
           "left": {
             "type": "split",
             "feature": "bitumen_ratio",
-            "threshold": -1.377298653125763,
+            "threshold": -1.4874672889709473,
             "left": {
               "type": "split",
               "feature": "modifier_ratio",
-              "threshold": 0.6795488223433495,
+              "threshold": 0.7346048951148987,
               "left": {
                 "type": "leaf",
-                "value": 5.039999999999999
+                "value": 5.040000000000001
               },
               "right": {
                 "type": "leaf",
@@ -68,12 +86,12 @@
           },
           "right": {
             "type": "split",
-            "feature": "bitumen_ratio",
-            "threshold": -0.3216017633676529,
+            "feature": "sieve_0315",
+            "threshold": 1.085777997970581,
             "left": {
               "type": "split",
-              "feature": "sieve_0630",
-              "threshold": 1.0640236735343933,
+              "feature": "sieve_5000",
+              "threshold": 0.6865992248058319,
               "left": {
                 "type": "leaf",
                 "value": 5.533333333333334
@@ -92,27 +110,27 @@
       },
       "right": {
         "type": "split",
-        "feature": "bitumen_mass",
-        "threshold": 1.0261345505714417,
+        "feature": "bitumen_density",
+        "threshold": 0.4520171955227852,
         "left": {
           "type": "split",
-          "feature": "bitumen_density",
-          "threshold": 0.4644593894481659,
+          "feature": "sieve_0315",
+          "threshold": 0.6652054786682129,
           "left": {
             "type": "split",
             "feature": "bitumen_ratio",
-            "threshold": 0.27537640929222107,
+            "threshold": 0.20888278633356094,
             "left": {
               "type": "split",
               "feature": "total_mass",
-              "threshold": 0.5574631094932556,
+              "threshold": 0.43252918124198914,
               "left": {
                 "type": "split",
                 "feature": "sieve_0315",
-                "threshold": -0.39866217970848083,
+                "threshold": -0.40959087014198303,
                 "left": {
                   "type": "leaf",
-                  "value": 3.6250000000000004
+                  "value": 3.622222222222223
                 },
                 "right": {
                   "type": "leaf",
@@ -121,102 +139,138 @@
               },
               "right": {
                 "type": "split",
-                "feature": "sieve_5000",
-                "threshold": -0.39426983892917633,
+                "feature": "aggregate_mass",
+                "threshold": 0.32264186441898346,
                 "left": {
                   "type": "leaf",
-                  "value": 3.6833333333333336
+                  "value": 3.7750000000000004
                 },
                 "right": {
                   "type": "leaf",
-                  "value": 3.7750000000000004
+                  "value": 3.6700000000000004
                 }
               }
             },
             "right": {
               "type": "split",
-              "feature": "bitumen_ratio",
-              "threshold": 0.6106514036655426,
+              "feature": "total_mass",
+              "threshold": 0.1472447847481817,
               "left": {
                 "type": "split",
-                "feature": "total_mass",
-                "threshold": 0.27246856689453125,
+                "feature": "bitumen_ratio",
+                "threshold": 0.5501709282398224,
                 "left": {
                   "type": "leaf",
-                  "value": 3.3699999999999997
+                  "value": 3.3769230769230765
                 },
                 "right": {
                   "type": "leaf",
-                  "value": 3.4875
+                  "value": 3.2875
                 }
               },
               "right": {
-                "type": "leaf",
-                "value": 3.2285714285714286
+                "type": "split",
+                "feature": "sieve_0071",
+                "threshold": -0.015053371898829937,
+                "left": {
+                  "type": "leaf",
+                  "value": 3.5
+                },
+                "right": {
+                  "type": "leaf",
+                  "value": 3.4749999999999996
+                }
               }
             }
           },
           "right": {
             "type": "split",
-            "feature": "sieve_0630",
-            "threshold": 0.11567036807537079,
+            "feature": "sieve_5000",
+            "threshold": 1.1754502654075623,
             "left": {
               "type": "split",
-              "feature": "filler_mass",
-              "threshold": 0.20764850080013275,
+              "feature": "aggregate_mass",
+              "threshold": -0.8229898810386658,
               "left": {
                 "type": "leaf",
-                "value": 4.199999999999999
+                "value": 2.9166666666666665
               },
               "right": {
                 "type": "leaf",
-                "value": 3.9555555555555557
+                "value": 3.0749999999999997
               }
             },
             "right": {
               "type": "split",
-              "feature": "sieve_10000",
-              "threshold": 0.8597456812858582,
+              "feature": "sieve_2500",
+              "threshold": 1.3578596711158752,
               "left": {
                 "type": "leaf",
-                "value": 4.255555555555556
+                "value": 2.8000000000000003
               },
               "right": {
-                "type": "leaf",
-                "value": 4.4
+                "type": "split",
+                "feature": "bitumen_ratio",
+                "threshold": 1.5502568483352661,
+                "left": {
+                  "type": "leaf",
+                  "value": 2.6999999999999997
+                },
+                "right": {
+                  "type": "leaf",
+                  "value": 2.6
+                }
               }
             }
           }
         },
         "right": {
           "type": "split",
-          "feature": "sieve_0315",
-          "threshold": 1.2149704098701477,
+          "feature": "filler_mass",
+          "threshold": 1.4548773169517517,
           "left": {
             "type": "split",
-            "feature": "bitumen_density",
-            "threshold": -0.8866952359676361,
+            "feature": "aggregate_mass",
+            "threshold": -1.0094880759716034,
             "left": {
               "type": "leaf",
-              "value": 2.9333333333333336
+              "value": 3.7249999999999996
             },
             "right": {
-              "type": "leaf",
-              "value": 3.1399999999999997
+              "type": "split",
+              "feature": "sieve_0630",
+              "threshold": 0.10920623317360878,
+              "left": {
+                "type": "split",
+                "feature": "modifier_ratio",
+                "threshold": 1.26768863433972,
+                "left": {
+                  "type": "leaf",
+                  "value": 4.092857142857143
+                },
+                "right": {
+                  "type": "leaf",
+                  "value": 3.8833333333333333
+                }
+              },
+              "right": {
+                "type": "split",
+                "feature": "sieve_10000",
+                "threshold": 0.8449988067150116,
+                "left": {
+                  "type": "leaf",
+                  "value": 4.2625
+                },
+                "right": {
+                  "type": "leaf",
+                  "value": 4.38
+                }
+              }
             }
           },
           "right": {
-            "type": "split",
-            "feature": "sieve_2500",
-            "threshold": 1.366947054862976,
-            "left": {
-              "type": "leaf",
-              "value": 2.8
-            },
-            "right": {
-              "type": "leaf",
-              "value": 2.666666666666667
-            }
+            "type": "leaf",
+            "value": 5.199999999999999
           }
         }
       }
@@ -224,69 +278,60 @@
     "density_gcm3": {
       "type": "split",
       "feature": "aggregate_mass",
-      "threshold": 1.3338175415992737,
+      "threshold": 1.3084180355072021,
       "left": {
         "type": "split",
-        "feature": "bitumen_ratio",
-        "threshold": -1.377298653125763,
+        "feature": "sieve_10000",
+        "threshold": -1.164245367050171,
         "left": {
           "type": "split",
           "feature": "sieve_5000",
-          "threshold": -1.4076541662216187,
+          "threshold": -1.820733666419983,
           "left": {
             "type": "leaf",
-            "value": 2.3499999999999996
+            "value": 2.3449999999999998
           },
           "right": {
             "type": "split",
-            "feature": "aggregate_mass",
-            "threshold": 0.5478239506483078,
+            "feature": "bitumen_density",
+            "threshold": -0.9388049766421318,
             "left": {
               "type": "leaf",
-              "value": 2.3816666666666664
+              "value": 2.37
             },
             "right": {
               "type": "leaf",
-              "value": 2.3714285714285714
+              "value": 2.361666666666667
             }
           }
         },
         "right": {
           "type": "split",
           "feature": "bitumen_ratio",
-          "threshold": 1.1363741159439087,
+          "threshold": 1.140491545200348,
           "left": {
             "type": "split",
             "feature": "sieve_0630",
-            "threshold": 1.279558539390564,
+            "threshold": 1.268538475036621,
             "left": {
               "type": "split",
-              "feature": "bitumen_ratio",
-              "threshold": -0.3189457058906555,
+              "feature": "sieve_5000",
+              "threshold": -0.8588009178638458,
               "left": {
-                "type": "split",
-                "feature": "bitumen_ratio",
-                "threshold": -0.7359491288661957,
-                "left": {
-                  "type": "leaf",
-                  "value": 2.4091666666666662
-                },
-                "right": {
-                  "type": "leaf",
-                  "value": 2.4412499999999997
-                }
+                "type": "leaf",
+                "value": 2.45
               },
               "right": {
                 "type": "split",
-                "feature": "total_mass",
-                "threshold": -0.11365306749939919,
+                "feature": "bitumen_ratio",
+                "threshold": -1.379856824874878,
                 "left": {
                   "type": "leaf",
-                  "value": 2.3760000000000003
+                  "value": 2.3800000000000003
                 },
                 "right": {
                   "type": "leaf",
-                  "value": 2.406825396825396
+                  "value": 2.4089999999999994
                 }
               }
             },
@@ -297,47 +342,56 @@
           },
           "right": {
             "type": "split",
-            "feature": "sieve_5000",
-            "threshold": 1.4108209609985352,
+            "feature": "sieve_2500",
+            "threshold": 1.3578596711158752,
             "left": {
               "type": "split",
-              "feature": "bitumen_ratio",
-              "threshold": 1.317777693271637,
+              "feature": "bitumen_mass",
+              "threshold": 1.2631399631500244,
               "left": {
                 "type": "leaf",
-                "value": 2.391666666666667
+                "value": 2.3883333333333336
               },
               "right": {
                 "type": "leaf",
-                "value": 2.3814285714285712
+                "value": 2.3799999999999994
               }
             },
             "right": {
-              "type": "leaf",
-              "value": 2.3666666666666667
+              "type": "split",
+              "feature": "bitumen_ratio",
+              "threshold": 1.5502568483352661,
+              "left": {
+                "type": "leaf",
+                "value": 2.3700000000000006
+              },
+              "right": {
+                "type": "leaf",
+                "value": 2.36
+              }
             }
           }
         }
       },
       "right": {
         "type": "split",
-        "feature": "sieve_0630",
-        "threshold": -1.0194798409938812,
+        "feature": "sieve_2500",
+        "threshold": -1.0200133919715881,
         "left": {
           "type": "split",
-          "feature": "sieve_5000",
-          "threshold": -1.344317615032196,
+          "feature": "sieve_0630",
+          "threshold": -1.3793190717697144,
           "left": {
             "type": "split",
             "feature": "sieve_2500",
-            "threshold": -1.6315365433692932,
+            "threshold": -1.6321391463279724,
             "left": {
               "type": "leaf",
-              "value": 2.4680000000000004
+              "value": 2.4683333333333337
             },
             "right": {
               "type": "leaf",
-              "value": 2.46
+              "value": 2.4600000000000004
             }
           },
           "right": {
@@ -347,30 +401,30 @@
         },
         "right": {
           "type": "leaf",
-          "value": 2.432
+          "value": 2.4314285714285715
         }
       }
     },
     "water_resistance": {
       "type": "split",
       "feature": "bitumen_density",
-      "threshold": 0.4644593894481659,
+      "threshold": 0.4520171955227852,
       "left": {
         "type": "split",
         "feature": "aggregate_mass",
-        "threshold": 1.0356820225715637,
+        "threshold": 1.0153494477272034,
         "left": {
           "type": "split",
           "feature": "bitumen_ratio",
-          "threshold": -0.6200042814016342,
+          "threshold": -0.7210647165775299,
           "left": {
             "type": "split",
             "feature": "sieve_5000",
-            "threshold": 0.06491992622613907,
+            "threshold": 0.04005425423383713,
             "left": {
               "type": "split",
               "feature": "bitumen_mass",
-              "threshold": -1.9359033703804016,
+              "threshold": -2.073106527328491,
               "left": {
                 "type": "leaf",
                 "value": 0.91
@@ -378,7 +432,7 @@
               "right": {
                 "type": "split",
                 "feature": "bitumen_density",
-                "threshold": -0.8866952359676361,
+                "threshold": -0.9388049766421318,
                 "left": {
                   "type": "leaf",
                   "value": 0.93
@@ -392,7 +446,7 @@
             "right": {
               "type": "split",
               "feature": "sieve_0071",
-              "threshold": 0.10333030112087727,
+              "threshold": 0.07617918867617846,
               "left": {
                 "type": "leaf",
                 "value": 0.945
@@ -406,11 +460,11 @@
           "right": {
             "type": "split",
             "feature": "aggregate_mass",
-            "threshold": 0.24968846887350082,
+            "threshold": 0.1894288808107376,
             "left": {
               "type": "split",
               "feature": "sieve_5000",
-              "threshold": 0.0015834132209420204,
+              "threshold": -0.038792697712779045,
               "left": {
                 "type": "leaf",
                 "value": 0.93
@@ -418,10 +472,10 @@
               "right": {
                 "type": "split",
                 "feature": "bitumen_ratio",
-                "threshold": 1.5591960549354553,
+                "threshold": 1.5108577609062195,
                 "left": {
                   "type": "leaf",
-                  "value": 0.9174418604651172
+                  "value": 0.9180357142857153
                 },
                 "right": {
                   "type": "leaf",
@@ -432,22 +486,22 @@
             "right": {
               "type": "split",
               "feature": "bitumen_ratio",
-              "threshold": 0.028330081142485142,
+              "threshold": -0.052241863682866096,
               "left": {
                 "type": "leaf",
-                "value": 0.9
+                "value": 0.9000000000000001
               },
               "right": {
                 "type": "split",
                 "feature": "total_mass",
-                "threshold": 0.42875589430332184,
+                "threshold": 0.29939645528793335,
                 "left": {
                   "type": "leaf",
-                  "value": 0.9075
+                  "value": 0.908
                 },
                 "right": {
                   "type": "leaf",
-                  "value": 0.91
+                  "value": 0.9099999999999999
                 }
               }
             }
@@ -456,76 +510,112 @@
         "right": {
           "type": "split",
           "feature": "sieve_0630",
-          "threshold": -1.4649184942245483,
+          "threshold": -1.4651955366134644,
           "left": {
-            "type": "leaf",
-            "value": 0.8844444444444444
-          },
-          "right": {
             "type": "split",
-            "feature": "aggregate_density",
-            "threshold": 0.3736359775066376,
+            "feature": "bitumen_mass",
+            "threshold": -0.8374596536159515,
             "left": {
               "type": "leaf",
-              "value": 0.9016666666666667
+              "value": 0.8814285714285715
             },
             "right": {
               "type": "leaf",
-              "value": 0.8928571428571427
+              "value": 0.89
+            }
+          },
+          "right": {
+            "type": "split",
+            "feature": "aggregate_mass",
+            "threshold": 1.3084180355072021,
+            "left": {
+              "type": "split",
+              "feature": "bitumen_mass",
+              "threshold": -0.3432009145617485,
+              "left": {
+                "type": "leaf",
+                "value": 0.9075
+              },
+              "right": {
+                "type": "leaf",
+                "value": 0.9
+              }
+            },
+            "right": {
+              "type": "leaf",
+              "value": 0.8937499999999998
             }
           }
         }
       },
       "right": {
         "type": "split",
-        "feature": "sieve_2500",
-        "threshold": 1.2010230422019958,
+        "feature": "sieve_0630",
+        "threshold": 1.268538475036621,
         "left": {
           "type": "split",
-          "feature": "sieve_2500",
-          "threshold": 0.15807222947478294,
+          "feature": "sieve_0630",
+          "threshold": 0.2952719032764435,
           "left": {
             "type": "split",
             "feature": "total_mass",
-            "threshold": -0.0033325999975204468,
+            "threshold": 0.7178135514259338,
             "left": {
-              "type": "leaf",
-              "value": 0.915
-            },
-            "right": {
               "type": "split",
-              "feature": "sieve_2500",
-              "threshold": -0.20933088660240173,
+              "feature": "sieve_0071",
+              "threshold": -0.3799836188554764,
               "left": {
                 "type": "leaf",
-                "value": 0.941111111111111
+                "value": 0.915
               },
               "right": {
                 "type": "leaf",
-                "value": 0.93
+                "value": 0.9344444444444443
+              }
+            },
+            "right": {
+              "type": "split",
+              "feature": "sieve_0071",
+              "threshold": -0.7449138760566711,
+              "left": {
+                "type": "leaf",
+                "value": 0.9399999999999997
+              },
+              "right": {
+                "type": "leaf",
+                "value": 0.95
               }
             }
           },
           "right": {
             "type": "split",
-            "feature": "modifier_activity",
-            "threshold": 0.502326101064682,
+            "feature": "sieve_2500",
+            "threshold": 1.0635684728622437,
             "left": {
-              "type": "leaf",
-              "value": 0.9362499999999998
-            },
-            "right": {
               "type": "split",
-              "feature": "aggregate_density",
-              "threshold": -2.4128019504714757,
+              "feature": "sieve_0630",
+              "threshold": 0.8105306625366211,
               "left": {
-                "type": "leaf",
-                "value": 0.9575
+                "type": "split",
+                "feature": "modifier_mass",
+                "threshold": -0.0041000437922775745,
+                "left": {
+                  "type": "leaf",
+                  "value": 0.9425
+                },
+                "right": {
+                  "type": "leaf",
+                  "value": 0.9500000000000001
+                }
               },
               "right": {
                 "type": "leaf",
-                "value": 0.948888888888889
+                "value": 0.9575
               }
+            },
+            "right": {
+              "type": "leaf",
+              "value": 0.9339999999999999
             }
           }
         },
@@ -539,57 +629,57 @@
   "feature_importances": {
     "strength_mpa": {
       "aggregate_density": 0.0,
-      "aggregate_mass": 0.0,
-      "bitumen_density": 0.06257954195145458,
-      "bitumen_mass": 0.6921051662653344,
-      "bitumen_ratio": 0.051905978402641814,
-      "filler_mass": 0.0025821862309723296,
+      "aggregate_mass": 0.005003135762566304,
+      "bitumen_density": 0.18803429486396894,
+      "bitumen_mass": 0.4679360482720065,
+      "bitumen_ratio": 0.04497837705345792,
+      "filler_mass": 0.04354329641971383,
       "modifier_activity": 0.0,
       "modifier_mass": 0.0,
-      "modifier_ratio": 0.00028931705388922775,
-      "sieve_0071": 0.0,
-      "sieve_0315": 0.005184446101566938,
-      "sieve_0630": 0.1573163664915699,
-      "sieve_10000": 0.00046433601241691394,
-      "sieve_2500": 0.0004592334188752746,
-      "sieve_5000": 0.025801536775354926,
-      "total_mass": 0.0013118912959238524
+      "modifier_ratio": 0.001486383436000458,
+      "sieve_0071": 1.1241015612957438e-05,
+      "sieve_0315": 0.07224409192171906,
+      "sieve_0630": 0.1476169833311941,
+      "sieve_10000": 0.0002865161941214123,
+      "sieve_2500": 0.02305193125391569,
+      "sieve_5000": 0.004186052023465902,
+      "total_mass": 0.0016216484522570396
     },
     "density_gcm3": {
       "aggregate_density": 0.0,
-      "aggregate_mass": 0.37552280078108174,
-      "bitumen_density": 0.0,
-      "bitumen_mass": 0.0,
-      "bitumen_ratio": 0.382707424569773,
+      "aggregate_mass": 0.3906466977883632,
+      "bitumen_density": 0.001118939248148053,
+      "bitumen_mass": 0.0012308331727734288,
+      "bitumen_ratio": 0.21408664103647262,
       "filler_mass": 0.0,
       "modifier_activity": 0.0,
       "modifier_mass": 0.0,
       "modifier_ratio": 0.0,
       "sieve_0071": 0.0,
       "sieve_0315": 0.0,
-      "sieve_0630": 0.17169993128079566,
-      "sieve_10000": 0.0,
-      "sieve_2500": 0.0011016985685158847,
-      "sieve_5000": 0.03865982956627169,
-      "total_mass": 0.030308315233562075
+      "sieve_0630": 0.13979351884452285,
+      "sieve_10000": 0.16668494951090726,
+      "sieve_2500": 0.03699138137454197,
+      "sieve_5000": 0.04944703902427068,
+      "total_mass": 0.0
     },
     "water_resistance": {
-      "aggregate_density": 0.006618448144719596,
-      "aggregate_mass": 0.22928746243286427,
-      "bitumen_density": 0.39846273475744476,
-      "bitumen_mass": 0.009481898835480375,
-      "bitumen_ratio": 0.0922095442532704,
+      "aggregate_density": 0.0,
+      "aggregate_mass": 0.21387203258624823,
+      "bitumen_density": 0.4359857184513702,
+      "bitumen_mass": 0.011617082343046875,
+      "bitumen_ratio": 0.08029941073004243,
       "filler_mass": 0.0,
-      "modifier_activity": 0.01679817156310205,
-      "modifier_mass": 0.0,
+      "modifier_activity": 0.0,
+      "modifier_mass": 0.001786498326498849,
       "modifier_ratio": 0.0,
-      "sieve_0071": 0.007836356004457156,
+      "sieve_0071": 0.02581820914374105,
       "sieve_0315": 0.0,
-      "sieve_0630": 0.012017595082072676,
+      "sieve_0630": 0.11985846781564022,
       "sieve_10000": 0.0,
-      "sieve_2500": 0.11362163672822563,
-      "sieve_5000": 0.09057760317499715,
-      "total_mass": 0.023088549023366007
+      "sieve_2500": 0.01458973633036151,
+      "sieve_5000": 0.07396418095258299,
+      "total_mass": 0.0222086633204677
     }
   },
   "feature_order": [
@@ -617,83 +707,83 @@
   ],
   "norm_params": {
     "aggregate_density": {
-      "mean": 2.64025,
-      "std": 0.039476925829602966,
+      "mean": 2.6415999999999995,
+      "std": 0.03561999325656855,
       "method": "zscore"
     },
     "aggregate_mass": {
-      "mean": 1562.39375,
-      "std": 18.447988036060092,
+      "mean": 1562.445,
+      "std": 18.7669380780169,
       "method": "zscore"
     },
     "bitumen_density": {
-      "mean": 1.0215625,
-      "std": 0.007401077178102287,
+      "mean": 1.02175,
+      "std": 0.007189991648082602,
       "method": "zscore"
     },
     "bitumen_mass": {
-      "mean": 64.2625,
-      "std": 8.271332244984373,
+      "mean": 65.0275,
+      "std": 8.092927227247731,
       "method": "zscore"
     },
     "bitumen_ratio": {
-      "mean": 0.03745304125,
-      "std": 0.004591365348524185,
+      "mean": 0.03781803015,
+      "std": 0.004496683904060933,
       "method": "zscore"
     },
     "filler_mass": {
-      "mean": 85.40625,
-      "std": 24.530637210429035,
+      "mean": 88.535,
+      "std": 24.37662557393577,
       "method": "zscore"
     },
     "modifier_activity": {
-      "mean": 0.275,
-      "std": 0.44791620959461836,
+      "mean": 0.26,
+      "std": 0.4397349590046876,
       "method": "zscore"
     },
     "modifier_mass": {
-      "mean": 2.5281249999999997,
-      "std": 5.412751911432574,
+      "mean": 2.3714999999999997,
+      "std": 5.243846621225174,
       "method": "zscore"
     },
     "modifier_ratio": {
-      "mean": 0.0014910014374999998,
-      "std": 0.0031885546845788126,
+      "mean": 0.00139448415,
+      "std": 0.0030809701946423714,
       "method": "zscore"
     },
     "sieve_0071": {
-      "mean": 4.939375,
-      "std": 1.0705959590560623,
+      "mean": 4.9665,
+      "std": 1.0960998698216853,
       "method": "zscore"
     },
     "sieve_0315": {
-      "mean": 13.290000000000001,
-      "std": 2.1070471752531166,
+      "mean": 13.326500000000001,
+      "std": 2.139940296447966,
       "method": "zscore"
     },
     "sieve_0630": {
-      "mean": 28.547500000000003,
-      "std": 3.479715704428711,
+      "mean": 28.5685,
+      "std": 3.4933904209472253,
       "method": "zscore"
     },
     "sieve_10000": {
-      "mean": 98.571875,
-      "std": 0.9050641504071418,
+      "mean": 98.59299999999999,
+      "std": 0.8958592629958556,
       "method": "zscore"
     },
     "sieve_2500": {
-      "mean": 65.88312499999999,
-      "std": 4.21879922519616,
+      "mean": 65.9325,
+      "std": 4.247493348875748,
       "method": "zscore"
     },
     "sieve_5000": {
-      "mean": 89.595,
-      "std": 3.157735834024796,
+      "mean": 89.67299999999999,
+      "std": 3.1706998735992364,
       "method": "zscore"
     },
     "total_mass": {
-      "mean": 1714.590625,
-      "std": 27.193503656505023,
+      "mean": 1718.379,
+      "std": 26.289556154756024,
       "method": "zscore"
     }
   },

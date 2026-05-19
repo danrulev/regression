@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
 train_ridge.py — Обучение Ridge модели с автоматической нормализацией.
+
+python python/train_ridge.py
 """
 import argparse
 import sys

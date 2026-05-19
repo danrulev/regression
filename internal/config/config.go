@@ -18,6 +18,7 @@ type AppConfig struct {
 	Version string `mapstructure:"version"`
 	Mode    string `mapstructure:"mode"`
 	Env     string `mapstructure:"env" validate:"oneof=development staging production"`
+	Model   string `mapstructure:"model"`
 }
 
 // DBConfig настройки базы данных

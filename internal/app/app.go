@@ -21,21 +21,6 @@ import (
 	"go.uber.org/zap"
 )
 
-func getParsedModelPath(defaultPath string) string {
-	// Поддерживаем: go run main.go predict --model export/model_tree.json
-	// Ищем флаг --model в os.Args
-	for i, arg := range os.Args {
-		if arg == "--model" && i+1 < len(os.Args) {
-			return os.Args[i+1]
-		}
-		// Также поддерживаем формат --model=path
-		if len(arg) > 8 && arg[:8] == "--model=" {
-			return arg[8:]
-		}
-	}
-	return defaultPath
-}
-
 func getModeFromArgs() string {
 	// go run main.go predict
 	// os.Args[0] = путь к main.go
@@ -139,7 +124,10 @@ func runPredictMode(
 	repo *repository.Repository,
 	log *zap.Logger,
 ) {
-	modelPath := getParsedModelPath(filepath.Join(cfg.DB.ExportDir, "model_coeffs.json"))
+	modelPath, err := getParsedModelPath(cfg.App.Model)
+	if err != nil {
+		log.Fatal("get model data path failde", zap.Error(err))
+	}
 	// 1. Загружаем обученную модель
 	model, err := service.LoadPredictionModel(modelPath, repo)
 	if err != nil {
@@ -229,4 +217,15 @@ func runSeedMode(ctx context.Context,
 		log.Warn("seed error", zap.Error(err))
 	}
 	log.Info("Seed complete. Next step is to run the PREPARE mode")
+}
+
+func getParsedModelPath(model string) (string, error) {
+	switch model {
+	case "ridge":
+		return "export/model_ridge.json", nil
+	case "tree":
+		return "export/model_tree.json", nil
+	default:
+		return "", fmt.Errorf("invalid model")
+	}
 }
