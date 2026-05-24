@@ -1,4 +1,3 @@
-# utils/validation.py
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import cross_val_score, KFold
@@ -12,16 +11,18 @@ def evaluate_model_cv(
 ) -> Dict[str, Dict[str, float]]:
     results = {}
     n_samples = len(X)
+    # Защита от слишком большого количества сплитов для малого датасета
     n_splits = max(2, min(n_splits, n_samples - 1))
     
-    if n_samples < n_splits + 1:
+    if n_samples < 5:
         return {t: {'mae': 0.0, 'mae_std': 0.0, 'r2': 0.0, 'r2_std': 0.0, 'samples': n_samples} for t in target_names}
-    
+
     cv = KFold(n_splits=n_splits, shuffle=True, random_state=random_state)
-    
+
     for i, target in enumerate(target_names):
         y_target = y.iloc[:, i].values
         try:
+            # Клонируем базовый оценщик для валидации
             estimator = clone(model.estimator) if isinstance(model, MultiOutputRegressor) else clone(model)
             
             mae_scores = -cross_val_score(estimator, X, y_target, cv=cv, scoring='neg_mean_absolute_error')
@@ -41,13 +42,14 @@ def evaluate_model_cv(
     return results
 
 def print_validation_report(results: Dict[str, Dict[str, float]]):
-    print("\n" + "="*60)
+    print("\n" + "=" * 60)
     print("📊 CROSS-VALIDATION REPORT")
-    print("="*60)
+    print("=" * 60)
     for target, metrics in results.items():
         print(f"\n🎯 {target}:")
         print(f"   MAE:  {metrics['mae']:.4f} ± {metrics['mae_std']:.4f}")
         print(f"   R²:   {metrics['r2']:.4f} ± {metrics['r2_std']:.4f}")
-        quality = "✅ Отлично" if metrics['r2'] > 0.9 else "✅ Хорошо" if metrics['r2'] > 0.7 else "⚠️  Удовл." if metrics['r2'] > 0.5 else "❌ Низкое"
+        
+        quality = "✅ Отлично" if metrics['r2'] > 0.9 else "✅ Хорошо" if metrics['r2'] > 0.7 else "️  Удовл." if metrics['r2'] > 0.5 else "❌ Низкое"
         print(f"   Quality: {quality}")
-    print("\n" + "="*60)
+    print("\n" + "=" * 60)

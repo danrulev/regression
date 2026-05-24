@@ -1,0 +1,450 @@
+[
+  {
+    "sample": {
+      "name": "Sample_B_Type_001",
+      "mixture_type": "B",
+      "has_pav": false
+    },
+    "granulometric": {
+      "sieve_45": 100.0,
+      "sieve_315": 100.0,
+      "sieve_224": 99.5,
+      "sieve_16": 98.2,
+      "sieve_112": 85.3,
+      "sieve_8": 68.4,
+      "sieve_56": 52.1,
+      "sieve_4": 41.8,
+      "sieve_2": 32.5,
+      "sieve_1": 24.3,
+      "sieve_063": 12.7,
+      "sieve_0063": 5.2
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 10-20 мм", "category_id": 1, "average_density": 2.65, "true_density": 2.72, "mass_kg_per_ton": 420.0 },
+      { "ingredient_name": "Щебень гранитный фр. 5-10 мм", "category_id": 1, "average_density": 2.63, "true_density": 2.70, "mass_kg_per_ton": 280.0 },
+      { "ingredient_name": "Песок кварцевый", "category_id": 1, "average_density": 2.60, "true_density": 2.65, "mass_kg_per_ton": 185.0 },
+      { "ingredient_name": "Минеральный порошок", "category_id": 3, "average_density": 2.70, "true_density": 2.80, "mass_kg_per_ton": 68.0 },
+      { "ingredient_name": "Битум БНД 60/90", "category_id": 2, "average_density": 1.02, "true_density": 1.05, "mass_kg_per_ton": 47.0 }
+    ],
+    "test_results": [
+      { "target_property": "bulk_density", "actual_value": 2.42, "required_min": 2.3, "required_max": 2.5 },
+      { "target_property": "max_density", "actual_value": 2.51, "required_min": 2.4, "required_max": 2.6 },
+      { "target_property": "air_voids", "actual_value": 4.1, "required_min": 3.5, "required_max": 5.5 },
+      { "target_property": "voids_in_mineral_aggregate", "actual_value": 13.8, "required_min": 12.0 },
+      { "target_property": "voids_filled_with_bitumen_binders", "actual_value": 70.2, "required_min": 65.0, "required_max": 78.0 },
+      { "target_property": "average_track_depth", "actual_value": 2.1, "required_max": 4.0 },
+      { "target_property": "water_resistance", "actual_value": 0.93, "required_min": 0.85 },
+      { "target_property": "marshall_destructive_load", "actual_value": 7850, "required_min": 5340 },
+      { "target_property": "marshall_deformation", "actual_value": 3.2, "required_min": 2.0, "required_max": 4.0 }
+    ],
+    "mixing_params": {
+      "total_mix_mass_kg": 1000,
+      "bitumen_mass_kg": 47.0,
+      "pav_present": false
+    }
+  },
+  {
+    "sample": {
+      "name": "Sample_C_Type_002",
+      "mixture_type": "C",
+      "has_pav": true
+    },
+    "granulometric": {
+      "sieve_45": 100.0,
+      "sieve_315": 100.0,
+      "sieve_224": 100.0,
+      "sieve_16": 99.8,
+      "sieve_112": 95.2,
+      "sieve_8": 82.1,
+      "sieve_56": 68.5,
+      "sieve_4": 56.3,
+      "sieve_2": 45.8,
+      "sieve_1": 36.2,
+      "sieve_063": 22.4,
+      "sieve_0063": 8.9
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень известняковый фр. 5-10 мм", "category_id": 1, "average_density": 2.58, "true_density": 2.68, "mass_kg_per_ton": 310.0 },
+      { "ingredient_name": "Песок природный", "category_id": 1, "average_density": 2.62, "true_density": 2.66, "mass_kg_per_ton": 520.0 },
+      { "ingredient_name": "Минеральный порошок", "category_id": 3, "average_density": 2.72, "true_density": 2.82, "mass_kg_per_ton": 95.0 },
+      { "ingredient_name": "Битум БНД 90/130", "category_id": 2, "average_density": 1.01, "true_density": 1.04, "mass_kg_per_ton": 58.0 },
+      { "ingredient_name": "Адгезионная добавка Adhibond", "category_id": 4, "average_density": 1.05, "true_density": 1.08, "mass_kg_per_ton": 17.0 }
+    ],
+    "test_results": [
+      { "target_property": "bulk_density", "actual_value": 2.38, "required_min": 2.3, "required_max": 2.5 },
+      { "target_property": "max_density", "actual_value": 2.47, "required_min": 2.4, "required_max": 2.6 },
+      { "target_property": "air_voids", "actual_value": 3.9, "required_min": 3.5, "required_max": 5.5 },
+      { "target_property": "voids_in_mineral_aggregate", "actual_value": 14.2, "required_min": 12.0 },
+      { "target_property": "voids_filled_with_bitumen_binders", "actual_value": 72.5, "required_min": 65.0, "required_max": 78.0 },
+      { "target_property": "average_track_depth", "actual_value": 1.8, "required_max": 4.0 },
+      { "target_property": "water_resistance", "actual_value": 0.96, "required_min": 0.85 },
+      { "target_property": "marshall_destructive_load", "actual_value": 6920, "required_min": 5340 },
+      { "target_property": "marshall_deformation", "actual_value": 3.5, "required_min": 2.0, "required_max": 4.0 }
+    ],
+    "fraction_content": [
+      { "ingredient_name": "Щебень известняковый фр. 5-10 мм", "percent": 31.0 },
+      { "ingredient_name": "Песок природный", "percent": 52.0 }
+    ],
+    "mixing_params": {
+      "total_mix_mass_kg": 1000,
+      "bitumen_mass_kg": 58.0,
+      "pav_present": true,
+      "pav_percent_in_bitumen": 0.8
+    }
+  },
+  {
+    "sample": {
+      "name": "Sample_A_Type_003",
+      "mixture_type": "A",
+      "has_pav": false
+    },
+    "granulometric": {
+      "sieve_45": 100.0,
+      "sieve_315": 98.5,
+      "sieve_224": 92.3,
+      "sieve_16": 78.4,
+      "sieve_112": 58.2,
+      "sieve_8": 42.1,
+      "sieve_56": 31.5,
+      "sieve_4": 24.8,
+      "sieve_2": 19.2,
+      "sieve_1": 14.5,
+      "sieve_063": 8.3,
+      "sieve_0063": 3.8
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 20-40 мм", "category_id": 1, "average_density": 2.68, "true_density": 2.75, "mass_kg_per_ton": 480.0 },
+      { "ingredient_name": "Щебень гранитный фр. 10-20 мм", "category_id": 1, "average_density": 2.65, "true_density": 2.72, "mass_kg_per_ton": 320.0 },
+      { "ingredient_name": "Песок кварцевый", "category_id": 1, "average_density": 2.60, "true_density": 2.65, "mass_kg_per_ton": 125.0 },
+      { "ingredient_name": "Минеральный порошок", "category_id": 3, "average_density": 2.70, "true_density": 2.80, "mass_kg_per_ton": 42.0 },
+      { "ingredient_name": "Битум БНД 60/90", "category_id": 2, "average_density": 1.02, "true_density": 1.05, "mass_kg_per_ton": 33.0 }
+    ],
+    "test_results": [
+      { "target_property": "bulk_density", "actual_value": 2.45, "required_min": 2.3, "required_max": 2.5 },
+      { "target_property": "max_density", "actual_value": 2.54, "required_min": 2.4, "required_max": 2.6 },
+      { "target_property": "air_voids", "actual_value": 3.6, "required_min": 3.5, "required_max": 5.5 },
+      { "target_property": "voids_in_mineral_aggregate", "actual_value": 12.9, "required_min": 12.0 },
+      { "target_property": "voids_filled_with_bitumen_binders", "actual_value": 71.8, "required_min": 65.0, "required_max": 78.0 },
+      { "target_property": "average_track_depth", "actual_value": 1.5, "required_max": 4.0 },
+      { "target_property": "water_resistance", "actual_value": 0.91, "required_min": 0.85 },
+      { "target_property": "marshall_destructive_load", "actual_value": 9120, "required_min": 5340 },
+      { "target_property": "marshall_deformation", "actual_value": 2.8, "required_min": 2.0, "required_max": 4.0 }
+    ],
+    "mixing_params": {
+      "total_mix_mass_kg": 1000,
+      "bitumen_mass_kg": 33.0,
+      "pav_present": false
+    }
+  },
+  {
+    "sample": {
+      "name": "Sample_D_Type_004",
+      "mixture_type": "D",
+      "has_pav": false
+    },
+    "granulometric": {
+      "sieve_45": 100.0,
+      "sieve_315": 100.0,
+      "sieve_224": 100.0,
+      "sieve_16": 100.0,
+      "sieve_112": 99.9,
+      "sieve_8": 98.5,
+      "sieve_56": 95.2,
+      "sieve_4": 88.4,
+      "sieve_2": 78.5,
+      "sieve_1": 65.3,
+      "sieve_063": 42.1,
+      "sieve_0063": 15.8
+    },
+    "recipe": [
+      { "ingredient_name": "Песок кварцевый", "category_id": 1, "average_density": 2.62, "true_density": 2.67, "mass_kg_per_ton": 820.0 },
+      { "ingredient_name": "Минеральный порошок", "category_id": 3, "average_density": 2.72, "true_density": 2.82, "mass_kg_per_ton": 115.0 },
+      { "ingredient_name": "Битум БНД 90/130", "category_id": 2, "average_density": 1.01, "true_density": 1.04, "mass_kg_per_ton": 65.0 }
+    ],
+    "test_results": [
+      { "target_property": "bulk_density", "actual_value": 2.35, "required_min": 2.3, "required_max": 2.5 },
+      { "target_property": "max_density", "actual_value": 2.44, "required_min": 2.4, "required_max": 2.6 },
+      { "target_property": "air_voids", "actual_value": 4.2, "required_min": 3.5, "required_max": 5.5 },
+      { "target_property": "voids_in_mineral_aggregate", "actual_value": 15.8, "required_min": 12.0 },
+      { "target_property": "voids_filled_with_bitumen_binders", "actual_value": 73.4, "required_min": 65.0, "required_max": 78.0 },
+      { "target_property": "average_track_depth", "actual_value": 3.2, "required_max": 4.0 },
+      { "target_property": "water_resistance", "actual_value": 0.89, "required_min": 0.85 },
+      { "target_property": "marshall_destructive_load", "actual_value": 5680, "required_min": 5340 },
+      { "target_property": "marshall_deformation", "actual_value": 3.8, "required_min": 2.0, "required_max": 4.0 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "Sample_B_Type_005_PAV",
+      "mixture_type": "B",
+      "has_pav": true
+    },
+    "granulometric": {
+      "sieve_45": 100.0,
+      "sieve_315": 100.0,
+      "sieve_224": 99.8,
+      "sieve_16": 97.5,
+      "sieve_112": 88.2,
+      "sieve_8": 72.5,
+      "sieve_56": 58.4,
+      "sieve_4": 46.2,
+      "sieve_2": 36.8,
+      "sieve_1": 28.5,
+      "sieve_063": 16.2,
+      "sieve_0063": 6.8
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 10-20 мм", "category_id": 1, "average_density": 2.65, "true_density": 2.72, "mass_kg_per_ton": 410.0 },
+      { "ingredient_name": "Щебень гранитный фр. 5-10 мм", "category_id": 1, "average_density": 2.63, "true_density": 2.70, "mass_kg_per_ton": 295.0 },
+      { "ingredient_name": "Песок кварцевый", "category_id": 1, "average_density": 2.60, "true_density": 2.65, "mass_kg_per_ton": 195.0 },
+      { "ingredient_name": "Минеральный порошок", "category_id": 3, "average_density": 2.70, "true_density": 2.80, "mass_kg_per_ton": 72.0 },
+      { "ingredient_name": "Битум БНД 60/90", "category_id": 2, "average_density": 1.02, "true_density": 1.05, "mass_kg_per_ton": 48.0 },
+      { "ingredient_name": "Модификатор Стиробит", "category_id": 4, "average_density": 1.10, "true_density": 1.15, "mass_kg_per_ton": 28.0 }
+    ],
+    "test_results": [
+      { "target_property": "bulk_density", "actual_value": 2.43, "required_min": 2.3, "required_max": 2.5 },
+      { "target_property": "max_density", "actual_value": 2.52, "required_min": 2.4, "required_max": 2.6 },
+      { "target_property": "air_voids", "actual_value": 3.8, "required_min": 3.5, "required_max": 5.5 },
+      { "target_property": "voids_in_mineral_aggregate", "actual_value": 13.5, "required_min": 12.0 },
+      { "target_property": "voids_filled_with_bitumen_binders", "actual_value": 71.9, "required_min": 65.0, "required_max": 78.0 },
+      { "target_property": "average_track_depth", "actual_value": 1.4, "required_max": 4.0 },
+      { "target_property": "water_resistance", "actual_value": 0.97, "required_min": 0.85 },
+      { "target_property": "marshall_destructive_load", "actual_value": 8540, "required_min": 5340 },
+      { "target_property": "marshall_deformation", "actual_value": 2.9, "required_min": 2.0, "required_max": 4.0 }
+    ],
+    "mixing_params": {
+      "total_mix_mass_kg": 1000,
+      "bitumen_mass_kg": 48.0,
+      "pav_present": true,
+      "pav_percent_in_bitumen": 1.2
+    }
+  },
+  {
+    "sample": {
+      "name": "Sample_E_Type_006",
+      "mixture_type": "E",
+      "has_pav": false
+    },
+    "granulometric": {
+      "sieve_45": 100.0,
+      "sieve_315": 100.0,
+      "sieve_224": 99.9,
+      "sieve_16": 99.5,
+      "sieve_112": 98.2,
+      "sieve_8": 95.8,
+      "sieve_56": 91.5,
+      "sieve_4": 85.2,
+      "sieve_2": 75.4,
+      "sieve_1": 62.8,
+      "sieve_063": 38.5,
+      "sieve_0063": 12.4
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 10-20 мм", "category_id": 1, "average_density": 2.65, "true_density": 2.72, "mass_kg_per_ton": 680.0 },
+      { "ingredient_name": "Минеральный порошок", "category_id": 3, "average_density": 2.70, "true_density": 2.80, "mass_kg_per_ton": 28.0 },
+      { "ingredient_name": "Битум БНД 60/90", "category_id": 2, "average_density": 1.02, "true_density": 1.05, "mass_kg_per_ton": 38.0 },
+      { "ingredient_name": "Волокно целлюлозное", "category_id": 4, "average_density": 0.95, "true_density": 1.02, "mass_kg_per_ton": 3.5 }
+    ],
+    "test_results": [
+      { "target_property": "bulk_density", "actual_value": 2.28, "required_min": 2.3, "required_max": 2.5 },
+      { "target_property": "max_density", "actual_value": 2.38, "required_min": 2.4, "required_max": 2.6 },
+      { "target_property": "air_voids", "actual_value": 18.5, "required_min": 3.5, "required_max": 5.5 },
+      { "target_property": "voids_in_mineral_aggregate", "actual_value": 24.2, "required_min": 12.0 },
+      { "target_property": "voids_filled_with_bitumen_binders", "actual_value": 23.5, "required_min": 65.0, "required_max": 78.0 },
+      { "target_property": "average_track_depth", "actual_value": 0.8, "required_max": 4.0 },
+      { "target_property": "water_resistance", "actual_value": 0.78, "required_min": 0.85 },
+      { "target_property": "marshall_destructive_load", "actual_value": 4200, "required_min": 5340 },
+      { "target_property": "marshall_deformation", "actual_value": 1.8, "required_min": 2.0, "required_max": 4.0 }
+    ],
+    "mixing_params": {
+      "total_mix_mass_kg": 1000,
+      "bitumen_mass_kg": 38.0,
+      "pav_present": false
+    }
+  },
+  {
+    "sample": {
+      "name": "Sample_C_Type_007_Recycled",
+      "mixture_type": "C",
+      "has_pav": false
+    },
+    "granulometric": {
+      "sieve_45": 100.0,
+      "sieve_315": 100.0,
+      "sieve_224": 100.0,
+      "sieve_16": 99.5,
+      "sieve_112": 94.8,
+      "sieve_8": 81.5,
+      "sieve_56": 67.2,
+      "sieve_4": 54.8,
+      "sieve_2": 44.5,
+      "sieve_1": 35.2,
+      "sieve_063": 21.8,
+      "sieve_0063": 8.5
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень вторичный фр. 5-10 мм", "category_id": 1, "average_density": 2.45, "true_density": 2.55, "mass_kg_per_ton": 340.0 },
+      { "ingredient_name": "Песок природный", "category_id": 1, "average_density": 2.62, "true_density": 2.66, "mass_kg_per_ton": 480.0 },
+      { "ingredient_name": "Минеральный порошок", "category_id": 3, "average_density": 2.72, "true_density": 2.82, "mass_kg_per_ton": 88.0 },
+      { "ingredient_name": "Битум БНД 90/130", "category_id": 2, "average_density": 1.01, "true_density": 1.04, "mass_kg_per_ton": 62.0 },
+      { "ingredient_name": "Регенератор битума", "category_id": 4, "average_density": 1.08, "true_density": 1.12, "mass_kg_per_ton": 30.0 }
+    ],
+    "test_results": [
+      { "target_property": "bulk_density", "actual_value": 2.36, "required_min": 2.3, "required_max": 2.5 },
+      { "target_property": "max_density", "actual_value": 2.45, "required_min": 2.4, "required_max": 2.6 },
+      { "target_property": "air_voids", "actual_value": 4.0, "required_min": 3.5, "required_max": 5.5 },
+      { "target_property": "voids_in_mineral_aggregate", "actual_value": 14.5, "required_min": 12.0 },
+      { "target_property": "voids_filled_with_bitumen_binders", "actual_value": 72.1, "required_min": 65.0, "required_max": 78.0 },
+      { "target_property": "average_track_depth", "actual_value": 2.4, "required_max": 4.0 },
+      { "target_property": "water_resistance", "actual_value": 0.90, "required_min": 0.85 },
+      { "target_property": "marshall_destructive_load", "actual_value": 6450, "required_min": 5340 },
+      { "target_property": "marshall_deformation", "actual_value": 3.3, "required_min": 2.0, "required_max": 4.0 }
+    ],
+    "fraction_content": [
+      { "ingredient_name": "Щебень вторичный фр. 5-10 мм", "percent": 34.0 }
+    ],
+    "mixing_params": {
+      "total_mix_mass_kg": 1000,
+      "bitumen_mass_kg": 62.0,
+      "pav_present": false
+    }
+  },
+  {
+    "sample": {
+      "name": "Sample_B_Type_008_HighMod",
+      "mixture_type": "B",
+      "has_pav": true
+    },
+    "granulometric": {
+      "sieve_45": 100.0,
+      "sieve_315": 100.0,
+      "sieve_224": 99.6,
+      "sieve_16": 98.0,
+      "sieve_112": 86.5,
+      "sieve_8": 70.2,
+      "sieve_56": 54.8,
+      "sieve_4": 43.5,
+      "sieve_2": 34.2,
+      "sieve_1": 26.0,
+      "sieve_063": 14.5,
+      "sieve_0063": 5.9
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 10-20 мм", "category_id": 1, "average_density": 2.65, "true_density": 2.72, "mass_kg_per_ton": 405.0 },
+      { "ingredient_name": "Щебень гранитный фр. 5-10 мм", "category_id": 1, "average_density": 2.63, "true_density": 2.70, "mass_kg_per_ton": 285.0 },
+      { "ingredient_name": "Песок кварцевый", "category_id": 1, "average_density": 2.60, "true_density": 2.65, "mass_kg_per_ton": 190.0 },
+      { "ingredient_name": "Минеральный порошок", "category_id": 3, "average_density": 2.70, "true_density": 2.80, "mass_kg_per_ton": 70.0 },
+      { "ingredient_name": "Битум ПБВ 60", "category_id": 2, "average_density": 1.03, "true_density": 1.06, "mass_kg_per_ton": 50.0 }
+    ],
+    "test_results": [
+      { "target_property": "bulk_density", "actual_value": 2.44, "required_min": 2.3, "required_max": 2.5 },
+      { "target_property": "max_density", "actual_value": 2.53, "required_min": 2.4, "required_max": 2.6 },
+      { "target_property": "air_voids", "actual_value": 3.7, "required_min": 3.5, "required_max": 5.5 },
+      { "target_property": "voids_in_mineral_aggregate", "actual_value": 13.2, "required_min": 12.0 },
+      { "target_property": "voids_filled_with_bitumen_binders", "actual_value": 72.0, "required_min": 65.0, "required_max": 78.0 },
+      { "target_property": "average_track_depth", "actual_value": 0.9, "required_max": 4.0 },
+      { "target_property": "water_resistance", "actual_value": 0.95, "required_min": 0.85 },
+      { "target_property": "marshall_destructive_load", "actual_value": 9850, "required_min": 5340 },
+      { "target_property": "marshall_deformation", "actual_value": 2.4, "required_min": 2.0, "required_max": 4.0 }
+    ],
+    "mixing_params": {
+      "total_mix_mass_kg": 1000,
+      "bitumen_mass_kg": 50.0,
+      "pav_present": true,
+      "pav_percent_in_bitumen": 0.5
+    }
+  },
+  {
+    "sample": {
+      "name": "Sample_A_Type_009_Heavy",
+      "mixture_type": "A",
+      "has_pav": false
+    },
+    "granulometric": {
+      "sieve_45": 100.0,
+      "sieve_315": 97.8,
+      "sieve_224": 90.5,
+      "sieve_16": 75.2,
+      "sieve_112": 55.8,
+      "sieve_8": 40.5,
+      "sieve_56": 30.2,
+      "sieve_4": 23.5,
+      "sieve_2": 18.0,
+      "sieve_1": 13.8,
+      "sieve_063": 7.9,
+      "sieve_0063": 3.5
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень гранитный фр. 20-40 мм", "category_id": 1, "average_density": 2.68, "true_density": 2.75, "mass_kg_per_ton": 510.0 },
+      { "ingredient_name": "Щебень гранитный фр. 10-20 мм", "category_id": 1, "average_density": 2.65, "true_density": 2.72, "mass_kg_per_ton": 305.0 },
+      { "ingredient_name": "Песок кварцевый", "category_id": 1, "average_density": 2.60, "true_density": 2.65, "mass_kg_per_ton": 115.0 },
+      { "ingredient_name": "Минеральный порошок", "category_id": 3, "average_density": 2.70, "true_density": 2.80, "mass_kg_per_ton": 38.0 },
+      { "ingredient_name": "Битум БНД 60/90", "category_id": 2, "average_density": 1.02, "true_density": 1.05, "mass_kg_per_ton": 32.0 }
+    ],
+    "test_results": [
+      { "target_property": "bulk_density", "actual_value": 2.46, "required_min": 2.3, "required_max": 2.5 },
+      { "target_property": "max_density", "actual_value": 2.55, "required_min": 2.4, "required_max": 2.6 },
+      { "target_property": "air_voids", "actual_value": 3.5, "required_min": 3.5, "required_max": 5.5 },
+      { "target_property": "voids_in_mineral_aggregate", "actual_value": 12.5, "required_min": 12.0 },
+      { "target_property": "voids_filled_with_bitumen_binders", "actual_value": 72.0, "required_min": 65.0, "required_max": 78.0 },
+      { "target_property": "average_track_depth", "actual_value": 1.2, "required_max": 4.0 },
+      { "target_property": "water_resistance", "actual_value": 0.92, "required_min": 0.85 },
+      { "target_property": "marshall_destructive_load", "actual_value": 10200, "required_min": 5340 },
+      { "target_property": "marshall_deformation", "actual_value": 2.6, "required_min": 2.0, "required_max": 4.0 }
+    ],
+    "mixing_params": {
+      "total_mix_mass_kg": 1000,
+      "bitumen_mass_kg": 32.0,
+      "pav_present": false
+    }
+  },
+  {
+    "sample": {
+      "name": "Sample_C_Type_010_WarmMix",
+      "mixture_type": "C",
+      "has_pav": true
+    },
+    "granulometric": {
+      "sieve_45": 100.0,
+      "sieve_315": 100.0,
+      "sieve_224": 100.0,
+      "sieve_16": 99.9,
+      "sieve_112": 96.5,
+      "sieve_8": 84.2,
+      "sieve_56": 70.5,
+      "sieve_4": 58.2,
+      "sieve_2": 47.5,
+      "sieve_1": 37.8,
+      "sieve_063": 24.2,
+      "sieve_0063": 9.5
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень известняковый фр. 5-10 мм", "category_id": 1, "average_density": 2.58, "true_density": 2.68, "mass_kg_per_ton": 325.0 },
+      { "ingredient_name": "Песок природный", "category_id": 1, "average_density": 2.62, "true_density": 2.66, "mass_kg_per_ton": 505.0 },
+      { "ingredient_name": "Минеральный порошок", "category_id": 3, "average_density": 2.72, "true_density": 2.82, "mass_kg_per_ton": 92.0 },
+      { "ingredient_name": "Битум БНД 90/130", "category_id": 2, "average_density": 1.01, "true_density": 1.04, "mass_kg_per_ton": 56.0 },
+      { "ingredient_name": "Добавка для тёплого асфальта", "category_id": 4, "average_density": 1.12, "true_density": 1.18, "mass_kg_per_ton": 22.0 }
+    ],
+    "test_results": [
+      { "target_property": "bulk_density", "actual_value": 2.39, "required_min": 2.3, "required_max": 2.5 },
+      { "target_property": "max_density", "actual_value": 2.48, "required_min": 2.4, "required_max": 2.6 },
+      { "target_property": "air_voids", "actual_value": 3.8, "required_min": 3.5, "required_max": 5.5 },
+      { "target_property": "voids_in_mineral_aggregate", "actual_value": 14.0, "required_min": 12.0 },
+      { "target_property": "voids_filled_with_bitumen_binders", "actual_value": 72.8, "required_min": 65.0, "required_max": 78.0 },
+      { "target_property": "average_track_depth", "actual_value": 1.9, "required_max": 4.0 },
+      { "target_property": "water_resistance", "actual_value": 0.94, "required_min": 0.85 },
+      { "target_property": "marshall_destructive_load", "actual_value": 7250, "required_min": 5340 },
+      { "target_property": "marshall_deformation", "actual_value": 3.1, "required_min": 2.0, "required_max": 4.0 }
+    ],
+    "fraction_content": [
+      { "ingredient_name": "Щебень известняковый фр. 5-10 мм", "percent": 32.5 },
+      { "ingredient_name": "Песок природный", "percent": 50.5 }
+    ],
+    "mixing_params": {
+      "total_mix_mass_kg": 1000,
+      "bitumen_mass_kg": 56.0,
+      "pav_present": true,
+      "pav_percent_in_bitumen": 1.5
+    }
+  }
+]

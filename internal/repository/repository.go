@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"log"
 	"regression/internal/models"
 	"time"
 
@@ -67,9 +68,9 @@ func (r *Repository) CreateFullSample(ctx context.Context, sample models.CreateF
 	// ========================================================================
 
 	queryRecipe := `
-		INSERT INTO recipe_composition (sample_id, ingredient_id, mass_kg_per_ton, mass_kg_per_batch) 
-		VALUES (?, ?, ?, ?)
-	`
+    INSERT INTO recipe_composition (sample_id, ingredient_id, average_density, true_density, mass_kg_per_ton, mass_kg_per_batch) 
+    VALUES (?, ?, ?, ?, ?, ?)
+`
 	for _, comp := range sample.Recipe {
 		// mass_kg_per_batch может быть nil
 		var batchMass sql.NullFloat64
@@ -77,11 +78,14 @@ func (r *Repository) CreateFullSample(ctx context.Context, sample models.CreateF
 			batchMass = sql.NullFloat64{Float64: *comp.MassKgPerBatch, Valid: true}
 		}
 
+		// 🔧 ИСПРАВЛЕНО: порядок параметров теперь совпадает с порядком колонок!
 		_, err := tx.ExecContext(ctx, queryRecipe,
-			sampleID,
-			comp.IngredientID,
-			comp.MassKgPerTon, // NEW: масса на тонну (обязательно)
-			batchMass,         // NEW: масса на замес (опционально)
+			sampleID,            // 1. sample_id
+			comp.IngredientID,   // 2. ingredient_id ← БЫЛО: AverageDensity
+			comp.AverageDensity, // 3. average_density ← БЫЛО: TrueDensity
+			comp.TrueDensity,    // 4. true_density ← БЫЛО: IngredientID
+			comp.MassKgPerTon,   // 5. mass_kg_per_ton ← БЫЛО: MassKgPerBatch
+			batchMass,           // 6. mass_kg_per_batch
 		)
 		if err != nil {
 			return fmt.Errorf("insert recipe composition: %w", err)
@@ -240,7 +244,7 @@ func (r *Repository) GetFullSample(ctx context.Context, sampleID int64) (*models
 
 	queryRecipe := `
 		SELECT 
-			rc.id, rc.sample_id, rc.ingredient_id, 
+			rc.id, rc.sample_id, rc.ingredient_id, rc.average_density, rc.true_density,
 			rc.mass_kg_per_ton, rc.mass_kg_per_batch
 		FROM recipe_composition rc
 		WHERE rc.sample_id = ? ORDER BY rc.id
@@ -343,20 +347,7 @@ func (r *Repository) GetFullSample(ctx context.Context, sampleID int64) (*models
 	return result, nil
 }
 
-// =============================================================================
-// GetFullSamples — экспорт валидных образцов для обучения
-// =============================================================================
-
-// GetFullSamples экспортирует все валидные образцы для обучения
-// Обновлено: фильтрация по mixture_type и has_pav (опционально)
 func (r *Repository) GetFullSamples(ctx context.Context, filter *models.SampleFilter) ([]models.ExportFullSample, error) {
-	// ========================================================================
-	// 1. Формируем запрос на получение ID образцов с фильтрами
-	// ========================================================================
-
-	// SampleFilter — структура для гибкой фильтрации (см. ниже)
-	// Если filter == nil — берём все образцы
-
 	query := `SELECT id FROM samples WHERE 1=1`
 	args := []interface{}{}
 
@@ -378,8 +369,18 @@ func (r *Repository) GetFullSamples(ctx context.Context, filter *models.SampleFi
 			args = append(args, *filter.MaxCreatedAt)
 		}
 	}
+	if filter != nil && filter.Limit != nil {
+		query += ` LIMIT ?`
+		args = append(args, *filter.Limit)
+	}
+	if filter != nil && filter.Offset != nil {
+		query += ` OFFSET ?`
+		args = append(args, *filter.Offset)
+	}
 
 	query += ` ORDER BY id`
+
+	log.Printf("🔍 GetFullSamples query: %s, args: %v", query, args) // ← DEBUG LOG
 
 	var ids []int64
 	err := r.db.SelectContext(ctx, &ids, query, args...)
@@ -387,29 +388,27 @@ func (r *Repository) GetFullSamples(ctx context.Context, filter *models.SampleFi
 		return nil, fmt.Errorf("get sample ids: %w", err)
 	}
 
+	log.Printf("📊 Found %d sample IDs", len(ids)) // ← DEBUG LOG
+
 	if len(ids) == 0 {
+		// 🔧 Проверка: есть ли вообще записи в таблице?
+		var total int
+		_ = r.db.GetContext(ctx, &total, `SELECT COUNT(*) FROM samples`)
+		log.Printf("⚠️  No samples match filter. Total samples in DB: %d", total) // ← DEBUG LOG
 		return []models.ExportFullSample{}, nil
 	}
 
-	// ========================================================================
-	// 2. Загружаем каждый образец полностью (в транзакции для производительности)
-	// ========================================================================
-
-	// Оптимизация: используем одну транзакцию для всех выборок
-	// (если БД поддерживает read-committed, это безопасно для чтения)
-
 	result := make([]models.ExportFullSample, 0, len(ids))
-
 	for _, id := range ids {
 		sample, err := r.GetFullSample(ctx, id)
 		if err != nil {
-			// Логируем ошибку, но продолжаем обработку остальных
-			// В продакшене: r.logger.Warn("failed to load sample", "id", id, "err", err)
+			log.Printf("⚠️  Failed to load sample %d: %v", id, err) // ← DEBUG LOG
 			continue
 		}
 		result = append(result, *sample)
 	}
 
+	log.Printf("✅ Loaded %d full samples", len(result)) // ← DEBUG LOG
 	return result, nil
 }
 
@@ -424,24 +423,9 @@ func (r *Repository) GetIngredients(ctx context.Context) ([]models.Ingredient, e
 	return ingredients, nil
 }
 
-// GetIngredientsByCategory возвращает ингредиенты по категории
-func (r *Repository) GetIngredientsByCategory(ctx context.Context, categoryID int64) ([]models.Ingredient, error) {
-	query := `
-		SELECT id, name, category_id, created_at, updated_at 
-		FROM ingredients 
-		WHERE category_id = ? ORDER BY name
-	`
-	var ingredients []models.Ingredient
-	err := r.db.SelectContext(ctx, &ingredients, query, categoryID)
-	if err != nil {
-		return nil, fmt.Errorf("get ingredients by category: %w", err)
-	}
-	return ingredients, nil
-}
-
 // GetIngredient возвращает ингредиент по ID
 func (r *Repository) GetIngredient(ctx context.Context, ingredientID int64) (*models.Ingredient, error) {
-	query := `SELECT id, name, density, category_id, created_at, updated_at FROM ingredients WHERE id = ?`
+	query := `SELECT id, name, category_id, created_at, updated_at FROM ingredients WHERE id = ?`
 	var ingredient models.Ingredient
 	err := r.db.GetContext(ctx, &ingredient, query, ingredientID)
 	if err != nil {
@@ -455,42 +439,17 @@ func (r *Repository) GetIngredient(ctx context.Context, ingredientID int64) (*mo
 
 // GetIngredientByName возвращает ингредиент по имени (регистронезависимый поиск)
 func (r *Repository) GetIngredientByName(ctx context.Context, ingredientName string) (*models.Ingredient, error) {
-	query := `SELECT id, name, density, category_id, created_at, updated_at FROM ingredients WHERE LOWER(name) = LOWER(?)`
+	query := `SELECT id, name, category_id, created_at, updated_at FROM ingredients WHERE LOWER(name) = LOWER(?)`
 	var ingredient models.Ingredient
 	err := r.db.GetContext(ctx, &ingredient, query, ingredientName)
 	if err != nil {
-		if err == sql.ErrNoRows {
-			return nil, fmt.Errorf("ingredient not found: %s", ingredientName)
-		}
-		return nil, fmt.Errorf("get ingredient by name: %w", err)
+		return nil, err
 	}
 	return &ingredient, nil
 }
 
-// GetCategories возвращает все категории
-func (r *Repository) GetCategories(ctx context.Context) ([]models.Category, error) {
-	query := `SELECT id, name FROM categories ORDER BY name`
-	var categories []models.Category
-	err := r.db.SelectContext(ctx, &categories, query)
-	if err != nil {
-		return nil, fmt.Errorf("get categories: %w", err)
-	}
-	return categories, nil
-}
-
-// GetTargetProperties возвращает все целевые свойства
-func (r *Repository) GetTargetProperties(ctx context.Context) ([]models.TargetProperty, error) {
-	query := `SELECT id, name, unit, min_value, max_value FROM target_properties ORDER BY name`
-	var properties []models.TargetProperty
-	err := r.db.SelectContext(ctx, &properties, query)
-	if err != nil {
-		return nil, fmt.Errorf("get target properties: %w", err)
-	}
-	return properties, nil
-}
-
 func (r *Repository) GetTargetPropertyByName(ctx context.Context, name string) (*models.TargetProperty, error) {
-	query := `SELECT id, name, unit, min_value, max_value FROM target_properties WHERE name = ?`
+	query := `SELECT id, name, unit, min_value, max_value, description, gost_reference FROM target_properties WHERE name = ?`
 
 	var property models.TargetProperty
 	err := r.db.GetContext(ctx, &property, query, name)
@@ -500,79 +459,11 @@ func (r *Repository) GetTargetPropertyByName(ctx context.Context, name string) (
 	return &property, nil
 }
 
-// GetReceipeComposition возвращает состав рецепта для образца
-// Примечание: намеренно сохранено название с опечаткой для совместимости
-func (r *Repository) GetReceipeComposition(ctx context.Context, sampleID int64) ([]models.RecipeComposition, error) {
-	query := `
-		SELECT 
-			rc.id, rc.sample_id, rc.ingredient_id, i.category_id,
-			rc.density, rc.mass_kg 
-		FROM recipe_composition rc
-		JOIN ingredients i ON rc.ingredient_id = i.id
-		WHERE rc.sample_id = ? ORDER BY rc.id
-	`
-	var composition []models.RecipeComposition
-	err := r.db.SelectContext(ctx, &composition, query, sampleID)
-	if err != nil {
-		return nil, fmt.Errorf("get recipe composition: %w", err)
-	}
-	return composition, nil
-}
-
-// GetGranulometric возвращает гранулометрический состав для образца
-func (r *Repository) GetGranulometric(ctx context.Context, sampleID int64) (*models.Granulometric, error) {
-	query := `
-		SELECT id, sample_id, sieve_0071, sieve_0315, sieve_0630, 
-		       sieve_2500, sieve_5000, sieve_10000 
-		FROM granulometric 
-		WHERE sample_id = ?
-	`
-	var granulometric models.Granulometric
-	err := r.db.GetContext(ctx, &granulometric, query, sampleID)
-	if err != nil {
-		if err == sql.ErrNoRows {
-			return nil, fmt.Errorf("granulometric not found for sample: %d", sampleID)
-		}
-		return nil, fmt.Errorf("get granulometric: %w", err)
-	}
-	return &granulometric, nil
-}
-
-// GetTestResults возвращает результаты испытаний для образца
-func (r *Repository) GetTestResults(ctx context.Context, sampleID int64) ([]models.TestResult, error) {
-	query := `
-		SELECT id, sample_id, target_property_id, property_value, created_at 
-		FROM test_results 
-		WHERE sample_id = ? ORDER BY target_property_id
-	`
-	var results []models.TestResult
-	err := r.db.SelectContext(ctx, &results, query, sampleID)
-	if err != nil {
-		return nil, fmt.Errorf("get test results: %w", err)
-	}
-	return results, nil
-}
-
-// GetActivityCoefficient вспомогательный метод: получить коэффициент активности для ингредиента и свойства
-func (r *Repository) GetActivityCoefficient(ctx context.Context, ingredientID, targetPropertyID int64) (float64, error) {
-	query := `SELECT activity_coef FROM ingredient_activity_coefficients WHERE ingredient_id = ? AND target_property_id = ?`
-	var coef float64
-	err := r.db.GetContext(ctx, &coef, query, ingredientID, targetPropertyID)
-	if err != nil {
-		if err == sql.ErrNoRows {
-			// Возвращаем дефолтное значение 1.0 если коэффициент не задан
-			return 1.0, nil
-		}
-		return 0, fmt.Errorf("get activity coefficient: %w", err)
-	}
-	return coef, nil
-}
-
 func (r Repository) CreateIngredient(ctx context.Context, ingredient models.Ingredient) (int64, error) {
 	query := `
-		INSERT INTO ingredients (name, density, category_id, created_at, updated_at) VALUES (?, ?, ?, ?, ?)
+		INSERT INTO ingredients (name, category_id, created_at, updated_at) VALUES (?, ?, ?, ?)
 	`
-	res, err := r.db.ExecContext(ctx, query, ingredient.Name, ingredient.Density, ingredient.CategoryID, time.Now().Unix(), time.Now().Unix())
+	res, err := r.db.ExecContext(ctx, query, ingredient.Name, ingredient.CategoryID, time.Now().Unix(), time.Now().Unix())
 	if err != nil {
 		return 0, fmt.Errorf("create ingredient: %w", err)
 	}
@@ -583,4 +474,69 @@ func (r Repository) CreateIngredient(ctx context.Context, ingredient models.Ingr
 	}
 
 	return id, nil
+}
+
+func (r Repository) GetAllCategories(ctx context.Context) ([]models.Category, error) {
+	query := `SELECT id, name FROM categories ORDER BY name`
+	var categories []models.Category
+	err := r.db.SelectContext(ctx, &categories, query)
+	if err != nil {
+		return nil, fmt.Errorf("get categories: %w", err)
+	}
+
+	return categories, nil
+}
+
+func (r Repository) GetAllTargetProperties(ctx context.Context) ([]models.TargetProperty, error) {
+	query := `SELECT id, name, unit, min_value, max_value, description, gost_reference FROM target_properties ORDER BY name`
+	var properties []models.TargetProperty
+	err := r.db.SelectContext(ctx, &properties, query)
+	if err != nil {
+		return nil, fmt.Errorf("get target properties: %w", err)
+	}
+
+	return properties, nil
+}
+
+func (r *Repository) GetOrCreateIngredient(ctx context.Context, name string, categoryID int64) (int64, error) {
+	// Сначала пробуем найти существующий
+	var id int64
+	err := r.db.QueryRowContext(ctx,
+		"SELECT id FROM ingredients WHERE name = ?", name).Scan(&id)
+
+	if err == nil {
+		return id, nil // Найден
+	}
+	if err != sql.ErrNoRows {
+		return 0, fmt.Errorf("query ingredient: %w", err)
+	}
+
+	// 🔧 Не найден — создаём новый
+	// Важно: используем Exec, а не QueryRow, и правильно получаем LastInsertId
+	result, err := r.db.ExecContext(ctx,
+		`INSERT INTO ingredients (name, category_id, created_at, updated_at) 
+		 VALUES (?, ?, strftime('%s', 'now'), strftime('%s', 'now'))`,
+		name, categoryID,
+	)
+	if err != nil {
+		// 🔧 Проверяем на конфликт уникальности (может быть race condition)
+		if err.Error() == "UNIQUE constraint failed: ingredients.name" ||
+			err.Error() == "constraint failed: UNIQUE constraint failed: ingredients.name" {
+			// Повторный поиск после конфликта
+			err = r.db.QueryRowContext(ctx,
+				"SELECT id FROM ingredients WHERE name = ?", name).Scan(&id)
+			if err == nil {
+				return id, nil
+			}
+		}
+		return 0, fmt.Errorf("insert ingredient: %w", err)
+	}
+
+	// 🔧 КРИТИЧНО: правильно получаем ID новой записи
+	ingredientID, err := result.LastInsertId()
+	if err != nil {
+		return 0, fmt.Errorf("get last insert id: %w", err)
+	}
+
+	return ingredientID, nil
 }

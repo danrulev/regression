@@ -16,12 +16,11 @@ type Category struct {
 
 // Ingredient соответствует таблице ingredients
 type Ingredient struct {
-	ID         int64   `db:"id" json:"id"`
-	Name       string  `db:"name" json:"name"`
-	Density    float64 `db:"density" json:"density"` // NOT NULL в новой схеме
-	CategoryID int64   `db:"category_id" json:"category_id"`
-	CreatedAt  int64   `db:"created_at" json:"created_at"` // Unix timestamp
-	UpdatedAt  int64   `db:"updated_at" json:"updated_at"` // Unix timestamp
+	ID         int64  `db:"id" json:"id"`
+	Name       string `db:"name" json:"name"`
+	CategoryID int64  `db:"category_id" json:"category_id"`
+	CreatedAt  int64  `db:"created_at" json:"created_at"` // Unix timestamp
+	UpdatedAt  int64  `db:"updated_at" json:"updated_at"` // Unix timestamp
 }
 
 // =============================================================================
@@ -69,6 +68,8 @@ type Sample struct {
 type RecipeComposition struct {
 	ID             int64           `db:"id" json:"id"`
 	SampleID       int64           `db:"sample_id" json:"sample_id"`
+	AverageDensity *float64        `db:"average_density" json:"average_density,omitempty"`
+	TrueDensity    *float64        `db:"true_density" json:"true_density,omitempty"`
 	IngredientID   int64           `db:"ingredient_id" json:"ingredient_id"`
 	MassKgPerTon   float64         `db:"mass_kg_per_ton" json:"mass_kg_per_ton"`     // NEW: масса на тонну (обязательно)
 	MassKgPerBatch sql.NullFloat64 `db:"mass_kg_per_batch" json:"mass_kg_per_batch"` // NEW: масса на замес (опционально)
@@ -159,6 +160,8 @@ type SampleBase struct {
 // RecipeComponent — компонент рецепта (для создания)
 type RecipeComponent struct {
 	IngredientID   int64    `json:"ingredient_id"`
+	AverageDensity *float64 `json:"average_density,omitempty"`
+	TrueDensity    *float64 `json:"true_density,omitempty"`
 	MassKgPerTon   float64  `json:"mass_kg_per_ton"`             // Обязательно
 	MassKgPerBatch *float64 `json:"mass_kg_per_batch,omitempty"` // Опционально
 }
@@ -221,8 +224,10 @@ type PredictRequest struct {
 
 // RecipeRequest — компонент рецепта для прогноза
 type RecipeRequest struct {
-	IngredientID int64   `json:"ingredient_id"`
-	MassKgPerTon float64 `json:"mass_kg_per_ton"`
+	IngredientID   int64    `json:"ingredient_id"`
+	AverageDensity *float64 `json:"average_density,omitempty"`
+	TrueDensity    *float64 `json:"true_density,omitempty"`
+	MassKgPerTon   float64  `json:"mass_kg_per_ton"`
 }
 
 // MixingParamsPredict — параметры замешивания для прогноза

@@ -46,8 +46,11 @@ func (h *Handler) Init() *gin.Engine {
 }
 
 func (h *Handler) initRoutes(router *gin.Engine) {
-	router.POST("/predict", h.predict)
-	router.GET("/ingredients", h.ingredients)
+	api := router.Group("/api")
+	{
+		api.POST("/predict", h.predict)
+		api.GET("/ingredients", h.ingredients)
+	}
 }
 
 func (h *Handler) predict(c *gin.Context) {

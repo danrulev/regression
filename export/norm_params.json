@@ -2,142 +2,317 @@
   "feature_params": {
     "aggregate_density": {
       "feature_name": "aggregate_density",
-      "mean": 2.641599999999995,
-      "std": 0.03561999325656858,
+      "mean": 2.6246548136319943,
+      "std": 0.03290395179436818,
       "method": "zscore"
     },
     "aggregate_mass": {
       "feature_name": "aggregate_mass",
-      "mean": 1562.445,
-      "std": 18.766938078016896,
+      "mean": 850,
+      "std": 73.14369419163897,
+      "method": "zscore"
+    },
+    "aggregate_ratio": {
+      "feature_name": "aggregate_ratio",
+      "mean": 0.8686050140297092,
+      "std": 0.043005975241581104,
       "method": "zscore"
     },
     "bitumen_density": {
       "feature_name": "bitumen_density",
-      "mean": 1.0217500000000017,
-      "std": 0.007189991648082607,
+      "mean": 1.017,
+      "std": 0.006749485577105536,
       "method": "zscore"
     },
     "bitumen_mass": {
       "feature_name": "bitumen_mass",
-      "mean": 65.0275,
-      "std": 8.092927227247733,
+      "mean": 48.9,
+      "std": 11.675710780171896,
       "method": "zscore"
     },
     "bitumen_ratio": {
       "feature_name": "bitumen_ratio",
-      "mean": 0.03781803033039224,
-      "std": 0.004496684032393733,
+      "mean": 0.049950199369554256,
+      "std": 0.011101016123974647,
       "method": "zscore"
     },
     "filler_mass": {
       "feature_name": "filler_mass",
-      "mean": 88.535,
-      "std": 24.37662557393577,
+      "mean": 70.8,
+      "std": 27.951545375683416,
       "method": "zscore"
     },
-    "modifier_activity": {
-      "feature_name": "modifier_activity",
-      "mean": 0.26,
-      "std": 0.43973495900468684,
+    "filler_ratio": {
+      "feature_name": "filler_ratio",
+      "mean": 0.07140605289022198,
+      "std": 0.02649402191751732,
+      "method": "zscore"
+    },
+    "fraction_13": {
+      "feature_name": "fraction_13",
+      "mean": 34,
+      "std": 1,
+      "method": "zscore"
+    },
+    "fraction_6": {
+      "feature_name": "fraction_6",
+      "mean": 31.75,
+      "std": 1.0606601717798212,
+      "method": "zscore"
+    },
+    "fraction_7": {
+      "feature_name": "fraction_7",
+      "mean": 51.25,
+      "std": 1.0606601717798212,
+      "method": "zscore"
+    },
+    "mix_bitumen_mass": {
+      "feature_name": "mix_bitumen_mass",
+      "mean": 47.111111111111114,
+      "std": 10.833333333333334,
+      "method": "zscore"
+    },
+    "mix_pav_percent": {
+      "feature_name": "mix_pav_percent",
+      "mean": 1,
+      "std": 0.43969686527576396,
+      "method": "zscore"
+    },
+    "mix_pav_present": {
+      "feature_name": "mix_pav_present",
+      "mean": 0.4444444444444444,
+      "std": 0.5270462766947299,
+      "method": "zscore"
+    },
+    "mix_total_mass": {
+      "feature_name": "mix_total_mass",
+      "mean": 1000,
+      "std": 1,
+      "method": "zscore"
+    },
+    "mixture_A": {
+      "feature_name": "mixture_A",
+      "mean": 1,
+      "std": 1,
+      "method": "zscore"
+    },
+    "mixture_B": {
+      "feature_name": "mixture_B",
+      "mean": 1,
+      "std": 1,
+      "method": "zscore"
+    },
+    "mixture_C": {
+      "feature_name": "mixture_C",
+      "mean": 1,
+      "std": 1,
+      "method": "zscore"
+    },
+    "mixture_D": {
+      "feature_name": "mixture_D",
+      "mean": 1,
+      "std": 1,
+      "method": "zscore"
+    },
+    "mixture_E": {
+      "feature_name": "mixture_E",
+      "mean": 1,
+      "std": 1,
       "method": "zscore"
     },
     "modifier_mass": {
       "feature_name": "modifier_mass",
-      "mean": 2.3714999999999997,
-      "std": 5.243846621225183,
+      "mean": 10.05,
+      "std": 12.733267888138972,
       "method": "zscore"
     },
     "modifier_ratio": {
       "feature_name": "modifier_ratio",
-      "mean": 0.0013944841339348243,
-      "std": 0.0030809701573787664,
+      "mean": 0.010038733710514388,
+      "std": 0.012476079175234623,
       "method": "zscore"
     },
-    "sieve_0071": {
-      "feature_name": "sieve_0071",
-      "mean": 4.966499999999999,
-      "std": 1.0960998698216855,
+    "sieve_0063": {
+      "feature_name": "sieve_0063",
+      "mean": 8.03,
+      "std": 3.8741450669792945,
       "method": "zscore"
     },
-    "sieve_0315": {
-      "feature_name": "sieve_0315",
-      "mean": 13.326500000000003,
-      "std": 2.1399402964479664,
+    "sieve_063": {
+      "feature_name": "sieve_063",
+      "mean": 20.86,
+      "std": 11.696077215127398,
       "method": "zscore"
     },
-    "sieve_0630": {
-      "feature_name": "sieve_0630",
-      "mean": 28.568500000000007,
-      "std": 3.4933904209472244,
+    "sieve_1": {
+      "feature_name": "sieve_1",
+      "mean": 34.440000000000005,
+      "std": 17.65264852649596,
       "method": "zscore"
     },
-    "sieve_10000": {
-      "feature_name": "sieve_10000",
-      "mean": 98.59300000000003,
-      "std": 0.8958592629958569,
+    "sieve_112": {
+      "feature_name": "sieve_112",
+      "mean": 85.85999999999999,
+      "std": 16.002235954876916,
       "method": "zscore"
     },
-    "sieve_2500": {
-      "feature_name": "sieve_2500",
-      "mean": 65.93249999999999,
-      "std": 4.247493348875748,
+    "sieve_16": {
+      "feature_name": "sieve_16",
+      "mean": 94.6,
+      "std": 9.451866364786257,
       "method": "zscore"
     },
-    "sieve_5000": {
-      "feature_name": "sieve_5000",
-      "mean": 89.67299999999999,
-      "std": 3.1706998735992364,
+    "sieve_2": {
+      "feature_name": "sieve_2",
+      "mean": 43.24,
+      "std": 20.432392583020388,
+      "method": "zscore"
+    },
+    "sieve_224": {
+      "feature_name": "sieve_224",
+      "mean": 98.16,
+      "std": 3.592337524354983,
+      "method": "zscore"
+    },
+    "sieve_315": {
+      "feature_name": "sieve_315",
+      "mean": 99.63,
+      "std": 0.7972870666621075,
+      "method": "zscore"
+    },
+    "sieve_4": {
+      "feature_name": "sieve_4",
+      "mean": 52.27,
+      "std": 21.73900999483545,
+      "method": "zscore"
+    },
+    "sieve_45": {
+      "feature_name": "sieve_45",
+      "mean": 100,
+      "std": 1,
+      "method": "zscore"
+    },
+    "sieve_56": {
+      "feature_name": "sieve_56",
+      "mean": 61.989999999999995,
+      "std": 21.64955478115479,
+      "method": "zscore"
+    },
+    "sieve_8": {
+      "feature_name": "sieve_8",
+      "mean": 73.58000000000001,
+      "std": 19.685121284868934,
       "method": "zscore"
     },
     "total_mass": {
       "feature_name": "total_mass",
-      "mean": 1718.3790000000001,
-      "std": 26.289556154756024,
+      "mean": 979.75,
+      "std": 82.29595980362583,
       "method": "zscore"
     }
   },
   "target_params": {
-    "density_gcm3": {
-      "feature_name": "density_gcm3",
-      "mean": 2.409049999999999,
-      "std": 0.031711600844812386,
+    "air_voids": {
+      "feature_name": "air_voids",
+      "mean": 5.3100000000000005,
+      "std": 4.639552181455064,
       "method": "zscore"
     },
-    "strength_mpa": {
-      "feature_name": "strength_mpa",
-      "mean": 4.0045,
-      "std": 0.8750188799111739,
+    "average_track_depth": {
+      "feature_name": "average_track_depth",
+      "mean": 1.7200000000000002,
+      "std": 0.7284687135812126,
+      "method": "zscore"
+    },
+    "bulk_density": {
+      "feature_name": "bulk_density",
+      "mean": 2.396,
+      "std": 0.05561774297230463,
+      "method": "zscore"
+    },
+    "marshall_deformation": {
+      "feature_name": "marshall_deformation",
+      "mean": 2.9400000000000004,
+      "std": 0.5777350411544878,
+      "method": "zscore"
+    },
+    "marshall_destructive_load": {
+      "feature_name": "marshall_destructive_load",
+      "mean": 7606,
+      "std": 1892.4540211646417,
+      "method": "zscore"
+    },
+    "max_density": {
+      "feature_name": "max_density",
+      "mean": 2.487,
+      "std": 0.05334374898294599,
+      "method": "zscore"
+    },
+    "voids_filled_with_bitumen_binders": {
+      "feature_name": "voids_filled_with_bitumen_binders",
+      "mean": 67.22,
+      "std": 15.383670996655294,
+      "method": "zscore"
+    },
+    "voids_in_mineral_aggregate": {
+      "feature_name": "voids_in_mineral_aggregate",
+      "mean": 14.860000000000003,
+      "std": 3.4085513377712564,
       "method": "zscore"
     },
     "water_resistance": {
       "feature_name": "water_resistance",
-      "mean": 0.9224999999999988,
-      "std": 0.021495587954450977,
+      "mean": 0.915,
+      "std": 0.05400617248673215,
       "method": "zscore"
     }
   },
   "feature_order": [
     "aggregate_density",
     "aggregate_mass",
+    "aggregate_ratio",
     "bitumen_density",
     "bitumen_mass",
     "bitumen_ratio",
     "filler_mass",
-    "modifier_activity",
+    "filler_ratio",
+    "fraction_13",
+    "fraction_6",
+    "fraction_7",
+    "mix_bitumen_mass",
+    "mix_pav_percent",
+    "mix_pav_present",
+    "mix_total_mass",
+    "mixture_A",
+    "mixture_B",
+    "mixture_C",
+    "mixture_D",
+    "mixture_E",
     "modifier_mass",
     "modifier_ratio",
-    "sieve_0071",
-    "sieve_0315",
-    "sieve_0630",
-    "sieve_10000",
-    "sieve_2500",
-    "sieve_5000",
+    "sieve_0063",
+    "sieve_063",
+    "sieve_1",
+    "sieve_112",
+    "sieve_16",
+    "sieve_2",
+    "sieve_224",
+    "sieve_315",
+    "sieve_4",
+    "sieve_45",
+    "sieve_56",
+    "sieve_8",
     "total_mass"
   ],
   "target_order": [
-    "density_gcm3",
-    "strength_mpa",
+    "air_voids",
+    "average_track_depth",
+    "bulk_density",
+    "marshall_deformation",
+    "marshall_destructive_load",
+    "max_density",
+    "voids_filled_with_bitumen_binders",
+    "voids_in_mineral_aggregate",
     "water_resistance"
   ]
 }

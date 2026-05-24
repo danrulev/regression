@@ -16,7 +16,6 @@ INSERT OR IGNORE INTO categories (name) VALUES
 CREATE TABLE IF NOT EXISTS ingredients (
     id INTEGER PRIMARY KEY,  
     name TEXT NOT NULL UNIQUE,
-    density REAL NOT NULL,
     category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
     created_at INTEGER DEFAULT (strftime('%s', 'now')),
     updated_at INTEGER DEFAULT (strftime('%s', 'now'))
@@ -82,6 +81,8 @@ CREATE TABLE IF NOT EXISTS recipe_composition (
     id INTEGER PRIMARY KEY,
     sample_id INTEGER NOT NULL REFERENCES samples(id) ON DELETE CASCADE,
     ingredient_id INTEGER NOT NULL REFERENCES ingredients(id) ON DELETE CASCADE,
+    average_density REAL,
+    true_density REAL,
     mass_kg_per_ton REAL NOT NULL CHECK(mass_kg_per_ton >= 0),  -- масса компонента на 1 тонну смеси
     mass_kg_per_batch REAL,                                     -- масса на замес (если известна)
     UNIQUE(sample_id, ingredient_id)

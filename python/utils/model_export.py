@@ -15,22 +15,15 @@ def export_ridge_model_for_go(
     norm_params: Dict,
     output_path: str
 ) -> Dict:
-    """
-    Экспортирует Ridge модель в JSON, совместимый с Go PredictionModel.
-    """
-    # intercept: target -> value
+    """Экспортирует Ridge модель в JSON, совместимый с Go PredictionModel."""
     intercept = {}
     for i, target in enumerate(target_order):
         intercept[target] = float(model.estimators_[i].intercept_)
     
-    # coefficients: feature -> (target -> coef)
-    # ✅ КРИТИЧНО: внешний цикл по признакам, внутренний по таргетам
     coefficients = {}
     for i, fname in enumerate(feature_order):
         coefficients[fname] = {}
         for j, target in enumerate(target_order):
-            # model.estimators_[j] - модель для j-го таргета
-            # .coef_[i] - коэффициент для i-го признака
             coef = float(model.estimators_[j].coef_[i])
             coefficients[fname][target] = coef
     
@@ -42,7 +35,7 @@ def export_ridge_model_for_go(
         "target_order": target_order,
         "norm_params": norm_params,
         "metadata": {
-            "alpha": getattr(model.estimators_[0], 'alpha', None),
+            "alpha": float(getattr(model.estimators_[0], 'alpha', 1.0)),
             "n_features": len(feature_order),
             "n_targets": len(target_order)
         }
@@ -62,17 +55,10 @@ def export_tree_model_for_go(
     norm_params: Dict,
     output_path: str
 ) -> Dict:
-    """
-    Экспортирует DecisionTree модель в JSON для Go.
-    """
+    """Экспортирует DecisionTree модель в JSON для Go."""
     def _extract_tree_node(tree, node_id: int, feature_names: List[str]) -> Dict:
-        """Рекурсивно извлекает структуру дерева."""
         if tree.children_left[node_id] == -1:
-            # Листовой узел
-            return {
-                "type": "leaf",
-                "value": float(tree.value[node_id][0][0])
-            }
+            return {"type": "leaf", "value": float(tree.value[node_id][0][0])}
         
         fname = feature_names[tree.feature[node_id]] if tree.feature[node_id] >= 0 else "unknown"
         return {
@@ -87,11 +73,9 @@ def export_tree_model_for_go(
     importances = {}
     
     for i, target in enumerate(target_order):
-        dt = model.estimators_[i]
+        dt = model.estimators_[i] 
         trees[target] = _extract_tree_node(dt.tree_, 0, feature_order)
-        importances[target] = {
-            f: float(v) for f, v in zip(feature_order, dt.feature_importances_)
-        }
+        importances[target] = {f: float(v) for f, v in zip(feature_order, dt.feature_importances_)}
     
     export_data = {
         "model_type": "DecisionTreeRegressor",
@@ -101,7 +85,7 @@ def export_tree_model_for_go(
         "target_order": target_order,
         "norm_params": norm_params,
         "metadata": {
-            "max_depth": getattr(model.estimators_[0], 'max_depth', None),
+            "max_depth": int(getattr(model.estimators_[0], 'max_depth', 6)),
             "n_features": len(feature_order),
             "n_targets": len(target_order)
         }
