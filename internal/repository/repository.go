@@ -286,17 +286,6 @@ func (r *Repository) GetCategories(ctx context.Context) ([]models.Category, erro
 	return categories, nil
 }
 
-// GetTargetProperties возвращает все целевые свойства
-func (r *Repository) GetTargetProperties(ctx context.Context) ([]models.TargetProperty, error) {
-	query := `SELECT id, name, unit, min_value, max_value FROM target_properties ORDER BY name`
-	var properties []models.TargetProperty
-	err := r.db.SelectContext(ctx, &properties, query)
-	if err != nil {
-		return nil, fmt.Errorf("get target properties: %w", err)
-	}
-	return properties, nil
-}
-
 func (r *Repository) GetTargetPropertyByName(ctx context.Context, name string) (*models.TargetProperty, error) {
 	query := `SELECT id, name, unit, min_value, max_value FROM target_properties WHERE name = ?`
 
@@ -306,74 +295,6 @@ func (r *Repository) GetTargetPropertyByName(ctx context.Context, name string) (
 		return nil, fmt.Errorf("get target property by name: %w", err)
 	}
 	return &property, nil
-}
-
-// GetReceipeComposition возвращает состав рецепта для образца
-// Примечание: намеренно сохранено название с опечаткой для совместимости
-func (r *Repository) GetReceipeComposition(ctx context.Context, sampleID int64) ([]models.RecipeComposition, error) {
-	query := `
-		SELECT 
-			rc.id, rc.sample_id, rc.ingredient_id, i.category_id,
-			rc.density, rc.mass_kg 
-		FROM recipe_composition rc
-		JOIN ingredients i ON rc.ingredient_id = i.id
-		WHERE rc.sample_id = ? ORDER BY rc.id
-	`
-	var composition []models.RecipeComposition
-	err := r.db.SelectContext(ctx, &composition, query, sampleID)
-	if err != nil {
-		return nil, fmt.Errorf("get recipe composition: %w", err)
-	}
-	return composition, nil
-}
-
-// GetGranulometric возвращает гранулометрический состав для образца
-func (r *Repository) GetGranulometric(ctx context.Context, sampleID int64) (*models.Granulometric, error) {
-	query := `
-		SELECT id, sample_id, sieve_0071, sieve_0315, sieve_0630, 
-		       sieve_2500, sieve_5000, sieve_10000 
-		FROM granulometric 
-		WHERE sample_id = ?
-	`
-	var granulometric models.Granulometric
-	err := r.db.GetContext(ctx, &granulometric, query, sampleID)
-	if err != nil {
-		if err == sql.ErrNoRows {
-			return nil, fmt.Errorf("granulometric not found for sample: %d", sampleID)
-		}
-		return nil, fmt.Errorf("get granulometric: %w", err)
-	}
-	return &granulometric, nil
-}
-
-// GetTestResults возвращает результаты испытаний для образца
-func (r *Repository) GetTestResults(ctx context.Context, sampleID int64) ([]models.TestResult, error) {
-	query := `
-		SELECT id, sample_id, target_property_id, property_value, created_at 
-		FROM test_results 
-		WHERE sample_id = ? ORDER BY target_property_id
-	`
-	var results []models.TestResult
-	err := r.db.SelectContext(ctx, &results, query, sampleID)
-	if err != nil {
-		return nil, fmt.Errorf("get test results: %w", err)
-	}
-	return results, nil
-}
-
-// GetActivityCoefficient вспомогательный метод: получить коэффициент активности для ингредиента и свойства
-func (r *Repository) GetActivityCoefficient(ctx context.Context, ingredientID, targetPropertyID int64) (float64, error) {
-	query := `SELECT activity_coef FROM ingredient_activity_coefficients WHERE ingredient_id = ? AND target_property_id = ?`
-	var coef float64
-	err := r.db.GetContext(ctx, &coef, query, ingredientID, targetPropertyID)
-	if err != nil {
-		if err == sql.ErrNoRows {
-			// Возвращаем дефолтное значение 1.0 если коэффициент не задан
-			return 1.0, nil
-		}
-		return 0, fmt.Errorf("get activity coefficient: %w", err)
-	}
-	return coef, nil
 }
 
 func (r Repository) CreateIngredient(ctx context.Context, ingredient models.Ingredient) (int64, error) {
