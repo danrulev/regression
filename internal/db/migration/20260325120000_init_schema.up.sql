@@ -9,6 +9,10 @@ CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE CHECK(name IN ('aggregate', 'binder', 'filler', 'modifier', 'water'))
 );
+-- binder - вяжущее
+-- filler - минеральный порошок
+-- aggregate - заполнитель
+-- modifier — модификатор (добавки для улучшения свойств битума, например, полимерные модификаторы типа СБС)
 
 INSERT OR IGNORE INTO categories (name) VALUES 
     ('aggregate'), ('binder'), ('filler'), ('modifier'), ('water');
@@ -30,31 +34,29 @@ CREATE INDEX IF NOT EXISTS idx_ingredients_category ON ingredients(category_id);
 
 CREATE TABLE IF NOT EXISTS target_properties (
     id INTEGER PRIMARY KEY,
-    name TEXT NOT NULL UNIQUE CHECK(name IN ('strength', 'density', 'water_resistance')),
+    name TEXT NOT NULL UNIQUE CHECK(name IN (
+        'max_density',           -- Максимальная плотность, г/см³
+        'bulk_density',          -- Объёмная плотность, г/см³
+        'air_voids',             -- Содержание воздушных пустот (VIM), %
+        'vma',                   -- Пустоты в минеральном заполнителе (VMA), %
+        'vfb',                   -- Пустоты, заполненные битумом (VFB), %
+        'rut_depth',             -- Средняя глубина колеи, мм
+        'water_resistance'       -- Коэффициент водостойкости
+    )),
     unit TEXT NOT NULL,
     min_value REAL,  -- Для валидации аномальных прогнозов
     max_value REAL,
     description TEXT
 );
 
-INSERT OR IGNORE INTO target_properties (name, unit, min_value, max_value) VALUES 
-    ('strength', 'MPa', 1.0, 20.0),
-    ('density', 'g/cm3', 2.0, 3.0),
-    ('water_resistance', 'coef', 0.5, 1.0);
-
--- =============================================================================
--- 3. КОЭФФИЦИЕНТЫ МОДИФИКАТОРОВ
--- =============================================================================
-
-CREATE TABLE IF NOT EXISTS ingredient_activity_coefficients (
-    id INTEGER PRIMARY KEY,
-    ingredient_id INTEGER NOT NULL REFERENCES ingredients(id) ON DELETE CASCADE,
-    target_property_id INTEGER NOT NULL REFERENCES target_properties(id) ON DELETE CASCADE,
-    activity_coef REAL NOT NULL DEFAULT 1.0,
-    UNIQUE(ingredient_id, target_property_id)
-);
-
-CREATE INDEX IF NOT EXISTS idx_ingredient_lookup ON ingredient_activity_coefficients(ingredient_id, target_property_id);
+INSERT OR IGNORE INTO target_properties (name, unit, min_value, max_value, description) VALUES 
+    ('max_density', 'g/cm3', 2.3, 2.6, 'Максимальная плотность'),
+    ('bulk_density', 'g/cm3', 2.2, 2.5, 'Объёмная плотность'),
+    ('air_voids', 'percent', 1.5, 6.0, 'Содержание воздушных пустот'),
+    ('vma', 'percent', 10.0, 20.0, 'Пустоты в минеральном заполнителе (ПМЗ)'),
+    ('vfb', 'percent', 60.0, 90.0, 'Пустоты, наполненные битумным вяжущим (ПНБ)'),
+    ('rut_depth', 'mm', 0.0, 10.0, 'Средняя глубина колеи'),
+    ('water_resistance', 'coef', 0.7, 1.0, 'Коэффициент водостойкости');
 
 -- =============================================================================
 -- 4. ОБРАЗЦЫ И РЕЦЕПТЫ
@@ -87,15 +89,16 @@ CREATE INDEX IF NOT EXISTS idx_recipe_ingredient ON recipe_composition(ingredien
 CREATE TABLE IF NOT EXISTS granulometric (
     id INTEGER PRIMARY KEY,
     sample_id INTEGER NOT NULL REFERENCES samples(id) ON DELETE CASCADE,
-    
-    -- масса прохода через сито (cumulative passing) в сервисном слое подсчет
-    sieve_0071 REAL NOT NULL CHECK(sieve_0071 BETWEEN 0 AND 100),   -- 0.071 мм
-    sieve_0315 REAL NOT NULL CHECK(sieve_0315 BETWEEN 0 AND 100),   -- 0.315 мм
-    sieve_0630 REAL NOT NULL CHECK(sieve_0630 BETWEEN 0 AND 100),   -- 0.63 мм
-    sieve_2500 REAL NOT NULL CHECK(sieve_2500 BETWEEN 0 AND 100),   -- 2.5 мм
-    sieve_5000 REAL NOT NULL CHECK(sieve_5000 BETWEEN 0 AND 100),   -- 5.0 мм
-    sieve_10000 REAL NOT NULL CHECK(sieve_10000 BETWEEN 0 AND 100), -- 10.0 мм
-    
+    sieve_31500 REAL NOT NULL CHECK(sieve_31500 BETWEEN 0 AND 100), -- 31.5 мм
+    sieve_22400 REAL NOT NULL CHECK(sieve_22400 BETWEEN 0 AND 100), -- 22.4 мм
+    sieve_16000 REAL NOT NULL CHECK(sieve_16000 BETWEEN 0 AND 100), -- 16.0 мм
+    sieve_11200 REAL NOT NULL CHECK(sieve_11200 BETWEEN 0 AND 100), -- 11.2 мм
+    sieve_8000  REAL NOT NULL CHECK(sieve_8000 BETWEEN 0 AND 100),  -- 8.0 мм
+    sieve_5600  REAL NOT NULL CHECK(sieve_5600 BETWEEN 0 AND 100),  -- 5.6 мм
+    sieve_4000  REAL NOT NULL CHECK(sieve_4000 BETWEEN 0 AND 100),  -- 4.0 мм
+    sieve_2000  REAL NOT NULL CHECK(sieve_2000 BETWEEN 0 AND 100),  -- 2.0 мм
+    sieve_0125  REAL NOT NULL CHECK(sieve_0125 BETWEEN 0 AND 100),  -- 0.125 мм
+    sieve_0063  REAL NOT NULL CHECK(sieve_0063 BETWEEN 0 AND 100),  -- 0.063 мм
     UNIQUE(sample_id)
 );
 

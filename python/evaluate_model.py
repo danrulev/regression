@@ -160,6 +160,28 @@ def main():
     print(f"\n✅ Metrics saved to: {output_json}")
     print("💡 Сравните эти цифры с теми, что на графиках.")
     print("   Если на графиках R² значительно выше — модель переобучена.")
+    
+    # 🔧 Проверка попадания прогнозов в физические границы
+    print("\n📏 Physical bounds check:")
+    print("-" * 60)
+    from utils.data_loader import PHYSICAL_BOUNDS
+    
+    for i, target in enumerate(target_cols):
+        y_t = y_true[target].values
+        y_p = y_pred_cv[:, i]
+        
+        if target in PHYSICAL_BOUNDS:
+            low, high = PHYSICAL_BOUNDS[target]
+            mask_valid = ~np.isnan(y_t) & ~np.isnan(y_p)
+            y_p_valid = y_p[mask_valid]
+            in_bounds = np.sum((y_p_valid >= low) & (y_p_valid <= high))
+            pct = in_bounds / len(y_p_valid) * 100 if len(y_p_valid) > 0 else 0
+            print(f"   {target:20s}: {in_bounds}/{len(y_p_valid)} in [{low}, {high}] "
+                  f"({pct:.1f}%)")
+            
+            # Добавляем в results
+            results[target]["in_bounds_count"] = int(in_bounds)
+            results[target]["in_bounds_pct"] = round(pct, 2)
 
 if __name__ == '__main__':
     sys.exit(main())

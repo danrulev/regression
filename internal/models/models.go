@@ -8,29 +8,22 @@ type Category struct {
 
 // Ingredient соответствует таблице ingredients
 type Ingredient struct {
-	ID         int64    `db:"id" json:"id"`
-	Name       string   `db:"name" json:"name"`
-	Density    *float64 `db:"density" json:"density"`
-	CategoryID int64    `db:"category_id" json:"category_id"`
-	CreatedAt  int64    `db:"created_at" json:"created_at"` // Unix timestamp
-	UpdatedAt  int64    `db:"updated_at" json:"updated_at"` // Unix timestamp
+	ID         int64   `db:"id" json:"id"`
+	Name       string  `db:"name" json:"name"`
+	Density    float64 `db:"density" json:"density"`
+	CategoryID int64   `db:"category_id" json:"category_id"`
+	CreatedAt  int64   `db:"created_at" json:"created_at"` // Unix timestamp
+	UpdatedAt  int64   `db:"updated_at" json:"updated_at"` // Unix timestamp
 }
 
 // TargetProperty соответствует таблице target_properties
 type TargetProperty struct {
-	ID       int64   `db:"id" json:"id"`
-	Name     string  `db:"name" json:"name"` // CHECK: IN ('strength', 'density', 'water_resistance')
-	Unit     string  `db:"unit" json:"unit"`
-	MinValue float64 `db:"min_value" json:"min_value"`
-	MaxValue float64 `db:"max_value" json:"max_value"`
-}
-
-// IngredientActivityCoefficient соответствует таблице ingredient_activity_coefficients
-type IngredientActivityCoefficient struct {
-	ID               int64   `db:"id" json:"id"`
-	IngredientID     int64   `db:"ingredient_id" json:"ingredient_id"`
-	TargetPropertyID int64   `db:"target_property_id" json:"target_property_id"`
-	ActivityCoef     float64 `db:"activity_coef" json:"activity_coef"`
+	ID          int64   `db:"id" json:"id"`
+	Name        string  `db:"name" json:"name"` // CHECK: IN ('strength', 'density', 'water_resistance')
+	Unit        string  `db:"unit" json:"unit"`
+	MinValue    float64 `db:"min_value" json:"min_value"`
+	MaxValue    float64 `db:"max_value" json:"max_value"`
+	Description string  `db:"description" json:"description"`
 }
 
 // Sample соответствует таблице samples
@@ -52,16 +45,20 @@ type RecipeComposition struct {
 	MassKg       float64  `db:"mass_kg" json:"mass_kg"` // CHECK >= 0
 }
 
-// Granulometric соответствует таблице granulometric
+// Granulometric соответствует таблице granulometric (ГОСТ Р 58406)
 type Granulometric struct {
 	ID         int64   `db:"id" json:"id"`
 	SampleID   int64   `db:"sample_id" json:"sample_id"`
-	Sieve0071  float64 `db:"sieve_0071" json:"sieve_0071"`   // 0.071 мм
-	Sieve0315  float64 `db:"sieve_0315" json:"sieve_0315"`   // 0.315 мм
-	Sieve0630  float64 `db:"sieve_0630" json:"sieve_0630"`   // 0.63 мм
-	Sieve2500  float64 `db:"sieve_2500" json:"sieve_2500"`   // 2.5 мм
-	Sieve5000  float64 `db:"sieve_5000" json:"sieve_5000"`   // 5.0 мм
-	Sieve10000 float64 `db:"sieve_10000" json:"sieve_10000"` // 10.0 мм
+	Sieve31500 float64 `db:"sieve_31500" json:"sieve_31500"` // 31.5 мм
+	Sieve22400 float64 `db:"sieve_22400" json:"sieve_22400"` // 22.4 мм
+	Sieve16000 float64 `db:"sieve_16000" json:"sieve_16000"` // 16.0 мм
+	Sieve11200 float64 `db:"sieve_11200" json:"sieve_11200"` // 11.2 мм
+	Sieve8000  float64 `db:"sieve_8000" json:"sieve_8000"`   // 8.0 мм
+	Sieve5600  float64 `db:"sieve_5600" json:"sieve_5600"`   // 5.6 мм
+	Sieve4000  float64 `db:"sieve_4000" json:"sieve_4000"`   // 4.0 мм
+	Sieve2000  float64 `db:"sieve_2000" json:"sieve_2000"`   // 2.0 мм
+	Sieve0125  float64 `db:"sieve_0125" json:"sieve_0125"`   // 0.125 мм
+	Sieve0063  float64 `db:"sieve_0063" json:"sieve_0063"`   // 0.063 мм
 }
 
 // TestResult соответствует таблице test_results
@@ -81,11 +78,10 @@ type CreateFullSample struct {
 }
 
 type ExportFullSample struct {
-	Sample        Sample                          `json:"sample"`
-	Recipe        []RecipeComposition             `json:"recipe"`
-	Granulometric Granulometric                   `json:"granulometric"`
-	TestResults   []TestResult                    `json:"test_results"`
-	Coefficients  []IngredientActivityCoefficient `json:"coefficients"`
+	Sample        Sample              `json:"sample"`
+	Recipe        []RecipeComposition `json:"recipe"`
+	Granulometric Granulometric       `json:"granulometric"`
+	TestResults   []TestResult        `json:"test_results"`
 }
 
 type PredictRequest struct {

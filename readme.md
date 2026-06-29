@@ -1,9 +1,14 @@
 1. Пайплайн
 seed -> prepare -> train -> predict
 
+go run main.go seed
+go run main.go prepare
+
 train:
 python python/train_ridge.py
 python python/train_tree.py
+
+go run main.go predict
 
 
 2. Генерация графиков

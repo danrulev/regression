@@ -1,4 +1,3 @@
-// service/normalization_service.go
 package service
 
 import (
@@ -11,7 +10,6 @@ import (
 	"regression/internal/models"
 	"regression/internal/repository"
 	"sort"
-	"strings"
 )
 
 // NormParams параметры нормализации одного признака
@@ -85,7 +83,7 @@ func (s *NormalizationService) PrepareForPython(
 
 	// 5. Собираем результат
 	result := &NormalizationResult{
-		Samples:       normalized, // Это нормализованные данные (для Go-тестов, если нужно)
+		Samples:       normalized,
 		FeatureParams: featureParams,
 		TargetParams:  targetParams,
 		FeatureOrder:  getSortedKeys(featureParams),
@@ -213,14 +211,18 @@ func (s *NormalizationService) flattenSample(
 			continue // пропускаем неизвестные ингредиенты
 		}
 
-		// Сохраняем плотности компонентов если указаны
-		if comp.Density != nil {
-			switch ing.CategoryID {
-			case 2: // binder
-				record.Features["bitumen_density"] = *comp.Density
-			case 1: // aggregate
-				record.Features["aggregate_density"] = *comp.Density
-			}
+		// 🔧 Обновленная логика плотности:
+		// Приоритет: плотность из рецепта (партия), если нет — берем справочную из ingredients
+		density := ing.Density // справочная плотность (float64, NOT NULL в БД)
+		if comp.Density != nil && *comp.Density > 0 {
+			density = *comp.Density
+		}
+
+		switch ing.CategoryID {
+		case 2: // binder
+			record.Features["bitumen_density"] = density
+		case 1: // aggregate
+			record.Features["aggregate_density"] = density
 		}
 
 		// Суммируем массы по категориям
@@ -249,52 +251,36 @@ func (s *NormalizationService) flattenSample(
 		record.Features["modifier_ratio"] = modifierMass / record.Features["total_mass"]
 	}
 
-	// Взвешенная активность модификаторов
-	modifierActivity := 0.0
-	if modifierMass > 0 {
-		weightedSum := 0.0
-		for _, comp := range sample.Recipe {
-			if comp.MassKg == 0 {
-				continue
-			}
-			ing, err := s.repo.GetIngredient(context.Background(), comp.IngredientID)
-			if err != nil || ing.CategoryID != 4 {
-				continue
-			}
-			// Берём средний коэффициент активности по всем свойствам
-			avgCoef := 1.0
-			count := 0
-			for _, coef := range sample.Coefficients {
-				if coef.IngredientID == comp.IngredientID {
-					avgCoef += coef.ActivityCoef
-					count++
-				}
-			}
-			if count > 0 {
-				avgCoef = avgCoef / float64(count)
-			}
-			weightedSum += comp.MassKg * avgCoef
-		}
-		modifierActivity = weightedSum / modifierMass
-	}
-	record.Features["modifier_activity"] = modifierActivity
+	// 🔧 УДАЛЕНО: modifier_activity (нет справочных коэффициентов)
 
 	// Гранулометрия
-	record.Features["sieve_0071"] = sample.Granulometric.Sieve0071
-	record.Features["sieve_0315"] = sample.Granulometric.Sieve0315
-	record.Features["sieve_0630"] = sample.Granulometric.Sieve0630
-	record.Features["sieve_2500"] = sample.Granulometric.Sieve2500
-	record.Features["sieve_5000"] = sample.Granulometric.Sieve5000
-	record.Features["sieve_10000"] = sample.Granulometric.Sieve10000
+	record.Features["sieve_31500"] = sample.Granulometric.Sieve31500
+	record.Features["sieve_22400"] = sample.Granulometric.Sieve22400
+	record.Features["sieve_16000"] = sample.Granulometric.Sieve16000
+	record.Features["sieve_11200"] = sample.Granulometric.Sieve11200
+	record.Features["sieve_8000"] = sample.Granulometric.Sieve8000
+	record.Features["sieve_5600"] = sample.Granulometric.Sieve5600
+	record.Features["sieve_4000"] = sample.Granulometric.Sieve4000
+	record.Features["sieve_2000"] = sample.Granulometric.Sieve2000
+	record.Features["sieve_0125"] = sample.Granulometric.Sieve0125
+	record.Features["sieve_0063"] = sample.Granulometric.Sieve0063
 
-	// Целевые переменные
+	// 🔧 Целевые переменные (7 новых таргетов по ГОСТ Р 58406.2-2020)
 	for _, res := range sample.TestResults {
 		switch res.TargetPropertyID {
 		case 1:
-			record.Targets["strength_mpa"] = res.PropertyValue
+			record.Targets["max_density"] = res.PropertyValue
 		case 2:
-			record.Targets["density_gcm3"] = res.PropertyValue
+			record.Targets["bulk_density"] = res.PropertyValue
 		case 3:
+			record.Targets["air_voids"] = res.PropertyValue
+		case 4:
+			record.Targets["vma"] = res.PropertyValue
+		case 5:
+			record.Targets["vfb"] = res.PropertyValue
+		case 6:
+			record.Targets["rut_depth"] = res.PropertyValue
+		case 7:
 			record.Targets["water_resistance"] = res.PropertyValue
 		}
 	}
@@ -388,49 +374,6 @@ func (s *NormalizationService) normalizeData(
 	return result
 }
 
-// exportToCSV сохраняет данные в формате для pandas
-func (s *NormalizationService) exportToCSV(
-	result *NormalizationResult,
-	filepath string,
-) error {
-	file, err := os.Create(filepath)
-	if err != nil {
-		return err
-	}
-	defer file.Close()
-
-	writer := csv.NewWriter(file)
-	defer writer.Flush()
-
-	// Заголовок
-	header := []string{"sample_id"}
-	header = append(header, result.FeatureOrder...)
-	header = append(header, result.TargetOrder...)
-	if err := writer.Write(header); err != nil {
-		return err
-	}
-
-	// Данные
-	for _, sample := range result.Samples {
-		row := []string{fmt.Sprintf("%d", sample.SampleID)}
-
-		// Признаки в фиксированном порядке
-		for _, fname := range result.FeatureOrder {
-			row = append(row, fmt.Sprintf("%.8f", sample.Features[fname]))
-		}
-		// Таргеты в фиксированном порядке
-		for _, tname := range result.TargetOrder {
-			row = append(row, fmt.Sprintf("%.8f", sample.Targets[tname]))
-		}
-
-		if err := writer.Write(row); err != nil {
-			return err
-		}
-	}
-
-	return nil
-}
-
 // DenormalizeTarget обратное преобразование прогноза (для интерпретации)
 func DenormalizeTarget(normalizedValue float64, params NormParams) float64 {
 	if params.Std < 1e-10 {
@@ -516,13 +459,4 @@ func getSortedKeys(m map[string]NormParams) []string {
 	}
 	sort.Strings(keys)
 	return keys
-}
-
-func formatParams(params map[string]NormParams) string {
-	lines := make([]string, 0, len(params))
-	for name, p := range params {
-		lines = append(lines, fmt.Sprintf(`    "%s": {"mean": %.8f, "std": %.8f}`,
-			name, p.Mean, p.Std))
-	}
-	return strings.Join(lines, ",\n")
 }

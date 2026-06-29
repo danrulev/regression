@@ -201,10 +201,15 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 
 	// 4. 🔧 Sanity check: проверка на физическую осмысленность
 	//    (защита от аномалий из-за рассинхрона нормализации)
+	// 🔧 ОБНОВЛЕНО: границы для 7 новых таргетов по ГОСТ Р 58406.2-2020
 	physicalBounds := map[string][2]float64{
-		"density_gcm3":     {1.8, 2.8},
-		"strength_mpa":     {0.5, 50.0},
-		"water_resistance": {0.0, 1.5},
+		"max_density":      {2.3, 2.6},
+		"bulk_density":     {2.2, 2.5},
+		"air_voids":        {1.5, 6.0},
+		"vma":              {10.0, 20.0},
+		"vfb":              {60.0, 90.0},
+		"rut_depth":        {0.0, 10.0},
+		"water_resistance": {0.7, 1.0},
 	}
 
 	for target, pred := range predictions {
@@ -212,7 +217,6 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 			if pred < bounds[0] || pred > bounds[1] {
 				log.Printf("⚠️  WARNING: Prediction for %s = %.4f is outside physical bounds [%.2f, %.2f]",
 					target, pred, bounds[0], bounds[1])
-				// В production можно вернуть ошибку или использовать fallback-модель
 			}
 		}
 	}
@@ -233,22 +237,18 @@ func (m *PredictionModel) predictLinear(normalized map[string]float64, debug boo
 		value := intercept
 
 		// 🔧 КРИТИЧНО: идём СТРОГО по FeatureOrder, как при обучении
-		// Итерация по map в Go не детерминирована!
 		for _, fname := range m.FeatureOrder {
 			fval, exists := normalized[fname]
 			if !exists {
 				return nil, fmt.Errorf("normalized feature '%s' not found for target %s", fname, target)
 			}
 
-			// Получаем коэффициент: coefficients[feature][target]
 			targetCoefs, ok := m.Coefficients[fname]
 			if !ok {
-				// Признак есть в order, но нет в коэффициентах — считаем coef=0
 				continue
 			}
 			coef, ok := targetCoefs[target]
 			if !ok {
-				// Коэффициент для этого таргета не найден — считаем 0
 				continue
 			}
 
@@ -256,7 +256,6 @@ func (m *PredictionModel) predictLinear(normalized map[string]float64, debug boo
 			value += contribution
 
 			if debug && target == m.TargetOrder[0] {
-				// Логируем вклад первых признаков для первого таргета (отладка)
 				if abs(contribution) > 0.01 {
 					log.Printf("   [%s] %.4f * %.4f = %.4f", fname, fval, coef, contribution)
 				}
@@ -302,8 +301,6 @@ func traverseTree(node *TreeNode, features map[string]float64) float64 {
 
 	featureVal, ok := features[node.Feature]
 	if !ok {
-		// В production лучше логгировать, но не падать
-		// log.Printf("⚠️  Missing feature %s in tree traversal, using 0.0", node.Feature)
 		featureVal = 0.0
 	}
 
@@ -333,13 +330,8 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 
 	var totalMass, bitumenMass, aggregateMass, fillerMass, modifierMass float64
 	var bitumenDensity, aggregateDensity float64
-	modifierActivityWeighted := 0.0
 
-	// Коэффициенты активности модификаторов
-	coefMap := make(map[int64]float64)
-	for _, coef := range sample.Coefficients {
-		coefMap[coef.IngredientID] = coef.ActivityCoef
-	}
+	// 🔧 УДАЛЕНО: modifierActivityWeighted (нет справочных коэффициентов)
 
 	// Агрегация по компонентам рецепта
 	for _, comp := range sample.Recipe {
@@ -348,23 +340,19 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 		switch comp.CategoryID {
 		case 1: // aggregate
 			aggregateMass += comp.MassKg
-			if comp.Density != nil {
+			if comp.Density != nil && *comp.Density > 0 {
 				aggregateDensity = *comp.Density
 			}
 		case 2: // binder (bitumen)
 			bitumenMass += comp.MassKg
-			if comp.Density != nil {
+			if comp.Density != nil && *comp.Density > 0 {
 				bitumenDensity = *comp.Density
 			}
 		case 3: // filler
 			fillerMass += comp.MassKg
 		case 4: // modifier
 			modifierMass += comp.MassKg
-			if actCoef, ok := coefMap[comp.IngredientID]; ok {
-				modifierActivityWeighted += comp.MassKg * actCoef
-			}
 		}
-		// CategoryID 5 (water) игнорируется в признаках, если не нужен
 	}
 
 	// 🔧 Базовые массы
@@ -383,12 +371,7 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 		features["modifier_ratio"] = 0.0
 	}
 
-	// 🔧 Активность модификатора
-	if modifierMass > 1e-10 {
-		features["modifier_activity"] = modifierActivityWeighted / modifierMass
-	} else {
-		features["modifier_activity"] = 0.0
-	}
+	// 🔧 УДАЛЕНО: modifier_activity (нет справочных коэффициентов)
 
 	// 🔧 Плотности (если заданы)
 	if bitumenDensity > 0 {
@@ -399,13 +382,16 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 	}
 
 	// 🔧 Гранулометрический состав (ситовой анализ)
-	// 🔧 КРИТИЧНО: имена ключей должны совпадать с CSV/обучением!
-	features["sieve_0071"] = sample.Granulometric.Sieve0071
-	features["sieve_0315"] = sample.Granulometric.Sieve0315
-	features["sieve_0630"] = sample.Granulometric.Sieve0630
-	features["sieve_2500"] = sample.Granulometric.Sieve2500
-	features["sieve_5000"] = sample.Granulometric.Sieve5000
-	features["sieve_10000"] = sample.Granulometric.Sieve10000
+	features["sieve_31500"] = sample.Granulometric.Sieve31500
+	features["sieve_22400"] = sample.Granulometric.Sieve22400
+	features["sieve_16000"] = sample.Granulometric.Sieve16000
+	features["sieve_11200"] = sample.Granulometric.Sieve11200
+	features["sieve_8000"] = sample.Granulometric.Sieve8000
+	features["sieve_5600"] = sample.Granulometric.Sieve5600
+	features["sieve_4000"] = sample.Granulometric.Sieve4000
+	features["sieve_2000"] = sample.Granulometric.Sieve2000
+	features["sieve_0125"] = sample.Granulometric.Sieve0125
+	features["sieve_0063"] = sample.Granulometric.Sieve0063
 
 	return features, nil
 }
@@ -433,11 +419,14 @@ func enrichRecipe(
 			return nil, fmt.Errorf("get ingredient %d: %w", reqItem.IngredientID, err)
 		}
 
-		// Приоритет: 1) из запроса, 2) из БД, 3) дефолт
+		// 🔧 Обновленная логика плотности:
+		// Приоритет: 1) из запроса, 2) из БД (справочная, NOT NULL), 3) дефолт
 		density := reqItem.Density
 		if density == nil || *density <= 0 {
-			if ing.Density != nil && *ing.Density > 0 {
-				density = ing.Density
+			if ing.Density > 0 {
+				// ing.Density теперь float64 (не *float64)
+				d := ing.Density
+				density = &d
 			} else {
 				defaultVal := defaultDensities[ing.CategoryID]
 				density = &defaultVal

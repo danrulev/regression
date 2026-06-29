@@ -13,9 +13,6 @@ import (
 
 // Seed наполняет базу данными из JSON-файлов
 func Seed(ctx context.Context, dataDir string, repo *repository.Repository) error {
-	if err := seedIngredients(ctx, dataDir, repo); err != nil {
-		return fmt.Errorf("seed ingredients: %w", err)
-	}
 	if err := seedFullSamples(ctx, dataDir, repo); err != nil {
 		return fmt.Errorf("seed samples: %w", err)
 	}
@@ -24,46 +21,9 @@ func Seed(ctx context.Context, dataDir string, repo *repository.Repository) erro
 	return nil
 }
 
-// seedIngredients загружает ингредиенты из JSON
-func seedIngredients(ctx context.Context, dataDir string, repo *repository.Repository) error {
-	file := filepath.Join(dataDir, "ingredients.json")
-	data, err := os.ReadFile(file)
-	if err != nil {
-		return fmt.Errorf("read file: %w", err)
-	}
-
-	var seeds []models.Ingredient
-	if err := json.Unmarshal(data, &seeds); err != nil {
-		return fmt.Errorf("parse JSON: %w", err)
-	}
-
-	now := time.Now().Unix()
-	inserted := 0
-
-	for _, ing := range seeds {
-		// Пропускаем если уже есть (по имени)
-		existing, err := repo.GetIngredientByName(ctx, ing.Name)
-		if err == nil && existing != nil {
-			continue // уже существует
-		}
-
-		ing.CreatedAt = now
-		ing.UpdatedAt = now
-
-		_, err = repo.CreateIngredient(ctx, ing)
-		if err != nil {
-			return fmt.Errorf("create ingredient %s: %w", ing.Name, err)
-		}
-		inserted++
-	}
-
-	fmt.Printf("✓ Seeded %d ingredients\n", inserted)
-	return nil
-}
-
 // seedFullSamples загружает образцы с рецептами и результатами
 func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repository) error {
-	file := filepath.Join(dataDir, "full_samples.json") // исправлено: множественное число
+	file := filepath.Join(dataDir, "full_samples.json")
 	data, err := os.ReadFile(file)
 	if err != nil {
 		return fmt.Errorf("read file: %w", err)
@@ -78,18 +38,20 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 	inserted := 0
 
 	for _, seed := range seeds {
-		// 1. Формируем состав рецепта
+		// 1. Формируем состав рецепта (с автоматическим созданием ингредиентов)
 		composition := make([]models.RecipeComposition, 0, len(seed.Recipe))
 		for _, comp := range seed.Recipe {
-			ing, err := repo.GetIngredientByName(ctx, comp.IngredientName)
+
+			// 🔥 ИСПОЛЬЗУЕМ НОВЫЙ МЕТОД CreateOrGetIngredient
+			ing, err := repo.CreateOrGetIngredient(ctx, comp.IngredientName, comp.CategoryName, comp.Density)
 			if err != nil {
-				return fmt.Errorf("find ingredient %s: %w", comp.IngredientName, err)
+				return fmt.Errorf("resolve ingredient %s: %w", comp.IngredientName, err)
 			}
+
 			composition = append(composition, models.RecipeComposition{
 				IngredientID: ing.ID,
-				Density:      comp.Density,
+				Density:      nil, // Оставляем nil, чтобы использовалась справочная плотность из БД
 				MassKg:       comp.MassKg,
-				// SampleID проставится в репозитории
 			})
 		}
 
@@ -104,11 +66,10 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 				TargetPropertyID: prop.ID,
 				PropertyValue:    res.PropertyValue,
 				CreatedAt:        now,
-				// SampleID проставится в репозитории
 			})
 		}
 
-		// 3. Собираем запрос
+		// 3. Собираем запрос на создание образца
 		req := models.CreateFullSample{
 			Sample: models.Sample{
 				Name:               seed.Sample.Name,
@@ -122,7 +83,7 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 		}
 
 		if err := repo.CreateFullSample(ctx, req); err != nil {
-			return fmt.Errorf("create sample: %w", err)
+			return fmt.Errorf("create sample %s: %w", seed.Sample.Name, err)
 		}
 		inserted++
 	}
@@ -134,12 +95,16 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 // toModel вспомогательный метод конвертации
 func (g GranulometricSeed) toModel() models.Granulometric {
 	return models.Granulometric{
-		Sieve0071:  g.Sieve0071,
-		Sieve0315:  g.Sieve0315,
-		Sieve0630:  g.Sieve0630,
-		Sieve2500:  g.Sieve2500,
-		Sieve5000:  g.Sieve5000,
-		Sieve10000: g.Sieve10000,
+		Sieve31500: g.Sieve31500,
+		Sieve22400: g.Sieve22400,
+		Sieve16000: g.Sieve16000,
+		Sieve11200: g.Sieve11200,
+		Sieve8000:  g.Sieve8000,
+		Sieve5600:  g.Sieve5600,
+		Sieve4000:  g.Sieve4000,
+		Sieve2000:  g.Sieve2000,
+		Sieve0125:  g.Sieve0125,
+		Sieve0063:  g.Sieve0063,
 	}
 }
 
@@ -151,18 +116,23 @@ type SampleSeed struct {
 }
 
 type RecipeSeed struct {
-	IngredientName string   `json:"ingredient_name"`
-	Density        *float64 `json:"density"`
-	MassKg         float64  `json:"mass_kg"`
+	IngredientName string  `json:"ingredient_name"`
+	CategoryName   string  `json:"category_name"` // 🆕 НОВОЕ: aggregate, binder, filler, modifier
+	Density        float64 `json:"density"`       // 🆕 ИЗМЕНЕНО: float64 (вместо *float64), т.к. в БД NOT NULL
+	MassKg         float64 `json:"mass_kg"`
 }
 
 type GranulometricSeed struct {
-	Sieve0071  float64 `json:"sieve_0071"`
-	Sieve0315  float64 `json:"sieve_0315"`
-	Sieve0630  float64 `json:"sieve_0630"`
-	Sieve2500  float64 `json:"sieve_2500"`
-	Sieve5000  float64 `json:"sieve_5000"`
-	Sieve10000 float64 `json:"sieve_10000"`
+	Sieve31500 float64 `json:"sieve_31500"` // 31.5 мм
+	Sieve22400 float64 `json:"sieve_22400"` // 22.4 мм
+	Sieve16000 float64 `json:"sieve_16000"` // 16.0 мм
+	Sieve11200 float64 `json:"sieve_11200"` // 11.2 мм
+	Sieve8000  float64 `json:"sieve_8000"`  // 8.0 мм
+	Sieve5600  float64 `json:"sieve_5600"`  // 5.6 мм
+	Sieve4000  float64 `json:"sieve_4000"`  // 4.0 мм
+	Sieve2000  float64 `json:"sieve_2000"`  // 2.0 мм
+	Sieve0125  float64 `json:"sieve_0125"`  // 0.125 мм
+	Sieve0063  float64 `json:"sieve_0063"`  // 0.063 мм
 }
 
 type ResultSeed struct {
