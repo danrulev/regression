@@ -1,6 +1,6 @@
 [
   {
-    "sample": { "name": "real_001", "is_valid_for_training": 1 },
+    "sample": { "name": "real_001", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.8, "sieve_0315": 14.2, "sieve_0630": 29.5,
       "sieve_2500": 67.8, "sieve_5000": 91.3, "sieve_10000": 99.2
@@ -18,7 +18,7 @@
     ]
   },
   {
-    "sample": { "name": "real_002", "is_valid_for_training": 1 },
+    "sample": { "name": "real_002", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.9, "sieve_0315": 13.1, "sieve_0630": 27.8,
       "sieve_2500": 65.2, "sieve_5000": 89.7, "sieve_10000": 98.8
@@ -36,7 +36,7 @@
     ]
   },
   {
-    "sample": { "name": "real_003", "is_valid_for_training": 1 },
+    "sample": { "name": "real_003", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.5, "sieve_0315": 15.8, "sieve_0630": 32.1,
       "sieve_2500": 70.5, "sieve_5000": 93.2, "sieve_10000": 99.5
@@ -54,7 +54,7 @@
     ]
   },
   {
-    "sample": { "name": "real_004", "is_valid_for_training": 1 },
+    "sample": { "name": "real_004", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.2, "sieve_0315": 11.8, "sieve_0630": 25.9,
       "sieve_2500": 62.4, "sieve_5000": 87.1, "sieve_10000": 98.1
@@ -72,7 +72,7 @@
     ]
   },
   {
-    "sample": { "name": "real_005", "is_valid_for_training": 1 },
+    "sample": { "name": "real_005", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.3, "sieve_0315": 13.9, "sieve_0630": 28.7,
       "sieve_2500": 66.9, "sieve_5000": 90.5, "sieve_10000": 99.0
@@ -90,7 +90,7 @@
     ]
   },
   {
-    "sample": { "name": "real_006", "is_valid_for_training": 1 },
+    "sample": { "name": "real_006", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 7.1, "sieve_0315": 17.2, "sieve_0630": 34.5,
       "sieve_2500": 72.8, "sieve_5000": 94.6, "sieve_10000": 99.7
@@ -108,7 +108,7 @@
     ]
   },
   {
-    "sample": { "name": "real_007", "is_valid_for_training": 1 },
+    "sample": { "name": "real_007", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.8, "sieve_0315": 10.9, "sieve_0630": 24.3,
       "sieve_2500": 60.8, "sieve_5000": 85.9, "sieve_10000": 97.6
@@ -126,7 +126,7 @@
     ]
   },
   {
-    "sample": { "name": "real_008", "is_valid_for_training": 1 },
+    "sample": { "name": "real_008", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.6, "sieve_0315": 14.5, "sieve_0630": 30.2,
       "sieve_2500": 68.4, "sieve_5000": 91.8, "sieve_10000": 99.3
@@ -144,7 +144,7 @@
     ]
   },
   {
-    "sample": { "name": "real_009", "is_valid_for_training": 1 },
+    "sample": { "name": "real_009", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.7, "sieve_0315": 12.6, "sieve_0630": 27.1,
       "sieve_2500": 64.5, "sieve_5000": 88.9, "sieve_10000": 98.5
@@ -162,7 +162,7 @@
     ]
   },
   {
-    "sample": { "name": "real_010", "is_valid_for_training": 1 },
+    "sample": { "name": "real_010", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.2, "sieve_0315": 15.3, "sieve_0630": 31.4,
       "sieve_2500": 69.7, "sieve_5000": 92.5, "sieve_10000": 99.4
@@ -180,7 +180,7 @@
     ]
   },
   {
-    "sample": { "name": "real_011", "is_valid_for_training": 1 },
+    "sample": { "name": "real_011", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.0, "sieve_0315": 11.4, "sieve_0630": 25.2,
       "sieve_2500": 61.9, "sieve_5000": 86.8, "sieve_10000": 97.9
@@ -198,7 +198,7 @@
     ]
   },
   {
-    "sample": { "name": "real_012", "is_valid_for_training": 1 },
+    "sample": { "name": "real_012", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.1, "sieve_0315": 13.5, "sieve_0630": 28.3,
       "sieve_2500": 66.1, "sieve_5000": 90.2, "sieve_10000": 98.9
@@ -216,7 +216,7 @@
     ]
   },
   {
-    "sample": { "name": "real_013", "is_valid_for_training": 1 },
+    "sample": { "name": "real_013", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.5, "sieve_0315": 10.2, "sieve_0630": 23.1,
       "sieve_2500": 59.4, "sieve_5000": 84.7, "sieve_10000": 97.2
@@ -234,7 +234,7 @@
     ]
   },
   {
-    "sample": { "name": "real_014", "is_valid_for_training": 1 },
+    "sample": { "name": "real_014", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.9, "sieve_0315": 14.8, "sieve_0630": 30.9,
       "sieve_2500": 69.2, "sieve_5000": 92.1, "sieve_10000": 99.2
@@ -252,7 +252,7 @@
     ]
   },
   {
-    "sample": { "name": "real_015", "is_valid_for_training": 1 },
+    "sample": { "name": "real_015", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.5, "sieve_0315": 12.3, "sieve_0630": 26.7,
       "sieve_2500": 63.8, "sieve_5000": 88.4, "sieve_10000": 98.3
@@ -270,7 +270,7 @@
     ]
   },
   {
-    "sample": { "name": "real_016", "is_valid_for_training": 1 },
+    "sample": { "name": "real_016", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.4, "sieve_0315": 14.1, "sieve_0630": 29.3,
       "sieve_2500": 67.5, "sieve_5000": 91.0, "sieve_10000": 99.1
@@ -288,7 +288,7 @@
     ]
   },
   {
-    "sample": { "name": "real_017", "is_valid_for_training": 1 },
+    "sample": { "name": "real_017", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.1, "sieve_0315": 11.6, "sieve_0630": 26.0,
       "sieve_2500": 62.8, "sieve_5000": 87.5, "sieve_10000": 98.0
@@ -306,7 +306,7 @@
     ]
   },
   {
-    "sample": { "name": "real_018", "is_valid_for_training": 1 },
+    "sample": { "name": "real_018", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.8, "sieve_0315": 16.5, "sieve_0630": 33.2,
       "sieve_2500": 71.4, "sieve_5000": 93.8, "sieve_10000": 99.6
@@ -324,7 +324,7 @@
     ]
   },
   {
-    "sample": { "name": "real_019", "is_valid_for_training": 1 },
+    "sample": { "name": "real_019", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.9, "sieve_0315": 11.1, "sieve_0630": 24.8,
       "sieve_2500": 61.3, "sieve_5000": 86.4, "sieve_10000": 97.7
@@ -337,12 +337,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 4.2 },
-      { "target_property": "density", "property_value": 2.45 },
+      { "target_property": "density", "property_value": 2.47 },
       { "target_property": "water_resistance", "property_value": 0.94 }
     ]
   },
   {
-    "sample": { "name": "real_020", "is_valid_for_training": 1 },
+    "sample": { "name": "real_020", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.0, "sieve_0315": 13.3, "sieve_0630": 28.0,
       "sieve_2500": 65.8, "sieve_5000": 89.9, "sieve_10000": 98.7
@@ -356,12 +356,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 3.4 },
-      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "density", "property_value": 2.38 },
       { "target_property": "water_resistance", "property_value": 0.92 }
     ]
   },
   {
-    "sample": { "name": "real_021", "is_valid_for_training": 1 },
+    "sample": { "name": "real_021", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.6, "sieve_0315": 12.8, "sieve_0630": 27.4,
       "sieve_2500": 64.2, "sieve_5000": 88.6, "sieve_10000": 98.4
@@ -375,12 +375,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 3.7 },
-      { "target_property": "density", "property_value": 2.42 },
+      { "target_property": "density", "property_value": 2.44 },
       { "target_property": "water_resistance", "property_value": 0.93 }
     ]
   },
   {
-    "sample": { "name": "real_022", "is_valid_for_training": 1 },
+    "sample": { "name": "real_022", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 7.3, "sieve_0315": 17.8, "sieve_0630": 35.1,
       "sieve_2500": 73.5, "sieve_5000": 95.1, "sieve_10000": 99.8
@@ -393,12 +393,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 2.6 },
-      { "target_property": "density", "property_value": 2.36 },
+      { "target_property": "density", "property_value": 2.33 },
       { "target_property": "water_resistance", "property_value": 0.91 }
     ]
   },
   {
-    "sample": { "name": "real_023", "is_valid_for_training": 1 },
+    "sample": { "name": "real_023", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.6, "sieve_0315": 10.5, "sieve_0630": 23.7,
       "sieve_2500": 60.1, "sieve_5000": 85.3, "sieve_10000": 97.4
@@ -411,12 +411,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 4.0 },
-      { "target_property": "density", "property_value": 2.46 },
+      { "target_property": "density", "property_value": 2.51 },
       { "target_property": "water_resistance", "property_value": 0.89 }
     ]
   },
   {
-    "sample": { "name": "real_024", "is_valid_for_training": 1 },
+    "sample": { "name": "real_024", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.7, "sieve_0315": 14.6, "sieve_0630": 30.5,
       "sieve_2500": 68.9, "sieve_5000": 92.3, "sieve_10000": 99.3
@@ -430,12 +430,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 4.4 },
-      { "target_property": "density", "property_value": 2.42 },
+      { "target_property": "density", "property_value": 2.47 },
       { "target_property": "water_resistance", "property_value": 0.95 }
     ]
   },
   {
-    "sample": { "name": "real_025", "is_valid_for_training": 1 },
+    "sample": { "name": "real_025", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.3, "sieve_0315": 12.0, "sieve_0630": 26.5,
       "sieve_2500": 63.1, "sieve_5000": 87.9, "sieve_10000": 98.2
@@ -448,12 +448,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 3.5 },
-      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "density", "property_value": 2.43 },
       { "target_property": "water_resistance", "property_value": 0.91 }
     ]
   },
   {
-    "sample": { "name": "real_026", "is_valid_for_training": 1 },
+    "sample": { "name": "real_026", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.1, "sieve_0315": 15.1, "sieve_0630": 31.8,
       "sieve_2500": 70.0, "sieve_5000": 92.8, "sieve_10000": 99.4
@@ -466,12 +466,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 2.9 },
-      { "target_property": "density", "property_value": 2.39 },
+      { "target_property": "density", "property_value": 2.36 },
       { "target_property": "water_resistance", "property_value": 0.92 }
     ]
   },
   {
-    "sample": { "name": "real_027", "is_valid_for_training": 1 },
+    "sample": { "name": "real_027", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.8, "sieve_0315": 13.0, "sieve_0630": 27.9,
       "sieve_2500": 65.5, "sieve_5000": 89.4, "sieve_10000": 98.6
@@ -485,12 +485,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 3.8 },
-      { "target_property": "density", "property_value": 2.38 },
+      { "target_property": "density", "property_value": 2.39 },
       { "target_property": "water_resistance", "property_value": 0.93 }
     ]
   },
   {
-    "sample": { "name": "real_028", "is_valid_for_training": 1 },
+    "sample": { "name": "real_028", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.4, "sieve_0315": 9.9, "sieve_0630": 22.6,
       "sieve_2500": 58.9, "sieve_5000": 84.2, "sieve_10000": 97.0
@@ -503,12 +503,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 4.1 },
-      { "target_property": "density", "property_value": 2.47 },
+      { "target_property": "density", "property_value": 2.52 },
       { "target_property": "water_resistance", "property_value": 0.88 }
     ]
   },
   {
-    "sample": { "name": "real_029", "is_valid_for_training": 1 },
+    "sample": { "name": "real_029", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.2, "sieve_0315": 13.7, "sieve_0630": 28.9,
       "sieve_2500": 66.7, "sieve_5000": 90.6, "sieve_10000": 99.0
@@ -521,12 +521,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 3.3 },
-      { "target_property": "density", "property_value": 2.41 },
+      { "target_property": "density", "property_value": 2.40 },
       { "target_property": "water_resistance", "property_value": 0.92 }
     ]
   },
   {
-    "sample": { "name": "real_030", "is_valid_for_training": 1 },
+    "sample": { "name": "real_030", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.0, "sieve_0315": 11.3, "sieve_0630": 25.4,
       "sieve_2500": 62.2, "sieve_5000": 87.2, "sieve_10000": 98.0
@@ -540,12 +540,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 4.0 },
-      { "target_property": "density", "property_value": 2.43 },
+      { "target_property": "density", "property_value": 2.45 },
       { "target_property": "water_resistance", "property_value": 0.94 }
     ]
   },
   {
-    "sample": { "name": "real_031", "is_valid_for_training": 1 },
+    "sample": { "name": "real_031", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.4, "sieve_0315": 15.9, "sieve_0630": 32.6,
       "sieve_2500": 70.9, "sieve_5000": 93.5, "sieve_10000": 99.5
@@ -558,12 +558,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 2.8 },
-      { "target_property": "density", "property_value": 2.38 },
+      { "target_property": "density", "property_value": 2.36 },
       { "target_property": "water_resistance", "property_value": 0.91 }
     ]
   },
   {
-    "sample": { "name": "real_032", "is_valid_for_training": 1 },
+    "sample": { "name": "real_032", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.5, "sieve_0315": 12.5, "sieve_0630": 27.0,
       "sieve_2500": 63.9, "sieve_5000": 88.3, "sieve_10000": 98.3
@@ -576,12 +576,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 3.4 },
-      { "target_property": "density", "property_value": 2.39 },
+      { "target_property": "density", "property_value": 2.38 },
       { "target_property": "water_resistance", "property_value": 0.90 }
     ]
   },
   {
-    "sample": { "name": "real_033", "is_valid_for_training": 1 },
+    "sample": { "name": "real_033", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.5, "sieve_0315": 14.3, "sieve_0630": 29.8,
       "sieve_2500": 68.1, "sieve_5000": 91.5, "sieve_10000": 99.2
@@ -600,7 +600,7 @@
     ]
   },
   {
-    "sample": { "name": "real_034", "is_valid_for_training": 1 },
+    "sample": { "name": "real_034", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.7, "sieve_0315": 10.7, "sieve_0630": 24.1,
       "sieve_2500": 60.5, "sieve_5000": 85.7, "sieve_10000": 97.5
@@ -618,7 +618,7 @@
     ]
   },
   {
-    "sample": { "name": "real_035", "is_valid_for_training": 1 },
+    "sample": { "name": "real_035", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.9, "sieve_0315": 14.9, "sieve_0630": 31.1,
       "sieve_2500": 69.5, "sieve_5000": 92.4, "sieve_10000": 99.3
@@ -631,12 +631,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 3.1 },
-      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "density", "property_value": 2.43 },
       { "target_property": "water_resistance", "property_value": 0.92 }
     ]
   },
   {
-    "sample": { "name": "sample_036", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_036", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.2, "sieve_0315": 12.5, "sieve_0630": 27.5,
       "sieve_2500": 64.2, "sieve_5000": 87.8, "sieve_10000": 98.0
@@ -655,7 +655,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_037", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_037", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.5, "sieve_0315": 15.4, "sieve_0630": 33.2,
       "sieve_2500": 70.8, "sieve_5000": 92.5, "sieve_10000": 99.5
@@ -669,12 +669,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 5.7 },
-      { "target_property": "density", "property_value": 2.45 },
+      { "target_property": "density", "property_value": 2.42 },
       { "target_property": "water_resistance", "property_value": 0.96 }
     ]
   },
   {
-    "sample": { "name": "sample_038", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_038", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.6, "sieve_0315": 10.9, "sieve_0630": 24.8,
       "sieve_2500": 61.2, "sieve_5000": 85.8, "sieve_10000": 97.3
@@ -694,7 +694,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_039", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_039", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.9, "sieve_0315": 13.8, "sieve_0630": 30.4,
       "sieve_2500": 67.4, "sieve_5000": 90.7, "sieve_10000": 99.0
@@ -707,12 +707,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 5.2 },
-      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "density", "property_value": 2.46 },
       { "target_property": "water_resistance", "property_value": 0.94 }
     ]
   },
   {
-    "sample": { "name": "sample_040", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_040", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.7, "sieve_0315": 15.6, "sieve_0630": 33.5,
       "sieve_2500": 71.2, "sieve_5000": 92.9, "sieve_10000": 99.6
@@ -727,12 +727,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 5.8 },
-      { "target_property": "density", "property_value": 2.46 },
+      { "target_property": "density", "property_value": 2.44 },
       { "target_property": "water_resistance", "property_value": 0.97 }
     ]
   },
   {
-    "sample": { "name": "sample_041", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_041", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.3, "sieve_0315": 12.6, "sieve_0630": 28.2,
       "sieve_2500": 65.0, "sieve_5000": 88.5, "sieve_10000": 98.2
@@ -750,7 +750,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_042", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_042", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.1, "sieve_0315": 14.3, "sieve_0630": 31.0,
       "sieve_2500": 68.5, "sieve_5000": 91.0, "sieve_10000": 99.0
@@ -769,7 +769,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_043", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_043", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.7, "sieve_0315": 11.0, "sieve_0630": 25.5,
       "sieve_2500": 61.5, "sieve_5000": 86.0, "sieve_10000": 97.3
@@ -788,7 +788,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_044", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_044", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.6, "sieve_0315": 13.3, "sieve_0630": 29.4,
       "sieve_2500": 66.7, "sieve_5000": 90.0, "sieve_10000": 98.7
@@ -802,12 +802,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 5.3 },
-      { "target_property": "density", "property_value": 2.40 },
+      { "target_property": "density", "property_value": 2.47 },
       { "target_property": "water_resistance", "property_value": 0.94 }
     ]
   },
   {
-    "sample": { "name": "sample_045", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_045", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.9, "sieve_0315": 11.8, "sieve_0630": 26.8,
       "sieve_2500": 63.5, "sieve_5000": 87.2, "sieve_10000": 97.8
@@ -825,7 +825,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_046", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_046", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.5, "sieve_0315": 15.2, "sieve_0630": 32.6,
       "sieve_2500": 70.2, "sieve_5000": 92.1, "sieve_10000": 99.3
@@ -844,7 +844,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_047", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_047", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.4, "sieve_0315": 10.1, "sieve_0630": 23.2,
       "sieve_2500": 59.0, "sieve_5000": 83.8, "sieve_10000": 96.7
@@ -858,12 +858,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 5.1 },
-      { "target_property": "density", "property_value": 2.36 },
+      { "target_property": "density", "property_value": 2.37 },
       { "target_property": "water_resistance", "property_value": 0.93 }
     ]
   },
   {
-    "sample": { "name": "sample_048", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_048", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.8, "sieve_0315": 13.6, "sieve_0630": 30.0,
       "sieve_2500": 67.0, "sieve_5000": 90.4, "sieve_10000": 98.9
@@ -882,7 +882,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_049", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_049", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.2, "sieve_0315": 9.4, "sieve_0630": 21.8,
       "sieve_2500": 57.5, "sieve_5000": 82.5, "sieve_10000": 96.3
@@ -900,7 +900,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_050", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_050", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.0, "sieve_0315": 16.1, "sieve_0630": 34.2,
       "sieve_2500": 72.3, "sieve_5000": 93.6, "sieve_10000": 99.8
@@ -920,7 +920,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_051", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_051", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.4, "sieve_0315": 12.8, "sieve_0630": 28.6,
       "sieve_2500": 65.4, "sieve_5000": 89.0, "sieve_10000": 98.4
@@ -939,7 +939,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_052", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_052", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.3, "sieve_0315": 14.9, "sieve_0630": 32.1,
       "sieve_2500": 69.6, "sieve_5000": 91.7, "sieve_10000": 99.2
@@ -958,7 +958,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_053", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_053", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.6, "sieve_0315": 10.7, "sieve_0630": 24.6,
       "sieve_2500": 60.8, "sieve_5000": 85.3, "sieve_10000": 97.1
@@ -977,7 +977,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_054", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_054", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.9, "sieve_0315": 14.0, "sieve_0630": 30.6,
       "sieve_2500": 67.6, "sieve_5000": 90.9, "sieve_10000": 99.0
@@ -996,7 +996,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_055", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_055", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.1, "sieve_0315": 9.0, "sieve_0630": 21.0,
       "sieve_2500": 56.5, "sieve_5000": 81.5, "sieve_10000": 96.0
@@ -1014,7 +1014,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_056", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_056", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.1, "sieve_0315": 16.4, "sieve_0630": 34.8,
       "sieve_2500": 72.8, "sieve_5000": 94.0, "sieve_10000": 99.9
@@ -1034,7 +1034,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_057", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_057", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.1, "sieve_0315": 12.2, "sieve_0630": 27.3,
       "sieve_2500": 64.0, "sieve_5000": 87.6, "sieve_10000": 97.9
@@ -1053,7 +1053,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_058", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_058", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.4, "sieve_0315": 15.0, "sieve_0630": 32.4,
       "sieve_2500": 69.9, "sieve_5000": 91.9, "sieve_10000": 99.4
@@ -1072,7 +1072,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_059", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_059", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.8, "sieve_0315": 11.3, "sieve_0630": 25.9,
       "sieve_2500": 62.2, "sieve_5000": 86.4, "sieve_10000": 97.5
@@ -1086,12 +1086,12 @@
     ],
     "test_results": [
       { "target_property": "strength", "property_value": 5.2 },
-      { "target_property": "density", "property_value": 2.38 },
+      { "target_property": "density", "property_value": 2.39 },
       { "target_property": "water_resistance", "property_value": 0.93 }
     ]
   },
   {
-    "sample": { "name": "sample_060", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_060", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.0, "sieve_0315": 14.2, "sieve_0630": 31.2,
       "sieve_2500": 68.2, "sieve_5000": 91.3, "sieve_10000": 99.1
@@ -1111,7 +1111,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_061", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_061", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.5, "sieve_0315": 13.1, "sieve_0630": 29.2,
       "sieve_2500": 66.2, "sieve_5000": 89.5, "sieve_10000": 98.5
@@ -1130,7 +1130,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_062", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_062", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.2, "sieve_0315": 14.6, "sieve_0630": 31.8,
       "sieve_2500": 69.0, "sieve_5000": 91.5, "sieve_10000": 99.2
@@ -1149,7 +1149,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_063", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_063", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.8, "sieve_0315": 11.2, "sieve_0630": 25.8,
       "sieve_2500": 62.0, "sieve_5000": 86.5, "sieve_10000": 97.4
@@ -1168,7 +1168,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_064", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_064", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.9, "sieve_0315": 13.9, "sieve_0630": 30.5,
       "sieve_2500": 67.5, "sieve_5000": 90.8, "sieve_10000": 98.9
@@ -1187,7 +1187,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_065", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_065", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.5, "sieve_0315": 10.5, "sieve_0630": 24.0,
       "sieve_2500": 60.5, "sieve_5000": 85.0, "sieve_10000": 97.0
@@ -1205,7 +1205,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_066", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_066", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.8, "sieve_0315": 15.7, "sieve_0630": 33.5,
       "sieve_2500": 71.5, "sieve_5000": 93.0, "sieve_10000": 99.6
@@ -1225,7 +1225,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_067", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_067", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.2, "sieve_0315": 12.4, "sieve_0630": 27.9,
       "sieve_2500": 64.8, "sieve_5000": 88.8, "sieve_10000": 98.3
@@ -1244,7 +1244,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_068", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_068", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.3, "sieve_0315": 9.8, "sieve_0630": 22.5,
       "sieve_2500": 58.5, "sieve_5000": 83.5, "sieve_10000": 96.5
@@ -1263,7 +1263,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_069", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_069", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.5, "sieve_0315": 15.3, "sieve_0630": 32.8,
       "sieve_2500": 70.5, "sieve_5000": 92.2, "sieve_10000": 99.4
@@ -1282,7 +1282,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_070", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_070", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.7, "sieve_0315": 13.5, "sieve_0630": 29.8,
       "sieve_2500": 66.8, "sieve_5000": 90.2, "sieve_10000": 98.8
@@ -1301,7 +1301,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_071", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_071", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.9, "sieve_0315": 11.6, "sieve_0630": 26.5,
       "sieve_2500": 63.0, "sieve_5000": 87.0, "sieve_10000": 97.7
@@ -1320,7 +1320,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_072", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_072", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.0, "sieve_0315": 16.2, "sieve_0630": 34.5,
       "sieve_2500": 72.5, "sieve_5000": 93.8, "sieve_10000": 99.8
@@ -1340,7 +1340,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_073", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_073", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.4, "sieve_0315": 12.9, "sieve_0630": 28.8,
       "sieve_2500": 65.5, "sieve_5000": 89.2, "sieve_10000": 98.4
@@ -1359,7 +1359,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_074", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_074", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.6, "sieve_0315": 10.8, "sieve_0630": 24.8,
       "sieve_2500": 61.0, "sieve_5000": 85.5, "sieve_10000": 97.2
@@ -1378,7 +1378,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_075", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_075", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.3, "sieve_0315": 14.8, "sieve_0630": 32.0,
       "sieve_2500": 69.5, "sieve_5000": 91.8, "sieve_10000": 99.3
@@ -1397,7 +1397,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_076", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_076", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.1, "sieve_0315": 12.1, "sieve_0630": 27.2,
       "sieve_2500": 64.0, "sieve_5000": 88.0, "sieve_10000": 98.1
@@ -1416,7 +1416,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_077", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_077", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.4, "sieve_0315": 10.2, "sieve_0630": 23.5,
       "sieve_2500": 59.5, "sieve_5000": 84.0, "sieve_10000": 96.8
@@ -1435,7 +1435,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_078", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_078", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.6, "sieve_0315": 15.5, "sieve_0630": 33.2,
       "sieve_2500": 71.0, "sieve_5000": 92.5, "sieve_10000": 99.5
@@ -1455,7 +1455,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_079", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_079", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.8, "sieve_0315": 13.7, "sieve_0630": 30.2,
       "sieve_2500": 67.2, "sieve_5000": 90.5, "sieve_10000": 98.9
@@ -1474,7 +1474,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_080", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_080", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.7, "sieve_0315": 11.0, "sieve_0630": 25.2,
       "sieve_2500": 61.5, "sieve_5000": 86.0, "sieve_10000": 97.3
@@ -1493,7 +1493,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_081", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_081", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.1, "sieve_0315": 13.4, "sieve_0630": 28.6,
       "sieve_2500": 66.3, "sieve_5000": 90.1, "sieve_10000": 98.9
@@ -1511,7 +1511,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_082", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_082", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.3, "sieve_0315": 11.9, "sieve_0630": 26.3,
       "sieve_2500": 63.0, "sieve_5000": 87.8, "sieve_10000": 98.1
@@ -1529,7 +1529,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_083", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_083", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.7, "sieve_0315": 16.3, "sieve_0630": 32.9,
       "sieve_2500": 71.1, "sieve_5000": 93.6, "sieve_10000": 99.6
@@ -1547,7 +1547,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_084", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_084", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.8, "sieve_0315": 10.8, "sieve_0630": 24.5,
       "sieve_2500": 61.0, "sieve_5000": 86.2, "sieve_10000": 97.6
@@ -1565,7 +1565,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_085", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_085", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.3, "sieve_0315": 14.0, "sieve_0630": 29.1,
       "sieve_2500": 67.2, "sieve_5000": 90.8, "sieve_10000": 99.1
@@ -1584,7 +1584,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_086", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_086", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.7, "sieve_0315": 12.7, "sieve_0630": 27.6,
       "sieve_2500": 64.8, "sieve_5000": 89.0, "sieve_10000": 98.5
@@ -1603,7 +1603,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_087", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_087", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 7.2, "sieve_0315": 17.5, "sieve_0630": 34.8,
       "sieve_2500": 73.2, "sieve_5000": 94.9, "sieve_10000": 99.7
@@ -1621,7 +1621,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_088", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_088", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.5, "sieve_0315": 10.3, "sieve_0630": 23.4,
       "sieve_2500": 59.7, "sieve_5000": 85.0, "sieve_10000": 97.3
@@ -1639,7 +1639,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_089", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_089", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.6, "sieve_0315": 14.4, "sieve_0630": 30.3,
       "sieve_2500": 68.7, "sieve_5000": 92.0, "sieve_10000": 99.3
@@ -1658,7 +1658,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_090", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_090", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.2, "sieve_0315": 11.7, "sieve_0630": 26.1,
       "sieve_2500": 62.6, "sieve_5000": 87.6, "sieve_10000": 98.0
@@ -1676,7 +1676,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_091", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_091", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.0, "sieve_0315": 15.0, "sieve_0630": 31.5,
       "sieve_2500": 69.8, "sieve_5000": 92.6, "sieve_10000": 99.4
@@ -1694,7 +1694,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_092", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_092", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.9, "sieve_0315": 13.2, "sieve_0630": 28.2,
       "sieve_2500": 65.9, "sieve_5000": 89.6, "sieve_10000": 98.7
@@ -1713,7 +1713,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_093", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_093", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.3, "sieve_0315": 9.7, "sieve_0630": 22.3,
       "sieve_2500": 58.5, "sieve_5000": 83.9, "sieve_10000": 96.9
@@ -1731,7 +1731,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_094", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_094", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.4, "sieve_0315": 14.2, "sieve_0630": 29.5,
       "sieve_2500": 67.6, "sieve_5000": 91.2, "sieve_10000": 99.1
@@ -1749,7 +1749,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_095", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_095", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.1, "sieve_0315": 11.5, "sieve_0630": 25.7,
       "sieve_2500": 62.4, "sieve_5000": 87.4, "sieve_10000": 98.1
@@ -1768,7 +1768,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_096", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_096", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.3, "sieve_0315": 15.7, "sieve_0630": 32.3,
       "sieve_2500": 70.6, "sieve_5000": 93.3, "sieve_10000": 99.5
@@ -1786,7 +1786,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_097", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_097", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.6, "sieve_0315": 12.6, "sieve_0630": 27.2,
       "sieve_2500": 64.1, "sieve_5000": 88.5, "sieve_10000": 98.4
@@ -1804,7 +1804,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_098", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_098", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.8, "sieve_0315": 14.7, "sieve_0630": 30.7,
       "sieve_2500": 69.0, "sieve_5000": 91.9, "sieve_10000": 99.2
@@ -1823,7 +1823,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_099", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_099", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.9, "sieve_0315": 11.0, "sieve_0630": 24.9,
       "sieve_2500": 61.5, "sieve_5000": 86.6, "sieve_10000": 97.7
@@ -1841,7 +1841,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_100", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_100", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.2, "sieve_0315": 13.8, "sieve_0630": 28.8,
       "sieve_2500": 66.5, "sieve_5000": 90.4, "sieve_10000": 99.0
@@ -1859,7 +1859,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_101", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_101", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.3, "sieve_0315": 13.9, "sieve_0630": 28.8,
       "sieve_2500": 66.8, "sieve_5000": 90.5, "sieve_10000": 99.0
@@ -1877,7 +1877,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_102", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_102", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.0, "sieve_0315": 11.4, "sieve_0630": 25.6,
       "sieve_2500": 62.1, "sieve_5000": 87.0, "sieve_10000": 97.9
@@ -1895,7 +1895,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_103", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_103", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.9, "sieve_0315": 16.8, "sieve_0630": 33.6,
       "sieve_2500": 71.9, "sieve_5000": 94.2, "sieve_10000": 99.7
@@ -1913,7 +1913,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_104", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_104", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.7, "sieve_0315": 10.6, "sieve_0630": 24.0,
       "sieve_2500": 60.3, "sieve_5000": 85.5, "sieve_10000": 97.4
@@ -1931,7 +1931,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_105", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_105", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.5, "sieve_0315": 14.3, "sieve_0630": 29.7,
       "sieve_2500": 68.0, "sieve_5000": 91.4, "sieve_10000": 99.2
@@ -1950,7 +1950,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_106", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_106", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.8, "sieve_0315": 12.9, "sieve_0630": 27.8,
       "sieve_2500": 65.1, "sieve_5000": 89.3, "sieve_10000": 98.6
@@ -1969,7 +1969,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_107", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_107", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 7.4, "sieve_0315": 18.0, "sieve_0630": 35.3,
       "sieve_2500": 73.8, "sieve_5000": 95.3, "sieve_10000": 99.8
@@ -1987,7 +1987,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_108", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_108", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.4, "sieve_0315": 10.0, "sieve_0630": 22.9,
       "sieve_2500": 59.1, "sieve_5000": 84.5, "sieve_10000": 97.1
@@ -2005,7 +2005,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_109", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_109", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.7, "sieve_0315": 14.6, "sieve_0630": 30.6,
       "sieve_2500": 69.3, "sieve_5000": 92.4, "sieve_10000": 99.4
@@ -2024,7 +2024,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_110", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_110", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.4, "sieve_0315": 12.1, "sieve_0630": 26.8,
       "sieve_2500": 63.5, "sieve_5000": 88.1, "sieve_10000": 98.3
@@ -2042,7 +2042,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_111", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_111", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.2, "sieve_0315": 15.4, "sieve_0630": 32.0,
       "sieve_2500": 70.3, "sieve_5000": 93.0, "sieve_10000": 99.5
@@ -2060,7 +2060,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_112", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_112", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.0, "sieve_0315": 13.4, "sieve_0630": 28.4,
       "sieve_2500": 66.2, "sieve_5000": 90.0, "sieve_10000": 98.8
@@ -2079,7 +2079,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_113", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_113", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.2, "sieve_0315": 9.5, "sieve_0630": 21.8,
       "sieve_2500": 57.9, "sieve_5000": 83.4, "sieve_10000": 96.7
@@ -2097,7 +2097,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_114", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_114", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.6, "sieve_0315": 14.5, "sieve_0630": 30.0,
       "sieve_2500": 68.3, "sieve_5000": 91.6, "sieve_10000": 99.2
@@ -2115,7 +2115,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_115", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_115", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.2, "sieve_0315": 11.8, "sieve_0630": 26.0,
       "sieve_2500": 62.7, "sieve_5000": 87.7, "sieve_10000": 98.2
@@ -2134,7 +2134,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_116", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_116", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.5, "sieve_0315": 16.0, "sieve_0630": 32.8,
       "sieve_2500": 71.2, "sieve_5000": 93.7, "sieve_10000": 99.6
@@ -2152,7 +2152,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_117", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_117", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.7, "sieve_0315": 12.8, "sieve_0630": 27.5,
       "sieve_2500": 64.5, "sieve_5000": 88.8, "sieve_10000": 98.5
@@ -2170,7 +2170,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_118", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_118", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.9, "sieve_0315": 14.9, "sieve_0630": 31.0,
       "sieve_2500": 69.6, "sieve_5000": 92.2, "sieve_10000": 99.3
@@ -2189,7 +2189,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_119", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_119", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.0, "sieve_0315": 11.2, "sieve_0630": 25.1,
       "sieve_2500": 61.8, "sieve_5000": 86.9, "sieve_10000": 97.8
@@ -2207,7 +2207,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_120", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_120", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.4, "sieve_0315": 14.1, "sieve_0630": 29.4,
       "sieve_2500": 67.4, "sieve_5000": 91.0, "sieve_10000": 99.1
@@ -2225,7 +2225,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_121", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_121", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.6, "sieve_0315": 10.4, "sieve_0630": 23.6,
       "sieve_2500": 59.9, "sieve_5000": 85.2, "sieve_10000": 97.3
@@ -2243,7 +2243,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_122", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_122", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.1, "sieve_0315": 15.2, "sieve_0630": 31.7,
       "sieve_2500": 70.1, "sieve_5000": 92.9, "sieve_10000": 99.4
@@ -2261,7 +2261,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_123", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_123", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.5, "sieve_0315": 12.4, "sieve_0630": 27.1,
       "sieve_2500": 63.8, "sieve_5000": 88.4, "sieve_10000": 98.4
@@ -2279,7 +2279,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_124", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_124", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.8, "sieve_0315": 14.8, "sieve_0630": 30.9,
       "sieve_2500": 69.1, "sieve_5000": 92.0, "sieve_10000": 99.3
@@ -2298,7 +2298,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_125", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_125", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.8, "sieve_0315": 10.9, "sieve_0630": 24.4,
       "sieve_2500": 60.7, "sieve_5000": 86.0, "sieve_10000": 97.6
@@ -2316,7 +2316,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_126", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_126", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 7.0, "sieve_0315": 17.1, "sieve_0630": 34.0,
       "sieve_2500": 72.3, "sieve_5000": 94.4, "sieve_10000": 99.7
@@ -2334,7 +2334,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_127", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_127", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.1, "sieve_0315": 13.6, "sieve_0630": 28.5,
       "sieve_2500": 66.5, "sieve_5000": 90.3, "sieve_10000": 98.9
@@ -2353,7 +2353,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_128", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_128", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.3, "sieve_0315": 12.0, "sieve_0630": 26.4,
       "sieve_2500": 63.2, "sieve_5000": 87.9, "sieve_10000": 98.1
@@ -2371,7 +2371,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_129", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_129", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.3, "sieve_0315": 15.6, "sieve_0630": 32.4,
       "sieve_2500": 70.7, "sieve_5000": 93.4, "sieve_10000": 99.5
@@ -2389,7 +2389,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_130", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_130", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.9, "sieve_0315": 13.3, "sieve_0630": 28.1,
       "sieve_2500": 65.7, "sieve_5000": 89.8, "sieve_10000": 98.7
@@ -2407,7 +2407,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_131", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_131", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.2, "sieve_0315": 13.7, "sieve_0630": 28.9,
       "sieve_2500": 66.9, "sieve_5000": 90.6, "sieve_10000": 99.0
@@ -2425,7 +2425,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_132", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_132", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.9, "sieve_0315": 11.3, "sieve_0630": 25.3,
       "sieve_2500": 62.0, "sieve_5000": 87.1, "sieve_10000": 97.9
@@ -2443,7 +2443,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_133", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_133", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 7.1, "sieve_0315": 17.3, "sieve_0630": 34.2,
       "sieve_2500": 72.5, "sieve_5000": 94.5, "sieve_10000": 99.7
@@ -2461,7 +2461,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_134", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_134", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.6, "sieve_0315": 10.5, "sieve_0630": 23.8,
       "sieve_2500": 60.1, "sieve_5000": 85.4, "sieve_10000": 97.4
@@ -2479,7 +2479,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_135", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_135", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.6, "sieve_0315": 14.4, "sieve_0630": 29.9,
       "sieve_2500": 68.2, "sieve_5000": 91.5, "sieve_10000": 99.2
@@ -2498,7 +2498,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_136", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_136", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.9, "sieve_0315": 13.0, "sieve_0630": 28.0,
       "sieve_2500": 65.3, "sieve_5000": 89.5, "sieve_10000": 98.7
@@ -2517,7 +2517,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_137", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_137", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 7.5, "sieve_0315": 18.2, "sieve_0630": 35.6,
       "sieve_2500": 74.1, "sieve_5000": 95.5, "sieve_10000": 99.8
@@ -2535,7 +2535,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_138", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_138", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.3, "sieve_0315": 9.8, "sieve_0630": 22.5,
       "sieve_2500": 58.7, "sieve_5000": 84.1, "sieve_10000": 97.0
@@ -2553,7 +2553,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_139", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_139", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.8, "sieve_0315": 14.7, "sieve_0630": 30.8,
       "sieve_2500": 69.5, "sieve_5000": 92.5, "sieve_10000": 99.4
@@ -2572,7 +2572,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_140", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_140", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.5, "sieve_0315": 12.2, "sieve_0630": 27.0,
       "sieve_2500": 63.7, "sieve_5000": 88.3, "sieve_10000": 98.3
@@ -2590,7 +2590,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_141", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_141", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.4, "sieve_0315": 15.5, "sieve_0630": 32.2,
       "sieve_2500": 70.5, "sieve_5000": 93.2, "sieve_10000": 99.5
@@ -2608,7 +2608,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_142", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_142", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.1, "sieve_0315": 13.5, "sieve_0630": 28.6,
       "sieve_2500": 66.4, "sieve_5000": 90.2, "sieve_10000": 98.9
@@ -2627,7 +2627,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_143", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_143", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.1, "sieve_0315": 9.3, "sieve_0630": 21.4,
       "sieve_2500": 57.5, "sieve_5000": 83.0, "sieve_10000": 96.6
@@ -2645,7 +2645,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_144", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_144", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.7, "sieve_0315": 14.6, "sieve_0630": 30.2,
       "sieve_2500": 68.5, "sieve_5000": 91.8, "sieve_10000": 99.3
@@ -2663,7 +2663,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_145", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_145", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.3, "sieve_0315": 11.9, "sieve_0630": 26.2,
       "sieve_2500": 62.9, "sieve_5000": 87.9, "sieve_10000": 98.2
@@ -2682,7 +2682,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_146", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_146", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.6, "sieve_0315": 16.1, "sieve_0630": 33.0,
       "sieve_2500": 71.4, "sieve_5000": 93.9, "sieve_10000": 99.6
@@ -2700,7 +2700,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_147", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_147", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.8, "sieve_0315": 12.9, "sieve_0630": 27.7,
       "sieve_2500": 64.7, "sieve_5000": 89.0, "sieve_10000": 98.6
@@ -2718,7 +2718,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_148", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_148", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.0, "sieve_0315": 15.0, "sieve_0630": 31.2,
       "sieve_2500": 69.8, "sieve_5000": 92.4, "sieve_10000": 99.4
@@ -2737,7 +2737,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_149", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_149", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.1, "sieve_0315": 11.4, "sieve_0630": 25.4,
       "sieve_2500": 62.1, "sieve_5000": 87.1, "sieve_10000": 97.9
@@ -2755,7 +2755,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_150", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_150", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.5, "sieve_0315": 14.2, "sieve_0630": 29.6,
       "sieve_2500": 67.6, "sieve_5000": 91.2, "sieve_10000": 99.2
@@ -2773,7 +2773,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_151", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_151", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.7, "sieve_0315": 10.6, "sieve_0630": 23.9,
       "sieve_2500": 60.2, "sieve_5000": 85.5, "sieve_10000": 97.4
@@ -2791,7 +2791,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_152", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_152", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.2, "sieve_0315": 15.3, "sieve_0630": 31.9,
       "sieve_2500": 70.3, "sieve_5000": 93.1, "sieve_10000": 99.5
@@ -2809,7 +2809,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_153", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_153", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.6, "sieve_0315": 12.5, "sieve_0630": 27.3,
       "sieve_2500": 64.0, "sieve_5000": 88.6, "sieve_10000": 98.5
@@ -2827,7 +2827,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_154", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_154", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.9, "sieve_0315": 14.9, "sieve_0630": 31.1,
       "sieve_2500": 69.3, "sieve_5000": 92.2, "sieve_10000": 99.3
@@ -2846,7 +2846,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_155", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_155", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.9, "sieve_0315": 11.0, "sieve_0630": 24.6,
       "sieve_2500": 60.9, "sieve_5000": 86.2, "sieve_10000": 97.7
@@ -2864,7 +2864,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_156", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_156", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 7.2, "sieve_0315": 17.6, "sieve_0630": 34.5,
       "sieve_2500": 72.8, "sieve_5000": 94.7, "sieve_10000": 99.7
@@ -2882,7 +2882,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_157", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_157", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.2, "sieve_0315": 13.8, "sieve_0630": 28.7,
       "sieve_2500": 66.7, "sieve_5000": 90.5, "sieve_10000": 99.0
@@ -2901,7 +2901,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_158", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_158", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.4, "sieve_0315": 12.1, "sieve_0630": 26.6,
       "sieve_2500": 63.4, "sieve_5000": 88.1, "sieve_10000": 98.2
@@ -2919,7 +2919,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_159", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_159", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.5, "sieve_0315": 15.8, "sieve_0630": 32.6,
       "sieve_2500": 70.9, "sieve_5000": 93.6, "sieve_10000": 99.6
@@ -2937,7 +2937,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_160", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_160", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.0, "sieve_0315": 13.4, "sieve_0630": 28.3,
       "sieve_2500": 65.9, "sieve_5000": 90.0, "sieve_10000": 98.8
@@ -2955,7 +2955,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_161", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_161", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.8, "sieve_0315": 13.1, "sieve_0630": 28.4,
       "sieve_2500": 66.3, "sieve_5000": 90.1, "sieve_10000": 98.9
@@ -2973,7 +2973,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_162", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_162", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.7, "sieve_0315": 16.4, "sieve_0630": 33.1,
       "sieve_2500": 71.6, "sieve_5000": 94.1, "sieve_10000": 99.7
@@ -2991,7 +2991,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_163", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_163", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.5, "sieve_0315": 10.4, "sieve_0630": 23.7,
       "sieve_2500": 60.0, "sieve_5000": 85.3, "sieve_10000": 97.3
@@ -3009,7 +3009,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_164", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_164", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.4, "sieve_0315": 14.3, "sieve_0630": 29.8,
       "sieve_2500": 68.1, "sieve_5000": 91.4, "sieve_10000": 99.2
@@ -3028,7 +3028,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_165", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_165", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.2, "sieve_0315": 11.9, "sieve_0630": 26.3,
       "sieve_2500": 63.1, "sieve_5000": 88.0, "sieve_10000": 98.1
@@ -3046,7 +3046,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_166", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_166", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.1, "sieve_0315": 15.2, "sieve_0630": 31.9,
       "sieve_2500": 70.2, "sieve_5000": 92.9, "sieve_10000": 99.4
@@ -3065,7 +3065,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_167", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_167", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.8, "sieve_0315": 11.1, "sieve_0630": 25.0,
       "sieve_2500": 61.4, "sieve_5000": 86.5, "sieve_10000": 97.7
@@ -3083,7 +3083,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_168", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_168", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 7.3, "sieve_0315": 17.9, "sieve_0630": 35.0,
       "sieve_2500": 73.4, "sieve_5000": 95.0, "sieve_10000": 99.8
@@ -3101,7 +3101,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_169", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_169", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.0, "sieve_0315": 13.5, "sieve_0630": 28.6,
       "sieve_2500": 66.5, "sieve_5000": 90.3, "sieve_10000": 98.9
@@ -3120,7 +3120,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_170", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_170", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.5, "sieve_0315": 12.4, "sieve_0630": 27.2,
       "sieve_2500": 63.9, "sieve_5000": 88.5, "sieve_10000": 98.4
@@ -3139,7 +3139,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_171", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_171", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.3, "sieve_0315": 15.6, "sieve_0630": 32.3,
       "sieve_2500": 70.6, "sieve_5000": 93.3, "sieve_10000": 99.5
@@ -3158,7 +3158,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_172", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_172", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.3, "sieve_0315": 9.9, "sieve_0630": 22.7,
       "sieve_2500": 59.2, "sieve_5000": 84.6, "sieve_10000": 97.1
@@ -3176,7 +3176,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_173", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_173", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.7, "sieve_0315": 14.6, "sieve_0630": 30.4,
       "sieve_2500": 68.8, "sieve_5000": 91.9, "sieve_10000": 99.3
@@ -3194,7 +3194,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_174", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_174", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.1, "sieve_0315": 11.6, "sieve_0630": 25.8,
       "sieve_2500": 62.5, "sieve_5000": 87.4, "sieve_10000": 98.0
@@ -3213,7 +3213,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_175", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_175", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.8, "sieve_0315": 16.6, "sieve_0630": 33.4,
       "sieve_2500": 71.8, "sieve_5000": 94.3, "sieve_10000": 99.7
@@ -3231,7 +3231,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_176", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_176", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.9, "sieve_0315": 13.2, "sieve_0630": 28.2,
       "sieve_2500": 65.8, "sieve_5000": 89.7, "sieve_10000": 98.7
@@ -3250,7 +3250,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_177", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_177", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.6, "sieve_0315": 10.7, "sieve_0630": 24.2,
       "sieve_2500": 60.6, "sieve_5000": 85.8, "sieve_10000": 97.5
@@ -3269,7 +3269,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_178", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_178", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.3, "sieve_0315": 14.0, "sieve_0630": 29.3,
       "sieve_2500": 67.4, "sieve_5000": 91.0, "sieve_10000": 99.1
@@ -3287,7 +3287,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_179", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_179", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.4, "sieve_0315": 12.3, "sieve_0630": 27.0,
       "sieve_2500": 63.7, "sieve_5000": 88.3, "sieve_10000": 98.3
@@ -3306,7 +3306,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_180", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_180", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.0, "sieve_0315": 15.1, "sieve_0630": 31.6,
       "sieve_2500": 69.9, "sieve_5000": 92.7, "sieve_10000": 99.4
@@ -3325,7 +3325,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_181", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_181", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.3, "sieve_0315": 12.1, "sieve_0630": 26.8,
       "sieve_2500": 63.5, "sieve_5000": 88.2, "sieve_10000": 98.3
@@ -3343,7 +3343,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_182", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_182", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.8, "sieve_0315": 16.7, "sieve_0630": 33.5,
       "sieve_2500": 71.8, "sieve_5000": 94.1, "sieve_10000": 99.7
@@ -3361,7 +3361,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_183", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_183", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.5, "sieve_0315": 10.3, "sieve_0630": 23.4,
       "sieve_2500": 59.8, "sieve_5000": 85.1, "sieve_10000": 97.2
@@ -3379,7 +3379,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_184", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_184", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.5, "sieve_0315": 14.4, "sieve_0630": 30.0,
       "sieve_2500": 68.4, "sieve_5000": 91.7, "sieve_10000": 99.2
@@ -3398,7 +3398,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_185", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_185", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.1, "sieve_0315": 11.7, "sieve_0630": 25.9,
       "sieve_2500": 62.3, "sieve_5000": 87.5, "sieve_10000": 98.0
@@ -3416,7 +3416,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_186", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_186", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.2, "sieve_0315": 15.5, "sieve_0630": 32.1,
       "sieve_2500": 70.4, "sieve_5000": 93.1, "sieve_10000": 99.5
@@ -3435,7 +3435,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_187", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_187", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.8, "sieve_0315": 10.9, "sieve_0630": 24.5,
       "sieve_2500": 60.8, "sieve_5000": 86.1, "sieve_10000": 97.6
@@ -3453,7 +3453,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_188", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_188", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 7.4, "sieve_0315": 18.1, "sieve_0630": 35.4,
       "sieve_2500": 73.9, "sieve_5000": 95.4, "sieve_10000": 99.8
@@ -3471,7 +3471,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_189", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_189", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.9, "sieve_0315": 13.3, "sieve_0630": 28.4,
       "sieve_2500": 66.1, "sieve_5000": 90.1, "sieve_10000": 98.9
@@ -3490,7 +3490,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_190", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_190", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.4, "sieve_0315": 12.3, "sieve_0630": 27.1,
       "sieve_2500": 63.8, "sieve_5000": 88.4, "sieve_10000": 98.3
@@ -3509,7 +3509,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_191", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_191", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.4, "sieve_0315": 15.8, "sieve_0630": 32.5,
       "sieve_2500": 70.8, "sieve_5000": 93.4, "sieve_10000": 99.5
@@ -3528,7 +3528,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_192", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_192", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.2, "sieve_0315": 9.6, "sieve_0630": 22.1,
       "sieve_2500": 58.3, "sieve_5000": 83.8, "sieve_10000": 96.9
@@ -3546,7 +3546,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_193", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_193", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.6, "sieve_0315": 14.5, "sieve_0630": 30.3,
       "sieve_2500": 68.6, "sieve_5000": 91.9, "sieve_10000": 99.3
@@ -3564,7 +3564,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_194", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_194", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.0, "sieve_0315": 11.5, "sieve_0630": 25.7,
       "sieve_2500": 62.2, "sieve_5000": 87.3, "sieve_10000": 98.1
@@ -3583,7 +3583,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_195", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_195", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.9, "sieve_0315": 16.9, "sieve_0630": 33.8,
       "sieve_2500": 72.1, "sieve_5000": 94.3, "sieve_10000": 99.7
@@ -3601,7 +3601,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_196", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_196", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.8, "sieve_0315": 13.1, "sieve_0630": 28.1,
       "sieve_2500": 65.6, "sieve_5000": 89.6, "sieve_10000": 98.7
@@ -3620,7 +3620,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_197", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_197", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 3.6, "sieve_0315": 10.6, "sieve_0630": 24.0,
       "sieve_2500": 60.3, "sieve_5000": 85.6, "sieve_10000": 97.4
@@ -3639,7 +3639,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_198", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_198", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 5.3, "sieve_0315": 14.1, "sieve_0630": 29.5,
       "sieve_2500": 67.7, "sieve_5000": 91.2, "sieve_10000": 99.1
@@ -3657,7 +3657,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_199", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_199", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 4.5, "sieve_0315": 12.5, "sieve_0630": 27.3,
       "sieve_2500": 64.0, "sieve_5000": 88.7, "sieve_10000": 98.5
@@ -3676,7 +3676,7 @@
     ]
   },
   {
-    "sample": { "name": "sample_200", "is_valid_for_training": 1 },
+    "sample": { "name": "sample_200", "type":"synthetic", "is_valid_for_training": 1 },
     "granulometric": {
       "sieve_0071": 6.1, "sieve_0315": 15.2, "sieve_0630": 31.8,
       "sieve_2500": 70.0, "sieve_5000": 92.8, "sieve_10000": 99.4

@@ -322,75 +322,53 @@ func abs(x float64) float64 {
 	return x
 }
 
-// ============================================================================
-// 🔧 ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
-// ============================================================================
-
-// extractFeatures извлекает признаки из образца
-// 🔧 ВАЖНО: имена ключей должны ТОЧНО совпадать с feature_order из обучения!
+// extractFeatures извлекает признаки из образца для инференса
+// ВАЖНО: имена ключей должны ТОЧНО совпадать с теми, что в normalization_service.go!
 func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error) {
 	features := make(map[string]float64)
 
-	var totalMass, bitumenMass, aggregateMass, fillerMass, modifierMass float64
+	var bitumenContent, aggregateContent, fillerContent, modifierContent float64
 	var bitumenDensity, aggregateDensity float64
-	modifierActivityWeighted := 0.0
 
-	// Коэффициенты активности модификаторов
-	coefMap := make(map[int64]float64)
-	for _, coef := range sample.Coefficients {
-		coefMap[coef.IngredientID] = coef.ActivityCoef
-	}
-
-	// Агрегация по компонентам рецепта
 	for _, comp := range sample.Recipe {
-		totalMass += comp.MassKg
-
+		// Используем Content (долю), а не MassKg
 		switch comp.CategoryID {
 		case 1: // aggregate
-			aggregateMass += comp.MassKg
-			if comp.Density != nil {
+			aggregateContent += comp.Content
+			if comp.Density != nil && *comp.Density > 0 {
 				aggregateDensity = *comp.Density
 			}
-		case 2: // binder (bitumen)
-			bitumenMass += comp.MassKg
-			if comp.Density != nil {
+		case 2: // binder
+			bitumenContent += comp.Content
+			if comp.Density != nil && *comp.Density > 0 {
 				bitumenDensity = *comp.Density
 			}
 		case 3: // filler
-			fillerMass += comp.MassKg
+			fillerContent += comp.Content
 		case 4: // modifier
-			modifierMass += comp.MassKg
-			if actCoef, ok := coefMap[comp.IngredientID]; ok {
-				modifierActivityWeighted += comp.MassKg * actCoef
-			}
+			modifierContent += comp.Content
 		}
-		// CategoryID 5 (water) игнорируется в признаках, если не нужен
 	}
 
-	// 🔧 Базовые массы
-	features["total_mass"] = totalMass
-	features["bitumen_mass"] = bitumenMass
-	features["aggregate_mass"] = aggregateMass
-	features["filler_mass"] = fillerMass
-	features["modifier_mass"] = modifierMass
+	// Базовые признаки (суммы долей)
+	features["bitumen_content"] = bitumenContent
+	features["aggregate_content"] = aggregateContent
+	features["filler_content"] = fillerContent
+	features["modifier_content"] = modifierContent
 
-	// 🔧 Относительные доли (ЗАЩИТА от деления на ноль)
-	if totalMass > 1e-10 {
-		features["bitumen_ratio"] = bitumenMass / totalMass
-		features["modifier_ratio"] = modifierMass / totalMass
+	totalContent := bitumenContent + aggregateContent + fillerContent + modifierContent
+	features["total_content"] = totalContent
+
+	// Относительные доли (ЗАЩИТА от деления на ноль)
+	if totalContent > 1e-10 {
+		features["bitumen_ratio"] = bitumenContent / totalContent
+		features["modifier_ratio"] = modifierContent / totalContent
 	} else {
 		features["bitumen_ratio"] = 0.0
 		features["modifier_ratio"] = 0.0
 	}
 
-	// 🔧 Активность модификатора
-	if modifierMass > 1e-10 {
-		features["modifier_activity"] = modifierActivityWeighted / modifierMass
-	} else {
-		features["modifier_activity"] = 0.0
-	}
-
-	// 🔧 Плотности (если заданы)
+	// Плотности
 	if bitumenDensity > 0 {
 		features["bitumen_density"] = bitumenDensity
 	}
@@ -398,8 +376,7 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 		features["aggregate_density"] = aggregateDensity
 	}
 
-	// 🔧 Гранулометрический состав (ситовой анализ)
-	// 🔧 КРИТИЧНО: имена ключей должны совпадать с CSV/обучением!
+	// Гранулометрический состав
 	features["sieve_0071"] = sample.Granulometric.Sieve0071
 	features["sieve_0315"] = sample.Granulometric.Sieve0315
 	features["sieve_0630"] = sample.Granulometric.Sieve0630
@@ -448,7 +425,7 @@ func enrichRecipe(
 			IngredientID: reqItem.IngredientID,
 			CategoryID:   ing.CategoryID,
 			Density:      density,
-			MassKg:       reqItem.MassKg,
+			Content:      reqItem.Content,
 		}
 		result = append(result, item)
 	}

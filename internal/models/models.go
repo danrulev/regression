@@ -25,18 +25,11 @@ type TargetProperty struct {
 	MaxValue float64 `db:"max_value" json:"max_value"`
 }
 
-// IngredientActivityCoefficient соответствует таблице ingredient_activity_coefficients
-type IngredientActivityCoefficient struct {
-	ID               int64   `db:"id" json:"id"`
-	IngredientID     int64   `db:"ingredient_id" json:"ingredient_id"`
-	TargetPropertyID int64   `db:"target_property_id" json:"target_property_id"`
-	ActivityCoef     float64 `db:"activity_coef" json:"activity_coef"`
-}
-
 // Sample соответствует таблице samples
 type Sample struct {
 	ID                 int64  `db:"id" json:"id"`
 	Name               string `db:"name" json:"name"`
+	Type               string `db:"type" json:"type"`
 	IsValidForTraining bool   `db:"is_valid_for_training" json:"is_valid_for_training"` // 0 или 1
 	CreatedAt          int64  `db:"created_at" json:"created_at"`                       // Unix timestamp
 	UpdatedAt          int64  `db:"updated_at" json:"updated_at"`                       // Unix timestamp
@@ -49,7 +42,7 @@ type RecipeComposition struct {
 	IngredientID int64    `db:"ingredient_id" json:"ingredient_id"`
 	CategoryID   int64    `db:"category_id" json:"category_id"`
 	Density      *float64 `db:"density" json:"density"` // Nullable (NULL если не указано)
-	MassKg       float64  `db:"mass_kg" json:"mass_kg"` // CHECK >= 0
+	Content      float64  `db:"content" json:"content"` // CHECK >= 0
 }
 
 // Granulometric соответствует таблице granulometric
@@ -81,11 +74,10 @@ type CreateFullSample struct {
 }
 
 type ExportFullSample struct {
-	Sample        Sample                          `json:"sample"`
-	Recipe        []RecipeComposition             `json:"recipe"`
-	Granulometric Granulometric                   `json:"granulometric"`
-	TestResults   []TestResult                    `json:"test_results"`
-	Coefficients  []IngredientActivityCoefficient `json:"coefficients"`
+	Sample        Sample              `json:"sample"`
+	Recipe        []RecipeComposition `json:"recipe"`
+	Granulometric Granulometric       `json:"granulometric"`
+	TestResults   []TestResult        `json:"test_results"`
 }
 
 type PredictRequest struct {
@@ -96,7 +88,7 @@ type PredictRequest struct {
 type RecipeRequest struct {
 	IngredientID int64    `db:"ingredient_id" json:"ingredient_id"`
 	Density      *float64 `db:"density" json:"density"` // Nullable (NULL если не указано)
-	MassKg       float64  `db:"mass_kg" json:"mass_kg"` // CHECK >= 0
+	Content      float64  `db:"content" json:"content"` // CHECK >= 0
 }
 
 type FlatSampleData struct {

@@ -41,11 +41,12 @@ func (r *Repository) CreateFullSample(ctx context.Context, sample models.CreateF
 	}
 
 	querySample := `
-		INSERT INTO samples (name, is_valid_for_training, created_at, updated_at) 
-		VALUES (?, ?, ?, ?)
+		INSERT INTO samples (name, type, is_valid_for_training, created_at, updated_at) 
+		VALUES (?, ?, ?, ?, ?)
 	`
 	res, err := tx.ExecContext(ctx, querySample,
 		sample.Sample.Name,
+		sample.Sample.Type,
 		isValid,
 		sample.Sample.CreatedAt,
 		sample.Sample.UpdatedAt,
@@ -61,7 +62,7 @@ func (r *Repository) CreateFullSample(ctx context.Context, sample models.CreateF
 
 	// 2. Вставляем RecipeComposition
 	queryRecipe := `
-		INSERT INTO recipe_composition (sample_id, ingredient_id, density, mass_kg) 
+		INSERT INTO recipe_composition (sample_id, ingredient_id, density, content) 
 		VALUES (?, ?, ?, ?)
 	`
 	for _, comp := range sample.Recipe {
@@ -69,7 +70,7 @@ func (r *Repository) CreateFullSample(ctx context.Context, sample models.CreateF
 			sampleID,
 			comp.IngredientID,
 			comp.Density, // sqlx обработает nil для *float64
-			comp.MassKg,
+			comp.Content,
 		)
 		if err != nil {
 			return fmt.Errorf("insert recipe composition: %w", err)
@@ -135,7 +136,7 @@ func (r *Repository) GetFullSample(ctx context.Context, sampleID int64) (*models
 	queryRecipe := `
 		SELECT 
 			rc.id, rc.sample_id, rc.ingredient_id, i.category_id,
-			rc.density, rc.mass_kg 
+			rc.density, rc.content 
 		FROM recipe_composition rc
 		JOIN ingredients i ON rc.ingredient_id = i.id
 		WHERE rc.sample_id = ? ORDER BY rc.id
@@ -171,23 +172,6 @@ func (r *Repository) GetFullSample(ctx context.Context, sampleID int64) (*models
 	ingredientIDs := make([]int64, 0, len(result.Recipe))
 	for _, comp := range result.Recipe {
 		ingredientIDs = append(ingredientIDs, comp.IngredientID)
-	}
-
-	if len(ingredientIDs) > 0 {
-		query, args, err := sqlx.In(`
-			SELECT id, ingredient_id, target_property_id, activity_coef 
-			FROM ingredient_activity_coefficients 
-			WHERE ingredient_id IN (?)
-		`, ingredientIDs)
-		if err != nil {
-			return nil, fmt.Errorf("build coefficients query: %w", err)
-		}
-		query = r.db.Rebind(query)
-
-		err = r.db.SelectContext(ctx, &result.Coefficients, query, args...)
-		if err != nil {
-			return nil, fmt.Errorf("get activity coefficients: %w", err)
-		}
 	}
 
 	return result, nil

@@ -7,7 +7,7 @@ python python/train_tree.py
 
 
 2. Генерация графиков
-python visualize_results.py --model ../export/model_coeffs.json --data ../export/training_data.csv --output-dir ../export/figures
+python python/visualize_results.py --model ./export/model_ridge.json --data ./export/training_data.csv --output-dir ../export/figures  
 
 
 3. Генерирует корреляционную матрицу признаков с группировкой по физическому смыслу

@@ -88,7 +88,7 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 			composition = append(composition, models.RecipeComposition{
 				IngredientID: ing.ID,
 				Density:      comp.Density,
-				MassKg:       comp.MassKg,
+				Content:      comp.Content,
 				// SampleID проставится в репозитории
 			})
 		}
@@ -112,6 +112,7 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 		req := models.CreateFullSample{
 			Sample: models.Sample{
 				Name:               seed.Sample.Name,
+				Type:               seed.Sample.Type,
 				IsValidForTraining: seed.Sample.IsValidForTraining == 1,
 				CreatedAt:          now,
 				UpdatedAt:          now,
@@ -147,13 +148,14 @@ func (g GranulometricSeed) toModel() models.Granulometric {
 
 type SampleSeed struct {
 	Name               string `json:"name"`
+	Type               string `json:"type"`
 	IsValidForTraining int64  `json:"is_valid_for_training"`
 }
 
 type RecipeSeed struct {
 	IngredientName string   `json:"ingredient_name"`
 	Density        *float64 `json:"density"`
-	MassKg         float64  `json:"mass_kg"`
+	Content        float64  `json:"content"`
 }
 
 type GranulometricSeed struct {

@@ -43,26 +43,13 @@ INSERT OR IGNORE INTO target_properties (name, unit, min_value, max_value) VALUE
     ('water_resistance', 'coef', 0.5, 1.0);
 
 -- =============================================================================
--- 3. КОЭФФИЦИЕНТЫ МОДИФИКАТОРОВ
--- =============================================================================
-
-CREATE TABLE IF NOT EXISTS ingredient_activity_coefficients (
-    id INTEGER PRIMARY KEY,
-    ingredient_id INTEGER NOT NULL REFERENCES ingredients(id) ON DELETE CASCADE,
-    target_property_id INTEGER NOT NULL REFERENCES target_properties(id) ON DELETE CASCADE,
-    activity_coef REAL NOT NULL DEFAULT 1.0,
-    UNIQUE(ingredient_id, target_property_id)
-);
-
-CREATE INDEX IF NOT EXISTS idx_ingredient_lookup ON ingredient_activity_coefficients(ingredient_id, target_property_id);
-
--- =============================================================================
 -- 4. ОБРАЗЦЫ И РЕЦЕПТЫ
 -- =============================================================================
 
 CREATE TABLE IF NOT EXISTS samples (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE,
+    type VARCHAR,
     is_valid_for_training INTEGER DEFAULT 1 CHECK(is_valid_for_training IN (0, 1)),
     created_at INTEGER DEFAULT (strftime('%s', 'now')),
     updated_at INTEGER DEFAULT (strftime('%s', 'now'))
@@ -73,7 +60,7 @@ CREATE TABLE IF NOT EXISTS recipe_composition (
     sample_id INTEGER NOT NULL REFERENCES samples(id) ON DELETE CASCADE,
     ingredient_id INTEGER NOT NULL REFERENCES ingredients(id) ON DELETE CASCADE,
     density REAL,                         -- Плотность конкретного компонента в этом рецепте
-    mass_kg REAL NOT NULL CHECK(mass_kg >= 0),  -- Масса в КГ (на тонну смеси) >= 0 (0 = компонент не используется)
+    content REAL NOT NULL CHECK(content BETWEEN 0 AND 100),
     UNIQUE(sample_id, ingredient_id)
 );
 

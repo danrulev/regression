@@ -192,19 +192,10 @@ def plot_predicted_vs_actual(
     ax.plot([min_val, max_val], [min_val, max_val], 
             'r--', linewidth=1.5, label='Идеальный прогноз (y = x)')
     
-    # Нормативные границы (ГОСТ)
-    if gost_min is not None and gost_max is not None:
-        ax.axvline(gost_min, color='green', linestyle=':', linewidth=1.2)
-        ax.axvline(gost_max, color='green', linestyle=':', linewidth=1.2)
-        ax.axhline(gost_min, color='green', linestyle=':', linewidth=1.2)
-        ax.axhline(gost_max, color='green', linestyle=':', linewidth=1.2)
-        ax.fill_between([gost_min, gost_max], gost_min, gost_max, 
-                       color='green', alpha=0.08, label='Нормативная область')
     
-    
-    ax.set_xlabel(f'Фактическое значение, {unit}', fontsize=10)
-    ax.set_ylabel(f'{mode_label}, {unit}', fontsize=10)
-    ax.set_title(f'{target_name}: прогноз vs факт', fontsize=11, fontweight='bold')
+    ax.set_xlabel(f'Фактическое значение', fontsize=10)
+    ax.set_ylabel(f'{mode_label}', fontsize=10)
+    ax.set_title(f'{target_name}', fontsize=11, fontweight='bold')
     ax.legend(loc='lower right', fontsize=8)
     ax.grid(True, alpha=0.3, linestyle='--')
     ax.set_aspect('equal', 'box')
@@ -260,7 +251,7 @@ def main():
     if args.cv:
         print(f"🔄 Making CV predictions ({args.n_splits}-fold)...")
         y_pred = get_cv_predictions(model_data, X_raw, y_true, n_splits=args.n_splits)
-        mode_label = "CV-прогноз"
+        mode_label = "Прогноз"
         suffix = "_cv"
     else:
         print(f"🔮 Making predictions on training data ({model_data.get('model_type', 'Unknown')})...")
@@ -270,9 +261,9 @@ def main():
     
     # Конфигурация для каждого таргета
     target_config = {
-        'strength_mpa': {'unit': 'МПа', 'gost_min': 2.0, 'gost_max': 7, 'name': 'Предел прочности при сжатии'},
-        'density_gcm3': {'unit': 'г/см³', 'gost_min': 2.1, 'gost_max': 2.50, 'name': 'Плотность уплотнённого образца'},
-        'water_resistance': {'unit': 'коэф.', 'gost_min': 0.85, 'gost_max': 1, 'name': 'Коэффициент водостойкости'}
+        'strength_mpa': {'unit': '', 'gost_min': 2.0, 'gost_max': 7, 'name': 'Предел прочности при сжатии, МПа'},
+        'density_gcm3': {'unit': '', 'gost_min': 2.1, 'gost_max': 2.50, 'name': 'Плотность уплотнённого образца, г/см³'},
+        'water_resistance': {'unit': '', 'gost_min': 0.85, 'gost_max': 1, 'name': 'Коэффициент водостойкости'}
     }
     
     print("📊 Generating plots...")

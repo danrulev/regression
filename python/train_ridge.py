@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-train_ridge.py — Обучение Ridge модели с автоматической нормализацией.
-
-python python/train_ridge.py
+train_ridge.py — Обучение Ridge модели с ЧЕСТНОЙ кросс-валидацией.
+Архитектура: Pipeline(StandardScaler -> MultiOutputRegressor(Ridge))
+Данные: Сырые доли (content/ratio), без активности модификаторов.
 """
 import argparse
 import sys
@@ -13,141 +13,137 @@ import pandas as pd
 import numpy as np
 from sklearn.linear_model import Ridge
 from sklearn.multioutput import MultiOutputRegressor
-from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
 from sklearn.model_selection import cross_val_predict
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
 
-# 🔧 Автоматическое определение путей
 SCRIPT_DIR = Path(__file__).parent.absolute()
 PROJECT_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from utils.data_loader import load_training_data_raw
-from utils.validation import evaluate_model_cv, print_validation_report
 from utils.model_export import export_ridge_model_for_go
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Train Ridge model')
+    parser = argparse.ArgumentParser(description='Train Ridge model (Honest CV)')
     parser.add_argument('--input', type=str, default=str(PROJECT_ROOT / 'export' / 'training_data.csv'))
     parser.add_argument('--output', type=str, default=str(PROJECT_ROOT / 'export' / 'model_ridge.json'))
-    parser.add_argument('--alpha', type=float, default=1.0, help='Ridge regularization strength')
-    parser.add_argument('--no-validate', action='store_true', help='Skip cross-validation')
-    parser.add_argument('--features', type=str, help='Comma-separated list of feature columns (optional)')
-    parser.add_argument('--targets', type=str, help='Comma-separated list of target columns (optional)')
+    parser.add_argument('--alpha', type=float, default=1.0)
+    parser.add_argument('--no-validate', action='store_true')
+    parser.add_argument('--features', type=str, help='Comma-separated feature list')
+    parser.add_argument('--targets', type=str, help='Comma-separated target list')
     
     args = parser.parse_args()
     
     print(f"🚀 Starting Ridge training (alpha={args.alpha})")
     print(f"📥 Data: {args.input}")
-    print(f"📤 Output: {args.output}")
     
-    # Парсим списки колонок если переданы
+    # Парсинг списков
     feature_order = args.features.split(',') if args.features else None
     target_order = args.targets.split(',') if args.targets else None
     
+    # =========================================================================
     # 1. Загрузка СЫРЫХ данных
-    print("\n📦 Loading RAW data...")
+    # =========================================================================
     try:
         X_raw, y, feature_order, target_order = load_training_data_raw(
             args.input, feature_order, target_order
         )
         print(f"   ✓ Loaded {len(X_raw)} samples")
-        print(f"   ✓ Features ({len(feature_order)}): {feature_order[:5]}...")
-        print(f"   ✓ Targets ({len(target_order)}): {target_order}")
-    except FileNotFoundError as e:
-        print(f"❌ Error: {e}")
-        return 1
-    except ValueError as e:
-        print(f"❌ Error: {e}")
+    except Exception as e:
+        print(f"❌ Error loading data: {e}")
         return 1
         
     if len(X_raw) < 10:
-        print(f"⚠️  Warning: Very small dataset ({len(X_raw)} samples). Results may be unstable.")
+        print(f"⚠️  Warning: Very small dataset ({len(X_raw)} samples)")
         
-    # 2. Вычисление параметров нормализации (Z-Score)
-    print("\n📊 Computing Z-score normalization parameters...")
-    norm_params = {}
-    X_norm_data = np.zeros_like(X_raw.values, dtype=float)
-    
-    for i, fname in enumerate(feature_order):
-        col = X_raw[fname].values
-        # Убираем NaN для расчёта статистик
-        valid_vals = col[~np.isnan(col)]
+    # Синхронизация порядка признаков с Go (алфавитная сортировка)
+    if feature_order != sorted(feature_order):
+        print(f"   ⚠️  Sorting features alphabetically for Go compatibility...")
+        feature_order = sorted(feature_order)
+        X_raw = X_raw[feature_order]
         
-        if len(valid_vals) == 0:
-            mean_val, std_val = 0.0, 1.0
-        elif len(valid_vals) == 1:
-            mean_val, std_val = valid_vals[0], 1.0
-        else:
-            mean_val = float(np.mean(valid_vals))
-            std_val = float(np.std(valid_vals, ddof=1))
-            if std_val < 1e-10:
-                std_val = 1.0  # Защита от деления на ноль
+    # Замена NaN на 0 (совместимо с логикой Go-сервиса)
+    nan_count = X_raw.isna().sum().sum()
+    if nan_count > 0:
+        print(f"   ⚠️  Found {nan_count} NaN values. Replacing with 0.0")
+        X_raw = X_raw.fillna(0.0)
         
-        norm_params[fname] = {"mean": mean_val, "std": std_val, "method": "zscore"}
-        
-        # Нормализуем колонку
-        for j, val in enumerate(col):
-            if np.isnan(val):
-                X_norm_data[j, i] = 0.0  # Заменяем NaN на 0 после нормализации
-            elif std_val > 1e-10:
-                X_norm_data[j, i] = (val - mean_val) / std_val
-            else:
-                X_norm_data[j, i] = val
+    # =========================================================================
+    # 2. Создание Pipeline для честной CV
+    # =========================================================================
+    pipeline = Pipeline([
+        ('scaler', StandardScaler()),
+        ('model', MultiOutputRegressor(Ridge(alpha=args.alpha, random_state=42)))
+    ])
     
-    X_norm = pd.DataFrame(X_norm_data, columns=feature_order)
-    print("   ✓ Computed normalization parameters for all features")
-    
-    # 3. Создание и обучение модели
-    print(f"\n🔧 Creating Ridge model (alpha={args.alpha})...")
-    base_model = Ridge(alpha=args.alpha, random_state=42, fit_intercept=True)
-    model = MultiOutputRegressor(base_model)
-    model.fit(X_norm, y)
-    print("   ✓ Training complete")
-    
-    # 4. Валидация
+    # =========================================================================
+    # 3. Честная кросс-валидация (нормализация ВНУТРИ фолдов)
+    # =========================================================================
+    cv_results = {}
     if not args.no_validate:
-        print("\n🔍 Running 5-fold cross-validation...")
-        cv_results = evaluate_model_cv(model, X_norm, y, target_order, n_splits=5)
-        print_validation_report(cv_results)
+        n_splits = min(5, max(2, len(X_raw) - 1))
+        print(f"\n🔍 Running HONEST {n_splits}-fold CV (Pipeline-based)...")
         
-        # Дополнительные метрики
-        print("\n📏 Additional metrics (CV predictions):")
-        y_pred_cv = cross_val_predict(model, X_norm, y, cv=5)
+        y_pred_cv = cross_val_predict(pipeline, X_raw, y, cv=n_splits)
+        
+        print("\n Honest CV Metrics:")
+        print("-" * 60)
         for i, target in enumerate(target_order):
-            y_true = y.iloc[:, i].values
-            y_pred = y_pred_cv[:, i]
-            rmse = np.sqrt(mean_squared_error(y_true, y_pred))
-            mae = mean_absolute_error(y_true, y_pred)
-            r2 = r2_score(y_true, y_pred)
-            print(f"   {target}: RMSE={rmse:.4f}, MAE={mae:.4f}, R²={r2:.4f}")
+            y_t = y.iloc[:, i].values
+            y_p = y_pred_cv[:, i]
+            
+            mask = ~(np.isnan(y_t) | np.isnan(y_p))
+            if mask.sum() == 0: continue
+            
+            r2 = r2_score(y_t[mask], y_p[mask])
+            mae = mean_absolute_error(y_t[mask], y_p[mask])
+            rmse = np.sqrt(mean_squared_error(y_t[mask], y_p[mask]))
+            
+            quality = "✅ Good" if r2 > 0.7 else "️ Fair" if r2 > 0.5 else "❌ Poor"
+            print(f"   {target:20s} | R²={r2:.4f} | MAE={mae:.4f} | RMSE={rmse:.4f} | {quality}")
+            
+            cv_results[target] = {'r2': r2, 'mae': mae, 'rmse': rmse}
+        print("-" * 60)
     else:
-        print("\n⏭️  Skipping cross-validation (--no-validate)")
-        # Быстрая оценка на тренировочных данных
-        y_pred_train = model.predict(X_norm)
-        for i, target in enumerate(target_order):
-            r2 = r2_score(y.iloc[:, i].values, y_pred_train[:, i])
-            print(f"   {target} (train R²): {r2:.4f}")
+        print("\n⏭️  Skipping validation (--no-validate)")
         
-    # 5. Экспорт модели
+    # =========================================================================
+    # 4. Финальное обучение на ВСЕЙ выборке
+    # =========================================================================
+    print("\n🎓 Training FINAL model on ALL data...")
+    pipeline.fit(X_raw, y)
+    
+    # Извлечение параметров нормализации ИЗ ОБУЧЕННОГО скалера
+    scaler = pipeline.named_steps['scaler']
+    norm_params = {}
+    for i, fname in enumerate(feature_order):
+        norm_params[fname] = {
+            "mean": float(scaler.mean_[i]),
+            "std": float(scaler.scale_[i]),
+            "method": "zscore"
+        }
+        
+    # =========================================================================
+    # 5. Экспорт для Go
+    # =========================================================================
     print(f"\n💾 Exporting model to {args.output}...")
-    export_ridge_model_for_go(model, feature_order, target_order, norm_params, args.output)
+    final_model = pipeline.named_steps['model']
     
-    # 6. Итоговый отчёт
-    print("\n" + "✨"*40)
-    print("✅ RIDGE TRAINING COMPLETE")
-    print("✨"*40)
-    print(f"📊 Model: Ridge (alpha={args.alpha})")
-    print(f"📈 Features: {len(feature_order)}")
-    print(f"🎯 Targets: {len(target_order)}")
-    print(f"💾 Saved: {args.output}")
-    print(f"\n🔧 To use in Go:")
-    print(f"   model, err := LoadPredictionModel(\"{args.output}\", repo)")
-    print(f"   predictions, err := model.Predict(ctx, request, debug)")
-    print("✨"*40 + "\n")
+    export_ridge_model_for_go(
+        model=final_model,
+        feature_order=feature_order,
+        target_order=target_order,
+        norm_params=norm_params,
+        output_path=args.output
+    )
     
+    print("\n✅ TRAINING COMPLETE")
+    print(f"   Features: {len(feature_order)} | Targets: {len(target_order)}")
+    print(f"   Saved: {args.output}")
     return 0
-
 
 if __name__ == '__main__':
     sys.exit(main())
