@@ -1,542 +1,986 @@
 [
   {
     "sample": {
-      "name": "АСБ-Плотный-Тип-Б-001",
-      "type": "dense_asphalt_concrete_type_b",
+      "name": "АСБ-Плотный-Тип-А-16-Вт-001",
+      "type": "dense_asphalt_concrete_type_a_16_vt",
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-20", "category_name": "aggregate", "density": 2.72, "content_pct": 48.5 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 32.0 },
-      { "ingredient_name": "Минеральный порошок известняковый", "category_name": "filler", "density": 2.80, "content_pct": 7.5 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 4.8 },
-      { "ingredient_name": "Полимерная добавка СБС", "category_name": "modifier", "density": 0.95, "content_pct": 0.4 }
+      {
+        "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"",
+        "category_name": "aggregate",
+        "density": 2.68,
+        "content_pct": 39.0
+      },
+      {
+        "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"",
+        "category_name": "aggregate",
+        "density": 2.64,
+        "content_pct": 13.0
+      },
+      {
+        "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"",
+        "category_name": "aggregate",
+        "density": 2.65,
+        "content_pct": 43.0
+      },
+      {
+        "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"",
+        "category_name": "filler",
+        "density": 2.71,
+        "content_pct": 5.0
+      },
+      {
+        "ingredient_name": "Битум БНД 70/100",
+        "category_name": "binder",
+        "density": null,
+        "content_pct": 5.7
+      },
+      {
+        "ingredient_name": "ПАВ АДА-1С",
+        "category_name": "modifier",
+        "density": null,
+        "content_pct": 0.046
+      }
     ],
     "granulometric": {
-      "sieve_0071": 4.2,
-      "sieve_0315": 12.5,
-      "sieve_0630": 22.8,
-      "sieve_2500": 58.4,
-      "sieve_5000": 82.1,
-      "sieve_10000": 98.5
+      "sieve_0063": 6.3,
+      "sieve_0125": 8.6,
+      "sieve_2000": 36.0,
+      "sieve_4000": 50.7,
+      "sieve_11200": 77.0,
+      "sieve_16000": 97.9,
+      "sieve_22400": 100.0
     },
     "test_results": [
-      { "target_property": "strength", "property_value": 3.85 },
-      { "target_property": "density", "property_value": 2.42 },
-      { "target_property": "water_resistance", "property_value": 0.92 }
+      {
+        "target_property": "max_density",
+        "property_value": 2.461
+      },
+      {
+        "target_property": "bulk_density",
+        "property_value": 2.380
+      },
+      {
+        "target_property": "air_voids_pct",
+        "property_value": 3.3
+      },
+      {
+        "target_property": "voids_in_mineral_aggregate_pct",
+        "property_value": 15.5
+      },
+      {
+        "target_property": "bitumen_filled_voids_pct",
+        "property_value": 78.7
+      },
+      {
+        "target_property": "rut_depth_mm",
+        "property_value": 2.2
+      },
+      {
+        "target_property": "water_resistance",
+        "property_value": 0.87
+      }
     ]
   },
   {
     "sample": {
-      "name": "АСБ-Плотный-Тип-Б-002",
-      "type": "dense_asphalt_concrete_type_b",
+      "name": "АСБ-Плотный-Тип-А-08-Вт-001",
+      "type": "dense_asphalt_concrete_type_a_08_vt",
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-20", "category_name": "aggregate", "density": 2.72, "content_pct": 47.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 33.5 },
-      { "ingredient_name": "Минеральный порошок известняковый", "category_name": "filler", "density": 2.80, "content_pct": 8.0 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 5.0 },
-      { "ingredient_name": "Адгезионная присадка", "category_name": "modifier", "density": 1.05, "content_pct": 0.3 }
+      {
+        "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"",
+        "category_name": "aggregate",
+        "density": 2.64,
+        "content_pct": 37.0
+      },
+      {
+        "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"",
+        "category_name": "aggregate",
+        "density": 2.65,
+        "content_pct": 56.0
+      },
+      {
+        "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"",
+        "category_name": "filler",
+        "density": 2.71,
+        "content_pct": 7.0
+      },
+      {
+        "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"",
+        "category_name": "binder",
+        "density": null,
+        "content_pct": 7.5
+      },
+      {
+        "ingredient_name": "ПАВ АД-1С",
+        "category_name": "modifier",
+        "density": null,
+        "content_pct": 0.060
+      }
     ],
     "granulometric": {
-      "sieve_0071": 5.1,
-      "sieve_0315": 14.2,
-      "sieve_0630": 24.5,
-      "sieve_2500": 56.8,
-      "sieve_5000": 80.5,
-      "sieve_10000": 97.8
+      "sieve_0063": 8.6,
+      "sieve_0125": 11.6,
+      "sieve_2000": 48.0,
+      "sieve_4000": 70.8,
+      "sieve_5600": 89.6,
+      "sieve_8000": 99.1,
+      "sieve_11200": 100.0
     },
     "test_results": [
-      { "target_property": "strength", "property_value": 4.12 },
-      { "target_property": "density", "property_value": 2.45 },
-      { "target_property": "water_resistance", "property_value": 0.95 }
+      {
+        "target_property": "max_density",
+        "property_value": 2.412
+      },
+      {
+        "target_property": "bulk_density",
+        "property_value": 2.344
+      },
+      {
+        "target_property": "air_voids_pct",
+        "property_value": 2.8
+      },
+      {
+        "target_property": "voids_in_mineral_aggregate_pct",
+        "property_value": 17.7
+      },
+      {
+        "target_property": "bitumen_filled_voids_pct",
+        "property_value": 84.2
+      },
+      {
+        "target_property": "rut_depth_mm",
+        "property_value": 4.7
+      },
+      {
+        "target_property": "water_resistance",
+        "property_value": 0.87
+      }
     ]
   },
   {
     "sample": {
-      "name": "АСБ-Плотный-Тип-А-003",
-      "type": "dense_asphalt_concrete_type_a",
+      "name": "АСБ-Плотный-Тип-А-16-В-001",
+      "type": "dense_asphalt_concrete_type_a_16_v",
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 10-20", "category_name": "aggregate", "density": 2.70, "content_pct": 52.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 28.0 },
-      { "ingredient_name": "Минеральный порошок шлаковый", "category_name": "filler", "density": 2.90, "content_pct": 6.0 },
-      { "ingredient_name": "Битум БНД 70/100", "category_name": "binder", "density": 1.01, "content_pct": 5.5 },
-      { "ingredient_name": "Резиновая крошка", "category_name": "modifier", "density": 1.15, "content_pct": 0.8 }
+      {
+        "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"",
+        "category_name": "aggregate",
+        "density": 2.68,
+        "content_pct": 37.0
+      },
+      {
+        "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"",
+        "category_name": "aggregate",
+        "density": 2.64,
+        "content_pct": 10.0
+      },
+      {
+        "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"",
+        "category_name": "aggregate",
+        "density": 2.65,
+        "content_pct": 47.0
+      },
+      {
+        "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"",
+        "category_name": "filler",
+        "density": 2.71,
+        "content_pct": 6.0
+      },
+      {
+        "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"",
+        "category_name": "binder",
+        "density": null,
+        "content_pct": 5.8
+      },
+      {
+        "ingredient_name": "ПАВ АД-1С",
+        "category_name": "modifier",
+        "density": null,
+        "content_pct": 0.046
+      }
     ],
     "granulometric": {
-      "sieve_0071": 3.5,
-      "sieve_0315": 10.8,
-      "sieve_0630": 20.1,
-      "sieve_2500": 52.3,
-      "sieve_5000": 78.9,
-      "sieve_10000": 96.2
+      "sieve_0063": 7.3,
+      "sieve_0125": 9.9,
+      "sieve_2000": 39.7,
+      "sieve_4000": 54.8,
+      "sieve_11200": 78.2,
+      "sieve_16000": 98.0,
+      "sieve_22400": 100.0
     },
     "test_results": [
-      { "target_property": "strength", "property_value": 4.58 },
-      { "target_property": "density", "property_value": 2.48 },
-      { "target_property": "water_resistance", "property_value": 0.89 }
+      {
+        "target_property": "max_density",
+        "property_value": 2.450
+      },
+      {
+        "target_property": "bulk_density",
+        "property_value": 2.375
+      },
+      {
+        "target_property": "air_voids_pct",
+        "property_value": 3.1
+      },
+      {
+        "target_property": "voids_in_mineral_aggregate_pct",
+        "property_value": 15.8
+      },
+      {
+        "target_property": "bitumen_filled_voids_pct",
+        "property_value": 80.4
+      },
+      {
+        "target_property": "rut_depth_mm",
+        "property_value": 3.1
+      },
+      {
+        "target_property": "water_resistance",
+        "property_value": 0.87
+      }
     ]
   },
   {
     "sample": {
-      "name": "АСБ-Плотный-Тип-Б-004",
-      "type": "dense_asphalt_concrete_type_b",
+      "name": "АСБ-Плотный-Тип-А-16-Вл-001",
+      "type": "dense_asphalt_concrete_type_a_16_vl",
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-20", "category_name": "aggregate", "density": 2.72, "content_pct": 49.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 31.5 },
-      { "ingredient_name": "Минеральный порошок известняковый", "category_name": "filler", "density": 2.80, "content_pct": 7.0 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 4.5 },
-      { "ingredient_name": "Полимерная добавка СБС", "category_name": "modifier", "density": 0.95, "content_pct": 0.5 }
+      {
+        "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"",
+        "category_name": "aggregate",
+        "density": 2.68,
+        "content_pct": 37.0
+      },
+      {
+        "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"",
+        "category_name": "aggregate",
+        "density": 2.64,
+        "content_pct": 10.0
+      },
+      {
+        "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"",
+        "category_name": "aggregate",
+        "density": 2.65,
+        "content_pct": 47.0
+      },
+      {
+        "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"",
+        "category_name": "filler",
+        "density": 2.71,
+        "content_pct": 6.0
+      },
+      {
+        "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"",
+        "category_name": "binder",
+        "density": null,
+        "content_pct": 5.8
+      },
+      {
+        "ingredient_name": "ПАВ АД-1С",
+        "category_name": "modifier",
+        "density": null,
+        "content_pct": 0.046
+      }
     ],
     "granulometric": {
-      "sieve_0071": 3.8,
-      "sieve_0315": 11.5,
-      "sieve_0630": 21.2,
-      "sieve_2500": 55.7,
-      "sieve_5000": 81.3,
-      "sieve_10000": 98.1
+      "sieve_0063": 7.3,
+      "sieve_0125": 9.9,
+      "sieve_2000": 39.7,
+      "sieve_4000": 54.8,
+      "sieve_11200": 78.2,
+      "sieve_16000": 98.0,
+      "sieve_22400": 100.0
     },
     "test_results": [
-      { "target_property": "strength", "property_value": 3.65 },
-      { "target_property": "density", "property_value": 2.40 },
-      { "target_property": "water_resistance", "property_value": 0.91 }
+      {
+        "target_property": "max_density",
+        "property_value": 2.450
+      },
+      {
+        "target_property": "bulk_density",
+        "property_value": 2.375
+      },
+      {
+        "target_property": "air_voids_pct",
+        "property_value": 3.1
+      },
+      {
+        "target_property": "voids_in_mineral_aggregate_pct",
+        "property_value": 15.8
+      },
+      {
+        "target_property": "bitumen_filled_voids_pct",
+        "property_value": 80.4
+      },
+      {
+        "target_property": "rut_depth_mm",
+        "property_value": 3.1
+      },
+      {
+        "target_property": "water_resistance",
+        "property_value": 0.87
+      }
     ]
   },
   {
     "sample": {
-      "name": "АСБ-Плотный-Тип-В-005",
-      "type": "dense_asphalt_concrete_type_v",
+      "name": "АСБ-Плотный-Тип-А-16-Вт-002",
+      "type": "dense_asphalt_concrete_type_a_16_vt",
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-10", "category_name": "aggregate", "density": 2.71, "content_pct": 42.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
-      { "ingredient_name": "Минеральный порошок цементный", "category_name": "filler", "density": 3.10, "content_pct": 8.5 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 5.2 },
-      { "ingredient_name": "Адгезионная присадка", "category_name": "modifier", "density": 1.05, "content_pct": 0.4 }
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 40.0 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 12.0 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 42.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
+      { "ingredient_name": "Битум БНД 70/100", "category_name": "binder", "density": 1.03, "content_pct": 5.5 },
+      { "ingredient_name": "ПАВ АДА-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.044 }
     ],
     "granulometric": {
-      "sieve_0071": 6.5,
-      "sieve_0315": 18.2,
-      "sieve_0630": 30.5,
-      "sieve_2500": 62.1,
-      "sieve_5000": 85.4,
-      "sieve_10000": 99.2
+      "sieve_0063": 5.8,
+      "sieve_0125": 7.9,
+      "sieve_2000": 34.5,
+      "sieve_4000": 49.2,
+      "sieve_11200": 75.5,
+      "sieve_16000": 96.8,
+      "sieve_22400": 100.0
     },
     "test_results": [
-      { "target_property": "strength", "property_value": 3.25 },
-      { "target_property": "density", "property_value": 2.38 },
-      { "target_property": "water_resistance", "property_value": 0.94 }
+      { "target_property": "max_density", "property_value": 2.455 },
+      { "target_property": "bulk_density", "property_value": 2.372 },
+      { "target_property": "air_voids_pct", "property_value": 3.4 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.2 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 77.5 },
+      { "target_property": "rut_depth_mm", "property_value": 2.5 },
+      { "target_property": "water_resistance", "property_value": 0.86 }
     ]
   },
   {
     "sample": {
-      "name": "АСБ-Плотный-Тип-Б-006",
-      "type": "dense_asphalt_concrete_type_b",
+      "name": "АСБ-Плотный-Тип-А-16-Вт-003",
+      "type": "dense_asphalt_concrete_type_a_16_vt",
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-20", "category_name": "aggregate", "density": 2.72, "content_pct": 46.5 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 34.0 },
-      { "ingredient_name": "Минеральный порошок известняковый", "category_name": "filler", "density": 2.80, "content_pct": 7.5 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 5.3 },
-      { "ingredient_name": "Полимерная добавка СБС", "category_name": "modifier", "density": 0.95, "content_pct": 0.6 }
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 38.0 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 14.0 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 43.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 5.0 },
+      { "ingredient_name": "Битум БНД 70/100", "category_name": "binder", "density": 1.03, "content_pct": 5.9 },
+      { "ingredient_name": "ПАВ АДА-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.047 }
     ],
     "granulometric": {
-      "sieve_0071": 4.8,
-      "sieve_0315": 13.5,
-      "sieve_0630": 23.8,
-      "sieve_2500": 57.2,
-      "sieve_5000": 81.8,
-      "sieve_10000": 98.3
+      "sieve_0063": 6.5,
+      "sieve_0125": 8.8,
+      "sieve_2000": 37.2,
+      "sieve_4000": 52.1,
+      "sieve_11200": 78.5,
+      "sieve_16000": 98.2,
+      "sieve_22400": 100.0
     },
     "test_results": [
-      { "target_property": "strength", "property_value": 4.35 },
-      { "target_property": "density", "property_value": 2.46 },
-      { "target_property": "water_resistance", "property_value": 0.93 }
+      { "target_property": "max_density", "property_value": 2.465 },
+      { "target_property": "bulk_density", "property_value": 2.385 },
+      { "target_property": "air_voids_pct", "property_value": 3.2 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.8 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 79.5 },
+      { "target_property": "rut_depth_mm", "property_value": 2.0 },
+      { "target_property": "water_resistance", "property_value": 0.88 }
     ]
   },
   {
     "sample": {
-      "name": "АСБ-Плотный-Тип-А-007",
-      "type": "dense_asphalt_concrete_type_a",
+      "name": "АСБ-Плотный-Тип-А-08-Вт-002",
+      "type": "dense_asphalt_concrete_type_a_08_vt",
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 10-20", "category_name": "aggregate", "density": 2.70, "content_pct": 53.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 27.0 },
-      { "ingredient_name": "Минеральный порошок шлаковый", "category_name": "filler", "density": 2.90, "content_pct": 5.5 },
-      { "ingredient_name": "Битум БНД 70/100", "category_name": "binder", "density": 1.01, "content_pct": 5.8 },
-      { "ingredient_name": "Резиновая крошка", "category_name": "modifier", "density": 1.15, "content_pct": 1.0 }
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 36.0 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 57.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 7.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 7.2 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.058 }
     ],
     "granulometric": {
-      "sieve_0071": 3.2,
-      "sieve_0315": 9.8,
-      "sieve_0630": 18.5,
-      "sieve_2500": 50.1,
-      "sieve_5000": 76.5,
-      "sieve_10000": 95.8
+      "sieve_0063": 8.2,
+      "sieve_0125": 11.0,
+      "sieve_2000": 46.5,
+      "sieve_4000": 69.5,
+      "sieve_5600": 88.0,
+      "sieve_8000": 98.5,
+      "sieve_11200": 100.0
     },
     "test_results": [
-      { "target_property": "strength", "property_value": 4.82 },
-      { "target_property": "density", "property_value": 2.50 },
+      { "target_property": "max_density", "property_value": 2.408 },
+      { "target_property": "bulk_density", "property_value": 2.340 },
+      { "target_property": "air_voids_pct", "property_value": 2.8 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 17.5 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 84.0 },
+      { "target_property": "rut_depth_mm", "property_value": 4.5 },
       { "target_property": "water_resistance", "property_value": 0.87 }
     ]
   },
   {
     "sample": {
-      "name": "АСБ-Плотный-Тип-Б-008",
-      "type": "dense_asphalt_concrete_type_b",
+      "name": "АСБ-Плотный-Тип-А-08-Вт-003",
+      "type": "dense_asphalt_concrete_type_a_08_vt",
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-20", "category_name": "aggregate", "density": 2.72, "content_pct": 48.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 32.5 },
-      { "ingredient_name": "Минеральный порошок известняковый", "category_name": "filler", "density": 2.80, "content_pct": 7.0 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 4.9 },
-      { "ingredient_name": "Адгезионная присадка", "category_name": "modifier", "density": 1.05, "content_pct": 0.3 }
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 38.0 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 55.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 7.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 7.8 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.062 }
     ],
     "granulometric": {
-      "sieve_0071": 4.0,
-      "sieve_0315": 12.0,
-      "sieve_0630": 22.0,
-      "sieve_2500": 56.5,
-      "sieve_5000": 81.0,
-      "sieve_10000": 98.0
+      "sieve_0063": 9.0,
+      "sieve_0125": 12.2,
+      "sieve_2000": 49.5,
+      "sieve_4000": 72.0,
+      "sieve_5600": 90.5,
+      "sieve_8000": 99.5,
+      "sieve_11200": 100.0
     },
     "test_results": [
-      { "target_property": "strength", "property_value": 3.95 },
-      { "target_property": "density", "property_value": 2.43 },
-      { "target_property": "water_resistance", "property_value": 0.96 }
-    ]
-  },
-  {
-    "sample": {
-      "name": "АСБ-Плотный-Тип-В-009",
-      "type": "dense_asphalt_concrete_type_v",
-      "is_valid_for_training": 1
-    },
-    "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-10", "category_name": "aggregate", "density": 2.71, "content_pct": 41.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 39.0 },
-      { "ingredient_name": "Минеральный порошок цементный", "category_name": "filler", "density": 3.10, "content_pct": 9.0 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 5.0 },
-      { "ingredient_name": "Полимерная добавка СБС", "category_name": "modifier", "density": 0.95, "content_pct": 0.5 }
-    ],
-    "granulometric": {
-      "sieve_0071": 7.0,
-      "sieve_0315": 19.5,
-      "sieve_0630": 32.0,
-      "sieve_2500": 64.5,
-      "sieve_5000": 87.0,
-      "sieve_10000": 99.5
-    },
-    "test_results": [
-      { "target_property": "strength", "property_value": 3.10 },
-      { "target_property": "density", "property_value": 2.36 },
-      { "target_property": "water_resistance", "property_value": 0.92 }
-    ]
-  },
-  {
-    "sample": {
-      "name": "АСБ-Плотный-Тип-Б-010",
-      "type": "dense_asphalt_concrete_type_b",
-      "is_valid_for_training": 1
-    },
-    "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-20", "category_name": "aggregate", "density": 2.72, "content_pct": 47.5 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 33.0 },
-      { "ingredient_name": "Минеральный порошок известняковый", "category_name": "filler", "density": 2.80, "content_pct": 7.5 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 5.1 },
-      { "ingredient_name": "Резиновая крошка", "category_name": "modifier", "density": 1.15, "content_pct": 0.7 }
-    ],
-    "granulometric": {
-      "sieve_0071": 4.5,
-      "sieve_0315": 13.0,
-      "sieve_0630": 23.0,
-      "sieve_2500": 57.0,
-      "sieve_5000": 81.5,
-      "sieve_10000": 98.2
-    },
-    "test_results": [
-      { "target_property": "strength", "property_value": 4.20 },
-      { "target_property": "density", "property_value": 2.44 },
-      { "target_property": "water_resistance", "property_value": 0.90 }
-    ]
-  },
-  {
-    "sample": {
-      "name": "АСБ-Плотный-Тип-А-011",
-      "type": "dense_asphalt_concrete_type_a",
-      "is_valid_for_training": 1
-    },
-    "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 10-20", "category_name": "aggregate", "density": 2.70, "content_pct": 51.5 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 28.5 },
-      { "ingredient_name": "Минеральный порошок шлаковый", "category_name": "filler", "density": 2.90, "content_pct": 6.5 },
-      { "ingredient_name": "Битум БНД 70/100", "category_name": "binder", "density": 1.01, "content_pct": 5.2 },
-      { "ingredient_name": "Адгезионная присадка", "category_name": "modifier", "density": 1.05, "content_pct": 0.4 }
-    ],
-    "granulometric": {
-      "sieve_0071": 3.8,
-      "sieve_0315": 11.2,
-      "sieve_0630": 20.8,
-      "sieve_2500": 53.5,
-      "sieve_5000": 79.5,
-      "sieve_10000": 96.8
-    },
-    "test_results": [
-      { "target_property": "strength", "property_value": 4.45 },
-      { "target_property": "density", "property_value": 2.47 },
-      { "target_property": "water_resistance", "property_value": 0.93 }
-    ]
-  },
-  {
-    "sample": {
-      "name": "АСБ-Плотный-Тип-Б-012",
-      "type": "dense_asphalt_concrete_type_b",
-      "is_valid_for_training": 1
-    },
-    "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-20", "category_name": "aggregate", "density": 2.72, "content_pct": 49.5 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 31.0 },
-      { "ingredient_name": "Минеральный порошок известняковый", "category_name": "filler", "density": 2.80, "content_pct": 7.0 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 4.6 },
-      { "ingredient_name": "Полимерная добавка СБС", "category_name": "modifier", "density": 0.95, "content_pct": 0.5 }
-    ],
-    "granulometric": {
-      "sieve_0071": 3.5,
-      "sieve_0315": 10.5,
-      "sieve_0630": 20.0,
-      "sieve_2500": 54.5,
-      "sieve_5000": 80.0,
-      "sieve_10000": 97.5
-    },
-    "test_results": [
-      { "target_property": "strength", "property_value": 3.55 },
-      { "target_property": "density", "property_value": 2.39 },
+      { "target_property": "max_density", "property_value": 2.415 },
+      { "target_property": "bulk_density", "property_value": 2.348 },
+      { "target_property": "air_voids_pct", "property_value": 2.7 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 17.9 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 85.0 },
+      { "target_property": "rut_depth_mm", "property_value": 4.2 },
       { "target_property": "water_resistance", "property_value": 0.88 }
     ]
   },
   {
     "sample": {
-      "name": "АСБ-Плотный-Тип-В-013",
-      "type": "dense_asphalt_concrete_type_v",
+      "name": "АСБ-Плотный-Тип-А-16-В-002",
+      "type": "dense_asphalt_concrete_type_a_16_v",
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-10", "category_name": "aggregate", "density": 2.71, "content_pct": 43.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 37.0 },
-      { "ingredient_name": "Минеральный порошок цементный", "category_name": "filler", "density": 3.10, "content_pct": 8.0 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 5.5 },
-      { "ingredient_name": "Резиновая крошка", "category_name": "modifier", "density": 1.15, "content_pct": 0.9 }
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 36.0 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 11.0 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 47.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 5.7 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.046 }
     ],
     "granulometric": {
-      "sieve_0071": 6.0,
-      "sieve_0315": 17.0,
-      "sieve_0630": 28.5,
-      "sieve_2500": 60.0,
-      "sieve_5000": 84.0,
-      "sieve_10000": 98.8
+      "sieve_0063": 7.0,
+      "sieve_0125": 9.5,
+      "sieve_2000": 38.5,
+      "sieve_4000": 53.5,
+      "sieve_11200": 77.0,
+      "sieve_16000": 97.5,
+      "sieve_22400": 100.0
     },
     "test_results": [
-      { "target_property": "strength", "property_value": 3.40 },
-      { "target_property": "density", "property_value": 2.41 },
-      { "target_property": "water_resistance", "property_value": 0.91 }
+      { "target_property": "max_density", "property_value": 2.448 },
+      { "target_property": "bulk_density", "property_value": 2.372 },
+      { "target_property": "air_voids_pct", "property_value": 3.1 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.6 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 80.0 },
+      { "target_property": "rut_depth_mm", "property_value": 3.0 },
+      { "target_property": "water_resistance", "property_value": 0.87 }
     ]
   },
   {
     "sample": {
-      "name": "АСБ-Плотный-Тип-Б-014",
-      "type": "dense_asphalt_concrete_type_b",
+      "name": "АСБ-Плотный-Тип-А-16-В-003",
+      "type": "dense_asphalt_concrete_type_a_16_v",
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-20", "category_name": "aggregate", "density": 2.72, "content_pct": 46.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 34.5 },
-      { "ingredient_name": "Минеральный порошок известняковый", "category_name": "filler", "density": 2.80, "content_pct": 8.0 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 5.4 },
-      { "ingredient_name": "Адгезионная присадка", "category_name": "modifier", "density": 1.05, "content_pct": 0.3 }
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 38.0 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 9.0 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 47.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 5.9 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.047 }
     ],
     "granulometric": {
-      "sieve_0071": 5.5,
-      "sieve_0315": 15.0,
-      "sieve_0630": 25.5,
-      "sieve_2500": 59.0,
-      "sieve_5000": 83.0,
-      "sieve_10000": 98.5
+      "sieve_0063": 7.5,
+      "sieve_0125": 10.2,
+      "sieve_2000": 40.5,
+      "sieve_4000": 55.5,
+      "sieve_11200": 79.0,
+      "sieve_16000": 98.5,
+      "sieve_22400": 100.0
     },
     "test_results": [
-      { "target_property": "strength", "property_value": 4.05 },
-      { "target_property": "density", "property_value": 2.44 },
-      { "target_property": "water_resistance", "property_value": 0.97 }
-    ]
-  },
-  {
-    "sample": {
-      "name": "АСБ-Плотный-Тип-А-015",
-      "type": "dense_asphalt_concrete_type_a",
-      "is_valid_for_training": 1
-    },
-    "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 10-20", "category_name": "aggregate", "density": 2.70, "content_pct": 54.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 26.0 },
-      { "ingredient_name": "Минеральный порошок шлаковый", "category_name": "filler", "density": 2.90, "content_pct": 5.0 },
-      { "ingredient_name": "Битум БНД 70/100", "category_name": "binder", "density": 1.01, "content_pct": 6.0 },
-      { "ingredient_name": "Полимерная добавка СБС", "category_name": "modifier", "density": 0.95, "content_pct": 0.8 }
-    ],
-    "granulometric": {
-      "sieve_0071": 2.8,
-      "sieve_0315": 8.5,
-      "sieve_0630": 16.0,
-      "sieve_2500": 48.0,
-      "sieve_5000": 74.0,
-      "sieve_10000": 94.5
-    },
-    "test_results": [
-      { "target_property": "strength", "property_value": 5.10 },
-      { "target_property": "density", "property_value": 2.52 },
-      { "target_property": "water_resistance", "property_value": 0.85 }
-    ]
-  },
-  {
-    "sample": {
-      "name": "АСБ-Плотный-Тип-Б-016",
-      "type": "dense_asphalt_concrete_type_b",
-      "is_valid_for_training": 1
-    },
-    "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-20", "category_name": "aggregate", "density": 2.72, "content_pct": 48.5 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 32.0 },
-      { "ingredient_name": "Минеральный порошок известняковый", "category_name": "filler", "density": 2.80, "content_pct": 7.5 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 4.7 },
-      { "ingredient_name": "Резиновая крошка", "category_name": "modifier", "density": 1.15, "content_pct": 0.6 }
-    ],
-    "granulometric": {
-      "sieve_0071": 4.0,
-      "sieve_0315": 12.0,
-      "sieve_0630": 22.5,
-      "sieve_2500": 57.5,
-      "sieve_5000": 81.5,
-      "sieve_10000": 98.0
-    },
-    "test_results": [
-      { "target_property": "strength", "property_value": 3.75 },
-      { "target_property": "density", "property_value": 2.41 },
-      { "target_property": "water_resistance", "property_value": 0.89 }
-    ]
-  },
-  {
-    "sample": {
-      "name": "АСБ-Плотный-Тип-В-017",
-      "type": "dense_asphalt_concrete_type_v",
-      "is_valid_for_training": 1
-    },
-    "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-10", "category_name": "aggregate", "density": 2.71, "content_pct": 40.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 40.0 },
-      { "ingredient_name": "Минеральный порошок цементный", "category_name": "filler", "density": 3.10, "content_pct": 9.5 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 4.8 },
-      { "ingredient_name": "Адгезионная присадка", "category_name": "modifier", "density": 1.05, "content_pct": 0.4 }
-    ],
-    "granulometric": {
-      "sieve_0071": 7.5,
-      "sieve_0315": 20.5,
-      "sieve_0630": 34.0,
-      "sieve_2500": 66.0,
-      "sieve_5000": 88.5,
-      "sieve_10000": 99.8
-    },
-    "test_results": [
-      { "target_property": "strength", "property_value": 2.95 },
-      { "target_property": "density", "property_value": 2.35 },
-      { "target_property": "water_resistance", "property_value": 0.95 }
-    ]
-  },
-  {
-    "sample": {
-      "name": "АСБ-Плотный-Тип-Б-018",
-      "type": "dense_asphalt_concrete_type_b",
-      "is_valid_for_training": 1
-    },
-    "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-20", "category_name": "aggregate", "density": 2.72, "content_pct": 47.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 33.5 },
-      { "ingredient_name": "Минеральный порошок известняковый", "category_name": "filler", "density": 2.80, "content_pct": 7.0 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 5.0 },
-      { "ingredient_name": "Полимерная добавка СБС", "category_name": "modifier", "density": 0.95, "content_pct": 0.5 }
-    ],
-    "granulometric": {
-      "sieve_0071": 4.5,
-      "sieve_0315": 13.0,
-      "sieve_0630": 23.5,
-      "sieve_2500": 57.0,
-      "sieve_5000": 81.0,
-      "sieve_10000": 98.0
-    },
-    "test_results": [
-      { "target_property": "strength", "property_value": 4.15 },
-      { "target_property": "density", "property_value": 2.45 },
-      { "target_property": "water_resistance", "property_value": 0.92 }
-    ]
-  },
-  {
-    "sample": {
-      "name": "АСБ-Плотный-Тип-А-019",
-      "type": "dense_asphalt_concrete_type_a",
-      "is_valid_for_training": 1
-    },
-    "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 10-20", "category_name": "aggregate", "density": 2.70, "content_pct": 52.5 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 27.5 },
-      { "ingredient_name": "Минеральный порошок шлаковый", "category_name": "filler", "density": 2.90, "content_pct": 6.0 },
-      { "ingredient_name": "Битум БНД 70/100", "category_name": "binder", "density": 1.01, "content_pct": 5.5 },
-      { "ingredient_name": "Резиновая крошка", "category_name": "modifier", "density": 1.15, "content_pct": 0.9 }
-    ],
-    "granulometric": {
-      "sieve_0071": 3.5,
-      "sieve_0315": 10.5,
-      "sieve_0630": 19.5,
-      "sieve_2500": 51.5,
-      "sieve_5000": 77.5,
-      "sieve_10000": 96.0
-    },
-    "test_results": [
-      { "target_property": "strength", "property_value": 4.65 },
-      { "target_property": "density", "property_value": 2.49 },
+      { "target_property": "max_density", "property_value": 2.452 },
+      { "target_property": "bulk_density", "property_value": 2.378 },
+      { "target_property": "air_voids_pct", "property_value": 3.0 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.9 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 81.0 },
+      { "target_property": "rut_depth_mm", "property_value": 2.8 },
       { "target_property": "water_resistance", "property_value": 0.88 }
     ]
   },
   {
     "sample": {
-      "name": "АСБ-Плотный-Тип-Б-020",
-      "type": "dense_asphalt_concrete_type_b",
+      "name": "АСБ-Плотный-Тип-А-16-Вл-002",
+      "type": "dense_asphalt_concrete_type_a_16_vl",
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень гранитный фр. 5-20", "category_name": "aggregate", "density": 2.72, "content_pct": 49.0 },
-      { "ingredient_name": "Песок кварцевый", "category_name": "aggregate", "density": 2.65, "content_pct": 31.5 },
-      { "ingredient_name": "Минеральный порошок известняковый", "category_name": "filler", "density": 2.80, "content_pct": 7.5 },
-      { "ingredient_name": "Битум БНД 60/90", "category_name": "binder", "density": 1.02, "content_pct": 4.8 },
-      { "ingredient_name": "Адгезионная присадка", "category_name": "modifier", "density": 1.05, "content_pct": 0.4 }
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 37.0 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 10.0 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 47.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 5.8 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.046 }
     ],
     "granulometric": {
-      "sieve_0071": 4.2,
-      "sieve_0315": 12.5,
-      "sieve_0630": 22.8,
-      "sieve_2500": 58.0,
-      "sieve_5000": 82.0,
-      "sieve_10000": 98.2
+      "sieve_0063": 7.3,
+      "sieve_0125": 9.9,
+      "sieve_2000": 39.7,
+      "sieve_4000": 54.8,
+      "sieve_11200": 78.2,
+      "sieve_16000": 98.0,
+      "sieve_22400": 100.0
     },
     "test_results": [
-      { "target_property": "strength", "property_value": 3.90 },
-      { "target_property": "density", "property_value": 2.43 },
-      { "target_property": "water_resistance", "property_value": 0.94 }
+      { "target_property": "max_density", "property_value": 2.450 },
+      { "target_property": "bulk_density", "property_value": 2.375 },
+      { "target_property": "air_voids_pct", "property_value": 3.1 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.8 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 80.4 },
+      { "target_property": "rut_depth_mm", "property_value": 3.1 },
+      { "target_property": "water_resistance", "property_value": 0.87 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-16-Вл-003",
+      "type": "dense_asphalt_concrete_type_a_16_vl",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 36.5 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 10.5 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 47.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 5.8 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.046 }
+    ],
+    "granulometric": {
+      "sieve_0063": 7.2,
+      "sieve_0125": 9.8,
+      "sieve_2000": 39.2,
+      "sieve_4000": 54.2,
+      "sieve_11200": 77.8,
+      "sieve_16000": 97.8,
+      "sieve_22400": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.449 },
+      { "target_property": "bulk_density", "property_value": 2.374 },
+      { "target_property": "air_voids_pct", "property_value": 3.1 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.7 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 80.2 },
+      { "target_property": "rut_depth_mm", "property_value": 3.2 },
+      { "target_property": "water_resistance", "property_value": 0.87 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-16-Вт-004",
+      "type": "dense_asphalt_concrete_type_a_16_vt",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 38.5 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 13.5 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 43.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 5.0 },
+      { "ingredient_name": "Битум БНД 70/100", "category_name": "binder", "density": 1.03, "content_pct": 5.6 },
+      { "ingredient_name": "ПАВ АДА-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.045 }
+    ],
+    "granulometric": {
+      "sieve_0063": 6.1,
+      "sieve_0125": 8.3,
+      "sieve_2000": 35.5,
+      "sieve_4000": 50.0,
+      "sieve_11200": 76.5,
+      "sieve_16000": 97.5,
+      "sieve_22400": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.458 },
+      { "target_property": "bulk_density", "property_value": 2.376 },
+      { "target_property": "air_voids_pct", "property_value": 3.3 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.4 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 78.0 },
+      { "target_property": "rut_depth_mm", "property_value": 2.3 },
+      { "target_property": "water_resistance", "property_value": 0.87 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-16-Вт-005",
+      "type": "dense_asphalt_concrete_type_a_16_vt",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 39.5 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 12.5 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 43.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 5.0 },
+      { "ingredient_name": "Битум БНД 70/100", "category_name": "binder", "density": 1.03, "content_pct": 5.8 },
+      { "ingredient_name": "ПАВ АДА-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.046 }
+    ],
+    "granulometric": {
+      "sieve_0063": 6.4,
+      "sieve_0125": 8.7,
+      "sieve_2000": 36.5,
+      "sieve_4000": 51.0,
+      "sieve_11200": 77.5,
+      "sieve_16000": 98.0,
+      "sieve_22400": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.462 },
+      { "target_property": "bulk_density", "property_value": 2.381 },
+      { "target_property": "air_voids_pct", "property_value": 3.3 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.6 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 79.0 },
+      { "target_property": "rut_depth_mm", "property_value": 2.1 },
+      { "target_property": "water_resistance", "property_value": 0.88 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-08-Вт-004",
+      "type": "dense_asphalt_concrete_type_a_08_vt",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 37.5 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 55.5 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 7.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 7.4 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.059 }
+    ],
+    "granulometric": {
+      "sieve_0063": 8.4,
+      "sieve_0125": 11.3,
+      "sieve_2000": 47.5,
+      "sieve_4000": 70.0,
+      "sieve_5600": 89.0,
+      "sieve_8000": 99.0,
+      "sieve_11200": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.410 },
+      { "target_property": "bulk_density", "property_value": 2.342 },
+      { "target_property": "air_voids_pct", "property_value": 2.8 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 17.6 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 84.1 },
+      { "target_property": "rut_depth_mm", "property_value": 4.6 },
+      { "target_property": "water_resistance", "property_value": 0.87 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-08-Вт-005",
+      "type": "dense_asphalt_concrete_type_a_08_vt",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 36.5 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 56.5 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 7.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 7.6 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.061 }
+    ],
+    "granulometric": {
+      "sieve_0063": 8.8,
+      "sieve_0125": 11.8,
+      "sieve_2000": 48.5,
+      "sieve_4000": 71.0,
+      "sieve_5600": 90.0,
+      "sieve_8000": 99.2,
+      "sieve_11200": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.413 },
+      { "target_property": "bulk_density", "property_value": 2.345 },
+      { "target_property": "air_voids_pct", "property_value": 2.8 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 17.8 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 84.5 },
+      { "target_property": "rut_depth_mm", "property_value": 4.4 },
+      { "target_property": "water_resistance", "property_value": 0.88 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-16-В-004",
+      "type": "dense_asphalt_concrete_type_a_16_v",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 37.5 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 9.5 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 47.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 5.8 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.046 }
+    ],
+    "granulometric": {
+      "sieve_0063": 7.4,
+      "sieve_0125": 10.0,
+      "sieve_2000": 40.0,
+      "sieve_4000": 55.0,
+      "sieve_11200": 78.5,
+      "sieve_16000": 98.2,
+      "sieve_22400": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.451 },
+      { "target_property": "bulk_density", "property_value": 2.376 },
+      { "target_property": "air_voids_pct", "property_value": 3.0 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.8 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 80.5 },
+      { "target_property": "rut_depth_mm", "property_value": 2.9 },
+      { "target_property": "water_resistance", "property_value": 0.87 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-16-В-005",
+      "type": "dense_asphalt_concrete_type_a_16_v",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 36.5 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 10.5 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 47.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 5.8 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.046 }
+    ],
+    "granulometric": {
+      "sieve_0063": 7.2,
+      "sieve_0125": 9.7,
+      "sieve_2000": 39.0,
+      "sieve_4000": 54.0,
+      "sieve_11200": 77.5,
+      "sieve_16000": 97.8,
+      "sieve_22400": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.449 },
+      { "target_property": "bulk_density", "property_value": 2.374 },
+      { "target_property": "air_voids_pct", "property_value": 3.1 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.7 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 80.2 },
+      { "target_property": "rut_depth_mm", "property_value": 3.0 },
+      { "target_property": "water_resistance", "property_value": 0.87 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-16-Вл-004",
+      "type": "dense_asphalt_concrete_type_a_16_vl",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 37.5 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 9.5 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 47.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 5.8 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.046 }
+    ],
+    "granulometric": {
+      "sieve_0063": 7.4,
+      "sieve_0125": 10.0,
+      "sieve_2000": 40.0,
+      "sieve_4000": 55.0,
+      "sieve_11200": 78.5,
+      "sieve_16000": 98.2,
+      "sieve_22400": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.451 },
+      { "target_property": "bulk_density", "property_value": 2.376 },
+      { "target_property": "air_voids_pct", "property_value": 3.0 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.8 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 80.5 },
+      { "target_property": "rut_depth_mm", "property_value": 2.9 },
+      { "target_property": "water_resistance", "property_value": 0.87 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-16-Вл-005",
+      "type": "dense_asphalt_concrete_type_a_16_vl",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 36.5 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 10.5 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 47.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 5.8 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.046 }
+    ],
+    "granulometric": {
+      "sieve_0063": 7.2,
+      "sieve_0125": 9.7,
+      "sieve_2000": 39.0,
+      "sieve_4000": 54.0,
+      "sieve_11200": 77.5,
+      "sieve_16000": 97.8,
+      "sieve_22400": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.449 },
+      { "target_property": "bulk_density", "property_value": 2.374 },
+      { "target_property": "air_voids_pct", "property_value": 3.1 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.7 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 80.2 },
+      { "target_property": "rut_depth_mm", "property_value": 3.0 },
+      { "target_property": "water_resistance", "property_value": 0.87 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-16-Вт-006",
+      "type": "dense_asphalt_concrete_type_a_16_vt",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 39.0 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 13.0 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 43.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 5.0 },
+      { "ingredient_name": "Битум БНД 70/100", "category_name": "binder", "density": 1.03, "content_pct": 5.7 },
+      { "ingredient_name": "ПАВ АДА-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.046 }
+    ],
+    "granulometric": {
+      "sieve_0063": 6.3,
+      "sieve_0125": 8.6,
+      "sieve_2000": 36.0,
+      "sieve_4000": 50.7,
+      "sieve_11200": 77.0,
+      "sieve_16000": 97.9,
+      "sieve_22400": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.461 },
+      { "target_property": "bulk_density", "property_value": 2.380 },
+      { "target_property": "air_voids_pct", "property_value": 3.3 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.5 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 78.7 },
+      { "target_property": "rut_depth_mm", "property_value": 2.2 },
+      { "target_property": "water_resistance", "property_value": 0.87 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-16-Вт-007",
+      "type": "dense_asphalt_concrete_type_a_16_vt",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 8-16 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.68, "content_pct": 38.0 },
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 14.0 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 43.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 5.0 },
+      { "ingredient_name": "Битум БНД 70/100", "category_name": "binder", "density": 1.03, "content_pct": 5.8 },
+      { "ingredient_name": "ПАВ АДА-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.046 }
+    ],
+    "granulometric": {
+      "sieve_0063": 6.5,
+      "sieve_0125": 8.8,
+      "sieve_2000": 37.0,
+      "sieve_4000": 51.5,
+      "sieve_11200": 78.0,
+      "sieve_16000": 98.1,
+      "sieve_22400": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.463 },
+      { "target_property": "bulk_density", "property_value": 2.382 },
+      { "target_property": "air_voids_pct", "property_value": 3.3 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 15.6 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 79.2 },
+      { "target_property": "rut_depth_mm", "property_value": 2.1 },
+      { "target_property": "water_resistance", "property_value": 0.88 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-08-Вт-006",
+      "type": "dense_asphalt_concrete_type_a_08_vt",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 37.0 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 56.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 7.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 7.5 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.060 }
+    ],
+    "granulometric": {
+      "sieve_0063": 8.6,
+      "sieve_0125": 11.6,
+      "sieve_2000": 48.0,
+      "sieve_4000": 70.8,
+      "sieve_5600": 89.6,
+      "sieve_8000": 99.1,
+      "sieve_11200": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.412 },
+      { "target_property": "bulk_density", "property_value": 2.344 },
+      { "target_property": "air_voids_pct", "property_value": 2.8 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 17.7 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 84.2 },
+      { "target_property": "rut_depth_mm", "property_value": 4.7 },
+      { "target_property": "water_resistance", "property_value": 0.87 }
+    ]
+  },
+  {
+    "sample": {
+      "name": "АСБ-Плотный-Тип-А-08-Вт-007",
+      "type": "dense_asphalt_concrete_type_a_08_vt",
+      "is_valid_for_training": 1
+    },
+    "recipe": [
+      { "ingredient_name": "Щебень фр. 4-8 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.64, "content_pct": 36.0 },
+      { "ingredient_name": "Песок дробленый фр. 0-4 мм АО \"Павловск Неруд\"", "category_name": "aggregate", "density": 2.65, "content_pct": 57.0 },
+      { "ingredient_name": "Мин. порошок МП-2 ООО \"Центр Известняк\"", "category_name": "filler", "density": 2.71, "content_pct": 7.0 },
+      { "ingredient_name": "Битум БНД 70/100 АО \"Рязанская НПЗ\"", "category_name": "binder", "density": 1.03, "content_pct": 7.6 },
+      { "ingredient_name": "ПАВ АД-1С", "category_name": "modifier", "density": 1.1, "content_pct": 0.061 }
+    ],
+    "granulometric": {
+      "sieve_0063": 8.8,
+      "sieve_0125": 11.8,
+      "sieve_2000": 48.5,
+      "sieve_4000": 71.0,
+      "sieve_5600": 90.0,
+      "sieve_8000": 99.2,
+      "sieve_11200": 100.0
+    },
+    "test_results": [
+      { "target_property": "max_density", "property_value": 2.413 },
+      { "target_property": "bulk_density", "property_value": 2.345 },
+      { "target_property": "air_voids_pct", "property_value": 2.8 },
+      { "target_property": "voids_in_mineral_aggregate_pct", "property_value": 17.8 },
+      { "target_property": "bitumen_filled_voids_pct", "property_value": 84.5 },
+      { "target_property": "rut_depth_mm", "property_value": 4.4 },
+      { "target_property": "water_resistance", "property_value": 0.88 }
     ]
   }
 ]

@@ -238,22 +238,34 @@ func (s *NormalizationService) flattenSample(
 	record.Features["total_content"] = totalContent
 
 	// Гранулометрия
-	record.Features["sieve_0071"] = sample.Granulometric.Sieve0071
-	record.Features["sieve_0315"] = sample.Granulometric.Sieve0315
-	record.Features["sieve_0630"] = sample.Granulometric.Sieve0630
-	record.Features["sieve_2500"] = sample.Granulometric.Sieve2500
-	record.Features["sieve_5000"] = sample.Granulometric.Sieve5000
-	record.Features["sieve_10000"] = sample.Granulometric.Sieve10000
+	record.Features["sieve_31500"] = sample.Granulometric.Sieve31500
+	record.Features["sieve_22400"] = sample.Granulometric.Sieve22400
+	record.Features["sieve_16000"] = sample.Granulometric.Sieve16000
+	record.Features["sieve_11200"] = sample.Granulometric.Sieve11200
+	record.Features["sieve_8000"] = sample.Granulometric.Sieve8000
+	record.Features["sieve_5600"] = sample.Granulometric.Sieve5600
+	record.Features["sieve_4000"] = sample.Granulometric.Sieve4000
+	record.Features["sieve_2000"] = sample.Granulometric.Sieve2000
+	record.Features["sieve_0125"] = sample.Granulometric.Sieve0125
+	record.Features["sieve_0063"] = sample.Granulometric.Sieve0063
 
 	// Целевые переменные
 	for _, res := range sample.TestResults {
 		switch res.TargetPropertyID {
 		case 1:
-			record.Targets["strength_mpa"] = res.PropertyValue
+			record.Targets["max_density"] = res.PropertyValue
 		case 2:
-			record.Targets["density_gcm3"] = res.PropertyValue
+			record.Targets["bulk_density"] = res.PropertyValue
 		case 3:
+			record.Targets["air_voids_pct"] = res.PropertyValue
+		case 4:
+			record.Targets["voids_in_mineral_aggregate_pct"] = res.PropertyValue
+		case 5:
+			record.Targets["bitumen_filled_voids_pct"] = res.PropertyValue
+		case 6:
 			record.Targets["water_resistance"] = res.PropertyValue
+		case 7:
+			record.Targets["rut_depth_mm"] = res.PropertyValue
 		}
 	}
 

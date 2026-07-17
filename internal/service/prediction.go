@@ -201,9 +201,13 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 
 	// 4. 🔧 Sanity check: проверка на физическую осмысленность
 	physicalBounds := map[string][2]float64{
-		"density_gcm3":     {1.8, 2.8},
-		"strength_mpa":     {0.5, 50.0},
-		"water_resistance": {0.0, 1.5},
+		"max_density":                    {2.1, 2.9},   // г/см³ — типично для АБС
+		"bulk_density":                   {2.0, 2.9},   // г/см³
+		"air_voids_pct":                  {1.0, 10.0},  // % — расширенный диапазон для sanity check
+		"voids_in_mineral_aggregate_pct": {5.0, 30.0},  // % VMA
+		"bitumen_filled_voids_pct":       {50.0, 90.0}, // % VFA
+		"water_resistance":               {0.5, 1.0},   // коэф.
+		"rut_depth_mm":                   {0.0, 10.0},  // мм — расширено для sanity check
 	}
 
 	for target, pred := range predictions {
@@ -368,12 +372,16 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 	}
 
 	// Гранулометрический состав
-	features["sieve_0071"] = sample.Granulometric.Sieve0071
-	features["sieve_0315"] = sample.Granulometric.Sieve0315
-	features["sieve_0630"] = sample.Granulometric.Sieve0630
-	features["sieve_2500"] = sample.Granulometric.Sieve2500
-	features["sieve_5000"] = sample.Granulometric.Sieve5000
-	features["sieve_10000"] = sample.Granulometric.Sieve10000
+	features["sieve_31500"] = sample.Granulometric.Sieve31500
+	features["sieve_22400"] = sample.Granulometric.Sieve22400
+	features["sieve_16000"] = sample.Granulometric.Sieve16000
+	features["sieve_11200"] = sample.Granulometric.Sieve11200
+	features["sieve_8000"] = sample.Granulometric.Sieve8000
+	features["sieve_5600"] = sample.Granulometric.Sieve5600
+	features["sieve_4000"] = sample.Granulometric.Sieve4000
+	features["sieve_2000"] = sample.Granulometric.Sieve2000
+	features["sieve_0125"] = sample.Granulometric.Sieve0125
+	features["sieve_0063"] = sample.Granulometric.Sieve0063
 
 	return features, nil
 }

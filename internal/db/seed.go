@@ -45,6 +45,10 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 			if err != nil {
 				return fmt.Errorf("get category ID: %w", err)
 			}
+			if comp.Density == nil {
+				newDensity := 1.0
+				comp.Density = &newDensity
+			}
 			ingID, err := repo.GetOrCreateIngredient(ctx, comp.IngredientName, *comp.Density, catID)
 			if err != nil {
 				return fmt.Errorf("find ingredient %s: %w", comp.IngredientName, err)
@@ -98,13 +102,48 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 
 // toModel вспомогательный метод конвертации
 func (g GranulometricSeed) toModel() models.Granulometric {
+	siev := 100.0
+	if g.Sieve31500 == nil {
+		g.Sieve31500 = &siev
+	}
+	if g.Sieve22400 == nil {
+		g.Sieve22400 = g.Sieve31500
+	}
+	if g.Sieve16000 == nil {
+		g.Sieve16000 = g.Sieve22400
+	}
+	if g.Sieve11200 == nil {
+		g.Sieve11200 = g.Sieve16000
+	}
+	if g.Sieve8000 == nil {
+		g.Sieve8000 = g.Sieve11200
+	}
+	if g.Sieve5600 == nil {
+		g.Sieve5600 = g.Sieve8000
+	}
+	if g.Sieve4000 == nil {
+		g.Sieve4000 = g.Sieve5600
+	}
+	if g.Sieve2000 == nil {
+		g.Sieve2000 = g.Sieve4000
+	}
+	if g.Sieve0125 == nil {
+		g.Sieve0125 = g.Sieve2000
+	}
+	if g.Sieve0063 == nil {
+		g.Sieve0063 = g.Sieve0125
+	}
 	return models.Granulometric{
-		Sieve0071:  g.Sieve0071,
-		Sieve0315:  g.Sieve0315,
-		Sieve0630:  g.Sieve0630,
-		Sieve2500:  g.Sieve2500,
-		Sieve5000:  g.Sieve5000,
-		Sieve10000: g.Sieve10000,
+		Sieve31500: *g.Sieve31500,
+		Sieve22400: *g.Sieve22400,
+		Sieve16000: *g.Sieve16000,
+		Sieve11200: *g.Sieve11200,
+		Sieve8000:  *g.Sieve8000,
+		Sieve5600:  *g.Sieve5600,
+		Sieve4000:  *g.Sieve4000,
+		Sieve2000:  *g.Sieve2000,
+		Sieve0125:  *g.Sieve0125,
+		Sieve0063:  *g.Sieve0063,
 	}
 }
 
@@ -124,12 +163,16 @@ type RecipeSeed struct {
 }
 
 type GranulometricSeed struct {
-	Sieve0071  float64 `json:"sieve_0071"`
-	Sieve0315  float64 `json:"sieve_0315"`
-	Sieve0630  float64 `json:"sieve_0630"`
-	Sieve2500  float64 `json:"sieve_2500"`
-	Sieve5000  float64 `json:"sieve_5000"`
-	Sieve10000 float64 `json:"sieve_10000"`
+	Sieve31500 *float64 `json:"sieve_31500"` // 31.5 мм
+	Sieve22400 *float64 `json:"sieve_22400"` // 22.4 мм
+	Sieve16000 *float64 `json:"sieve_16000"` // 16.0 мм
+	Sieve11200 *float64 `json:"sieve_11200"` // 11.2 мм
+	Sieve8000  *float64 `json:"sieve_8000"`  // 8.0 мм
+	Sieve5600  *float64 `json:"sieve_5600"`  // 5.6 мм
+	Sieve4000  *float64 `json:"sieve_4000"`  // 4.0 мм
+	Sieve2000  *float64 `json:"sieve_2000"`  // 2.0 мм
+	Sieve0125  *float64 `json:"sieve_0125"`  // 0.125 мм
+	Sieve0063  *float64 `json:"sieve_0063"`  // 0.063 мм
 }
 
 type ResultSeed struct {

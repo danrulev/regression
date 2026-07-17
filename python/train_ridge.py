@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 train_ridge.py — Обучение Ridge модели с ЧЕСТНОЙ кросс-валидацией.
-Архитектура: Pipeline(StandardScaler -> MultiOutputRegressor(Ridge))
-Данные: Сырые доли (content_pct/ratio), без активности модификаторов.
+Адаптировано под 7 таргетов и 10+ признаков гранулометрии.
 """
 import argparse
 import sys
@@ -22,15 +21,28 @@ SCRIPT_DIR = Path(__file__).parent.absolute()
 PROJECT_ROOT = SCRIPT_DIR.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from utils.data_loader import load_training_data_raw
+from utils.data_loader import load_training_data_raw, TARGET_UNITS
 from utils.model_export import export_ridge_model_for_go
 
 
+def get_quality_label(r2: float) -> str:
+    """Возвращает качественную оценку для R² с учетом разнородности 7 таргетов."""
+    if r2 > 0.85:
+        return "✅ Отлично"
+    elif r2 > 0.70:
+        return "✅ Хорошо"
+    elif r2 > 0.50:
+        return "⚠️ Удовл."
+    else:
+        return "❌ Низкое"
+
+
 def main():
-    parser = argparse.ArgumentParser(description='Train Ridge model (Honest CV)')
+    parser = argparse.ArgumentParser(description='Train Ridge model (Honest CV, 7 targets)')
     parser.add_argument('--input', type=str, default=str(PROJECT_ROOT / 'export' / 'training_data.csv'))
     parser.add_argument('--output', type=str, default=str(PROJECT_ROOT / 'export' / 'model_ridge.json'))
-    parser.add_argument('--alpha', type=float, default=1.0)
+    parser.add_argument('--alpha', type=float, default=2.0, 
+                        help='Ridge regularization strength (default: 2.0 for 7 diverse targets)')
     parser.add_argument('--no-validate', action='store_true')
     parser.add_argument('--features', type=str, help='Comma-separated feature list')
     parser.add_argument('--targets', type=str, help='Comma-separated target list')
@@ -38,9 +50,8 @@ def main():
     args = parser.parse_args()
     
     print(f"🚀 Starting Ridge training (alpha={args.alpha})")
-    print(f" Data: {args.input}")
+    print(f"📥 Data: {args.input}")
     
-    # Парсинг списков
     feature_order = args.features.split(',') if args.features else None
     target_order = args.targets.split(',') if args.targets else None
     
@@ -90,7 +101,7 @@ def main():
         y_pred_cv = cross_val_predict(pipeline, X_raw, y, cv=n_splits)
         
         print("\n📏 Honest CV Metrics:")
-        print("-" * 60)
+        print("-" * 80)
         for i, target in enumerate(target_order):
             y_t = y.iloc[:, i].values
             y_p = y_pred_cv[:, i]
@@ -102,11 +113,22 @@ def main():
             mae = mean_absolute_error(y_t[mask], y_p[mask])
             rmse = np.sqrt(mean_squared_error(y_t[mask], y_p[mask]))
             
-            quality = "✅ Good" if r2 > 0.7 else "⚠️ Fair" if r2 > 0.5 else "❌ Poor"
-            print(f"   {target:20s} | R²={r2:.4f} | MAE={mae:.4f} | RMSE={rmse:.4f} | {quality}")
+            unit = TARGET_UNITS.get(target, '')
+            quality = get_quality_label(r2)
+            print(f"   {target:35s} | R²={r2:.4f} | MAE={mae:.4f} {unit} | RMSE={rmse:.4f} {unit} | {quality}")
             
             cv_results[target] = {'r2': r2, 'mae': mae, 'rmse': rmse}
-        print("-" * 60)
+        print("-" * 80)
+        
+        # Предупреждения при низком качестве
+        print("\n⚠️  Recommendations for low R² targets:")
+        for target, metrics in cv_results.items():
+            if metrics['r2'] < 0.5:
+                unit = TARGET_UNITS.get(target, '')
+                print(f"   • {target} (R²={metrics['r2']:.3f}):")
+                print(f"     - Increase --alpha (try 5.0, 10.0)")
+                print(f"     - Collect more training data")
+                print(f"     - Consider non-linear model (GBR/RF) for this specific target")
     else:
         print("\n⏭️  Skipping validation (--no-validate)")
         

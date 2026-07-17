@@ -70,7 +70,7 @@ func Run() {
 	}
 
 	logInstance.Info("initializing repository")
-	repo := repository.NewRepository(dbConn)
+	repo := repository.NewRepository(dbConn, logInstance)
 
 	ctx := context.Background()
 

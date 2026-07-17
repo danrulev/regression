@@ -1,15 +1,35 @@
 #!/usr/bin/env python3
 """
 utils/data_loader.py — Загрузка сырых данных для обучения.
-Адаптировано под структуру: content_pct, ratio, density, sieve_*.
-Активность модификаторов и массы в кг исключены.
+Адаптировано под 7 новых таргетов и динамический набор признаков (включая 10 сит).
 """
 import pandas as pd
 from pathlib import Path
 from typing import Tuple, List, Optional
 
-DEFAULT_TARGETS = ['strength_mpa', 'density_gcm3', 'water_resistance']
+# 7 новых целевых переменных в точном соответствии с Go-кодом
+DEFAULT_TARGETS = [
+    'max_density',
+    'bulk_density',
+    'air_voids_pct',
+    'voids_in_mineral_aggregate_pct',
+    'bitumen_filled_voids_pct',
+    'water_resistance',
+    'rut_depth_mm'
+]
+
 EXCLUDED_COLS = ['sample_id', 'id'] + DEFAULT_TARGETS
+
+# Единицы измерения для красивого вывода метрик в консоль
+TARGET_UNITS = {
+    'max_density': 'g/cm³',
+    'bulk_density': 'g/cm³',
+    'air_voids_pct': '%',
+    'voids_in_mineral_aggregate_pct': '%',
+    'bitumen_filled_voids_pct': '%',
+    'water_resistance': 'coef',
+    'rut_depth_mm': 'mm'
+}
 
 def load_training_data_raw(
     csv_path: str,
@@ -25,7 +45,7 @@ def load_training_data_raw(
         raise FileNotFoundError(f"CSV file not found: {csv_path.absolute()}")
     
     df = pd.read_csv(csv_path)
-    print(f"   📄 Loaded CSV with columns: {list(df.columns)}")
+    print(f"   📄 Loaded CSV with {len(df.columns)} columns")
     
     # 1. Определение таргетов
     if target_order is None:
@@ -41,7 +61,7 @@ def load_training_data_raw(
             
     print(f"   🎯 Targets ({len(target_order)}): {target_order}")
 
-    # 2. Определение признаков
+    # 2. Определение признаков (автоматически подхватит все 10 новых сит и ratios)
     if feature_order is None:
         numeric_cols = df.select_dtypes(include=['number']).columns.tolist()
         feature_order = [c for c in numeric_cols 
