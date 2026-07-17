@@ -2,7 +2,7 @@
 """
 train_ridge.py — Обучение Ridge модели с ЧЕСТНОЙ кросс-валидацией.
 Архитектура: Pipeline(StandardScaler -> MultiOutputRegressor(Ridge))
-Данные: Сырые доли (content/ratio), без активности модификаторов.
+Данные: Сырые доли (content_pct/ratio), без активности модификаторов.
 """
 import argparse
 import sys
@@ -38,7 +38,7 @@ def main():
     args = parser.parse_args()
     
     print(f"🚀 Starting Ridge training (alpha={args.alpha})")
-    print(f"📥 Data: {args.input}")
+    print(f" Data: {args.input}")
     
     # Парсинг списков
     feature_order = args.features.split(',') if args.features else None
@@ -89,7 +89,7 @@ def main():
         
         y_pred_cv = cross_val_predict(pipeline, X_raw, y, cv=n_splits)
         
-        print("\n Honest CV Metrics:")
+        print("\n📏 Honest CV Metrics:")
         print("-" * 60)
         for i, target in enumerate(target_order):
             y_t = y.iloc[:, i].values
@@ -102,7 +102,7 @@ def main():
             mae = mean_absolute_error(y_t[mask], y_p[mask])
             rmse = np.sqrt(mean_squared_error(y_t[mask], y_p[mask]))
             
-            quality = "✅ Good" if r2 > 0.7 else "️ Fair" if r2 > 0.5 else "❌ Poor"
+            quality = "✅ Good" if r2 > 0.7 else "⚠️ Fair" if r2 > 0.5 else "❌ Poor"
             print(f"   {target:20s} | R²={r2:.4f} | MAE={mae:.4f} | RMSE={rmse:.4f} | {quality}")
             
             cv_results[target] = {'r2': r2, 'mae': mae, 'rmse': rmse}

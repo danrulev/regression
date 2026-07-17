@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS recipe_composition (
     sample_id INTEGER NOT NULL REFERENCES samples(id) ON DELETE CASCADE,
     ingredient_id INTEGER NOT NULL REFERENCES ingredients(id) ON DELETE CASCADE,
     density REAL,                         -- Плотность конкретного компонента в этом рецепте
-    content REAL NOT NULL CHECK(content BETWEEN 0 AND 100),
+    content_pct REAL NOT NULL CHECK(content_pct BETWEEN 0 AND 100),
     UNIQUE(sample_id, ingredient_id)
 );
 

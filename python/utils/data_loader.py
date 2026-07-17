@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-utils/data_loader.py — Загрузка и подготовка сырых данных для обучения.
-Адаптировано под новую структуру: доли (content/ratio) вместо масс.
+utils/data_loader.py — Загрузка сырых данных для обучения.
+Адаптировано под структуру: content_pct, ratio, density, sieve_*.
+Активность модификаторов и массы в кг исключены.
 """
 import pandas as pd
 from pathlib import Path
@@ -18,7 +19,6 @@ def load_training_data_raw(
     """
     Загружает СЫРЫЕ данные из CSV.
     Возвращает X, y, список признаков и таргетов.
-    Нормализация НЕ выполняется здесь! Она будет внутри Pipeline в train_ridge.py.
     """
     csv_path = Path(csv_path)
     if not csv_path.exists():
@@ -39,7 +39,7 @@ def load_training_data_raw(
         if missing:
             raise ValueError(f"Specified targets not found: {missing}")
             
-    print(f"    Targets ({len(target_order)}): {target_order}")
+    print(f"   🎯 Targets ({len(target_order)}): {target_order}")
 
     # 2. Определение признаков
     if feature_order is None:
@@ -68,7 +68,7 @@ def load_sample_for_prediction(
     feature_order: List[str]
 ) -> pd.DataFrame:
     """
-    Применяет сохраненные параметры нормализации к одному образцу (для тестов в Python).
+    Применяет сохраненные параметры нормализации к одному образцу (для тестов).
     В Go это делает TransformOne / Predict.
     """
     normalized = {}

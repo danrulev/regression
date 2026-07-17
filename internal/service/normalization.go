@@ -59,7 +59,7 @@ func (s *NormalizationService) PrepareForPython(
 		return nil, fmt.Errorf("no valid samples for training")
 	}
 
-	// 1. Преобразуем в плоскую структуру (СЫРЫЕ данные в долях)
+	// 1. Преобразуем в плоскую структуру (СЫРЫЕ данные в долях %)
 	flatData := make([]FlatRecord, 0, len(samples))
 	for _, sample := range samples {
 		record, err := s.flattenSample(sample)
@@ -79,7 +79,6 @@ func (s *NormalizationService) PrepareForPython(
 	}
 
 	// 4. Сохраняем параметры нормализации для ИНФЕРЕНСА в Go
-	// Эти параметры нужны только Go-сервису для применения к новым данным
 	result := &NormalizationResult{
 		FeatureParams: featureParams,
 		TargetParams:  targetParams,
@@ -94,7 +93,7 @@ func (s *NormalizationService) PrepareForPython(
 	return result, nil
 }
 
-// exportRawToCSV сохраняет СЫРЫЕ данные (доли, плотности, сита)
+// exportRawToCSV сохраняет СЫРЫЕ данные (доли %, плотности, сита)
 func (s *NormalizationService) exportRawToCSV(
 	data []FlatRecord,
 	featureOrder, targetOrder []string,
@@ -177,6 +176,7 @@ type FlatRecord struct {
 }
 
 // flattenSample преобразует ExportFullSample в плоские признаки
+// ВАЖНО: Использует ContentPct (доли %) из нового репозитория
 func (s *NormalizationService) flattenSample(
 	sample models.ExportFullSample,
 ) (*FlatRecord, error) {
@@ -204,38 +204,38 @@ func (s *NormalizationService) flattenSample(
 			}
 		}
 
-		// Суммируем СОДЕРЖАНИЕ (доли) по категориям
+		// Суммируем СОДЕРЖАНИЕ (доли %) по категориям
 		switch ing.CategoryID {
 		case 1:
-			aggregateContent += comp.Content
+			aggregateContent += comp.ContentPct
 		case 2:
-			bitumenContent += comp.Content
+			bitumenContent += comp.ContentPct
 		case 3:
-			fillerContent += comp.Content
+			fillerContent += comp.ContentPct
 		case 4:
-			modifierContent += comp.Content
+			modifierContent += comp.ContentPct
 		}
 	}
 
-	// Базовые массовые признаки (теперь это суммы долей)
+	// Базовые признаки (суммы долей %)
 	record.Features["bitumen_content"] = bitumenContent
 	record.Features["aggregate_content"] = aggregateContent
 	record.Features["filler_content"] = fillerContent
 	record.Features["modifier_content"] = modifierContent
 
-	totalContent := bitumenContent + aggregateContent + fillerContent + modifierContent
-	record.Features["total_content"] = totalContent
+	mineralContent := aggregateContent + fillerContent
 
-	// Отношения (доля от общей массы смеси)
-	// Если total_content ≈ 100%, то ratio ≈ content / 100
-	// Но лучше считать явно, чтобы избежать ошибок округления
-	if totalContent > 1e-10 {
-		record.Features["bitumen_ratio"] = bitumenContent / totalContent
-		record.Features["modifier_ratio"] = modifierContent / totalContent
+	// Относительные доли (ЗАЩИТА от деления на ноль)
+	if mineralContent > 1e-10 {
+		record.Features["bitumen_ratio"] = bitumenContent / (mineralContent + bitumenContent)
+		record.Features["modifier_ratio"] = modifierContent / (mineralContent + modifierContent)
 	} else {
 		record.Features["bitumen_ratio"] = 0.0
 		record.Features["modifier_ratio"] = 0.0
 	}
+
+	totalContent := mineralContent + bitumenContent + modifierContent
+	record.Features["total_content"] = totalContent
 
 	// Гранулометрия
 	record.Features["sieve_0071"] = sample.Granulometric.Sieve0071

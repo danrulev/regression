@@ -62,7 +62,7 @@ func (r *Repository) CreateFullSample(ctx context.Context, sample models.CreateF
 
 	// 2. Вставляем RecipeComposition
 	queryRecipe := `
-		INSERT INTO recipe_composition (sample_id, ingredient_id, density, content) 
+		INSERT INTO recipe_composition (sample_id, ingredient_id, density, content_pct) 
 		VALUES (?, ?, ?, ?)
 	`
 	for _, comp := range sample.Recipe {
@@ -70,7 +70,7 @@ func (r *Repository) CreateFullSample(ctx context.Context, sample models.CreateF
 			sampleID,
 			comp.IngredientID,
 			comp.Density, // sqlx обработает nil для *float64
-			comp.Content,
+			comp.ContentPct,
 		)
 		if err != nil {
 			return fmt.Errorf("insert recipe composition: %w", err)
@@ -136,7 +136,7 @@ func (r *Repository) GetFullSample(ctx context.Context, sampleID int64) (*models
 	queryRecipe := `
 		SELECT 
 			rc.id, rc.sample_id, rc.ingredient_id, i.category_id,
-			rc.density, rc.content 
+			rc.density, rc.content_pct 
 		FROM recipe_composition rc
 		JOIN ingredients i ON rc.ingredient_id = i.id
 		WHERE rc.sample_id = ? ORDER BY rc.id
@@ -270,6 +270,17 @@ func (r *Repository) GetCategories(ctx context.Context) ([]models.Category, erro
 	return categories, nil
 }
 
+func (r *Repository) GetCategoryIDByName(ctx context.Context, name string) (int64, error) {
+	query := `SELECT id FROM categories WHERE name = ?`
+	var id int64
+	err := r.db.GetContext(ctx, &id, query, name)
+	if err != nil {
+		return 0, fmt.Errorf("get category id by name: %w", err)
+	}
+
+	return id, nil
+}
+
 func (r *Repository) GetTargetPropertyByName(ctx context.Context, name string) (*models.TargetProperty, error) {
 	query := `SELECT id, name, unit, min_value, max_value FROM target_properties WHERE name = ?`
 
@@ -296,4 +307,47 @@ func (r Repository) CreateIngredient(ctx context.Context, ingredient models.Ingr
 	}
 
 	return id, nil
+}
+
+func (r *Repository) GetOrCreateIngredient(ctx context.Context, name string, density float64, categoryID int64) (int64, error) {
+	// Сначала пробуем найти существующий
+	var id int64
+	err := r.db.QueryRowContext(ctx,
+		"SELECT id FROM ingredients WHERE name = ?", name).Scan(&id)
+
+	if err == nil {
+		return id, nil // Найден
+	}
+	if err != sql.ErrNoRows {
+		return 0, fmt.Errorf("query ingredient: %w", err)
+	}
+
+	// 🔧 Не найден — создаём новый
+	// Важно: используем Exec, а не QueryRow, и правильно получаем LastInsertId
+	result, err := r.db.ExecContext(ctx,
+		`INSERT INTO ingredients (name, category_id, density, created_at, updated_at) 
+		 VALUES (?, ?, ?, strftime('%s', 'now'), strftime('%s', 'now'))`,
+		name, categoryID, density,
+	)
+	if err != nil {
+		// 🔧 Проверяем на конфликт уникальности (может быть race condition)
+		if err.Error() == "UNIQUE constraint failed: ingredients.name" ||
+			err.Error() == "constraint failed: UNIQUE constraint failed: ingredients.name" {
+			// Повторный поиск после конфликта
+			err = r.db.QueryRowContext(ctx,
+				"SELECT id FROM ingredients WHERE name = ?", name).Scan(&id)
+			if err == nil {
+				return id, nil
+			}
+		}
+		return 0, fmt.Errorf("insert ingredient: %w", err)
+	}
+
+	// 🔧 КРИТИЧНО: правильно получаем ID новой записи
+	ingredientID, err := result.LastInsertId()
+	if err != nil {
+		return 0, fmt.Errorf("get last insert id: %w", err)
+	}
+
+	return ingredientID, nil
 }

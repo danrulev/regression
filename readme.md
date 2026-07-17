@@ -1,13 +1,18 @@
 1. Пайплайн
 seed -> prepare -> train -> predict
 
+go run main.go seed
+go run main.go prepare
+
 train:
 python python/train_ridge.py
 python python/train_tree.py
 
+go run main.go predict
+
 
 2. Генерация графиков
-python python/visualize_results.py --model ./export/model_ridge.json --data ./export/training_data.csv --output-dir ../export/figures  
+python python/visualize_results.py --model ./export/model_ridge.json --data ./export/training_data.csv --output-dir ./export/figures  
 
 
 3. Генерирует корреляционную матрицу признаков с группировкой по физическому смыслу

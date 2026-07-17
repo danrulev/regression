@@ -79,7 +79,7 @@ func LoadPredictionModel(filepath string, repo *repository.Repository) (*Predict
 		return nil, fmt.Errorf("feature_order or target_order missing")
 	}
 
-	// 🔧 Автоопределение типа модели по наличию полей
+	//  Автоопределение типа модели по наличию полей
 	if model.ModelType == "" {
 		if len(model.Coefficients) > 0 {
 			model.ModelType = ModelTypeRidge
@@ -107,13 +107,13 @@ func LoadPredictionModel(filepath string, repo *repository.Repository) (*Predict
 	// 🔧 Валидация: все признаки из FeatureOrder должны быть в NormParams
 	for _, fname := range model.FeatureOrder {
 		if _, ok := model.NormParams[fname]; !ok {
-			log.Printf("⚠️  Warning: feature '%s' in FeatureOrder but not in NormParams", fname)
+			log.Printf("️  Warning: feature '%s' in FeatureOrder but not in NormParams", fname)
 		}
 	}
 
 	log.Printf("🔍 Loaded model: %s (targets: %v, features: %d)",
 		model.ModelType, model.TargetOrder, len(model.FeatureOrder))
-	log.Printf("🔍 Norm params: %d entries", len(model.NormParams))
+	log.Printf(" Norm params: %d entries", len(model.NormParams))
 
 	model.repo = repo
 	return &model, nil
@@ -200,7 +200,6 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 	}
 
 	// 4. 🔧 Sanity check: проверка на физическую осмысленность
-	//    (защита от аномалий из-за рассинхрона нормализации)
 	physicalBounds := map[string][2]float64{
 		"density_gcm3":     {1.8, 2.8},
 		"strength_mpa":     {0.5, 50.0},
@@ -212,7 +211,6 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 			if pred < bounds[0] || pred > bounds[1] {
 				log.Printf("⚠️  WARNING: Prediction for %s = %.4f is outside physical bounds [%.2f, %.2f]",
 					target, pred, bounds[0], bounds[1])
-				// В production можно вернуть ошибку или использовать fallback-модель
 			}
 		}
 	}
@@ -220,35 +218,30 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 	return predictions, nil
 }
 
-// predictLinear прогноз через линейную формулу: y = b₀ + Σ(wⱼ·xⱼ)
+// predictLinear прогноз через линейную формулу: y = b₀ + Σ(w·xⱼ)
 func (m *PredictionModel) predictLinear(normalized map[string]float64, debug bool) (map[string]float64, error) {
 	predictions := make(map[string]float64, len(m.TargetOrder))
 
 	for _, target := range m.TargetOrder {
-		// Начинаем с intercept (свободный член)
 		intercept, ok := m.Intercept[target]
 		if !ok {
 			return nil, fmt.Errorf("intercept not found for target: %s", target)
 		}
 		value := intercept
 
-		// 🔧 КРИТИЧНО: идём СТРОГО по FeatureOrder, как при обучении
-		// Итерация по map в Go не детерминирована!
+		// 🔧 КРИТИЧНО: идём СТРОГО по FeatureOrder
 		for _, fname := range m.FeatureOrder {
 			fval, exists := normalized[fname]
 			if !exists {
 				return nil, fmt.Errorf("normalized feature '%s' not found for target %s", fname, target)
 			}
 
-			// Получаем коэффициент: coefficients[feature][target]
 			targetCoefs, ok := m.Coefficients[fname]
 			if !ok {
-				// Признак есть в order, но нет в коэффициентах — считаем coef=0
 				continue
 			}
 			coef, ok := targetCoefs[target]
 			if !ok {
-				// Коэффициент для этого таргета не найден — считаем 0
 				continue
 			}
 
@@ -256,7 +249,6 @@ func (m *PredictionModel) predictLinear(normalized map[string]float64, debug boo
 			value += contribution
 
 			if debug && target == m.TargetOrder[0] {
-				// Логируем вклад первых признаков для первого таргета (отладка)
 				if abs(contribution) > 0.01 {
 					log.Printf("   [%s] %.4f * %.4f = %.4f", fname, fval, coef, contribution)
 				}
@@ -302,8 +294,6 @@ func traverseTree(node *TreeNode, features map[string]float64) float64 {
 
 	featureVal, ok := features[node.Feature]
 	if !ok {
-		// В production лучше логгировать, но не падать
-		// log.Printf("⚠️  Missing feature %s in tree traversal, using 0.0", node.Feature)
 		featureVal = 0.0
 	}
 
@@ -323,7 +313,7 @@ func abs(x float64) float64 {
 }
 
 // extractFeatures извлекает признаки из образца для инференса
-// ВАЖНО: имена ключей должны ТОЧНО совпадать с теми, что в normalization_service.go!
+// ВАЖНО: имена ключей должны ТОЧНО совпадать с normalization_service.go!
 func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error) {
 	features := make(map[string]float64)
 
@@ -331,22 +321,22 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 	var bitumenDensity, aggregateDensity float64
 
 	for _, comp := range sample.Recipe {
-		// Используем Content (долю), а не MassKg
+		// Используем ContentPct (долю), а не MassKg
 		switch comp.CategoryID {
 		case 1: // aggregate
-			aggregateContent += comp.Content
+			aggregateContent += comp.ContentPct
 			if comp.Density != nil && *comp.Density > 0 {
 				aggregateDensity = *comp.Density
 			}
 		case 2: // binder
-			bitumenContent += comp.Content
+			bitumenContent += comp.ContentPct
 			if comp.Density != nil && *comp.Density > 0 {
 				bitumenDensity = *comp.Density
 			}
 		case 3: // filler
-			fillerContent += comp.Content
+			fillerContent += comp.ContentPct
 		case 4: // modifier
-			modifierContent += comp.Content
+			modifierContent += comp.ContentPct
 		}
 	}
 
@@ -356,17 +346,18 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 	features["filler_content"] = fillerContent
 	features["modifier_content"] = modifierContent
 
-	totalContent := bitumenContent + aggregateContent + fillerContent + modifierContent
-	features["total_content"] = totalContent
+	mineralContent := aggregateContent + fillerContent
 
-	// Относительные доли (ЗАЩИТА от деления на ноль)
-	if totalContent > 1e-10 {
-		features["bitumen_ratio"] = bitumenContent / totalContent
-		features["modifier_ratio"] = modifierContent / totalContent
+	if mineralContent > 1e-10 {
+		features["bitumen_ratio"] = bitumenContent / (mineralContent + bitumenContent)
+		features["modifier_ratio"] = modifierContent / (mineralContent + modifierContent + bitumenContent)
 	} else {
 		features["bitumen_ratio"] = 0.0
 		features["modifier_ratio"] = 0.0
 	}
+
+	totalContent := mineralContent + bitumenContent + modifierContent
+	features["total_content"] = totalContent
 
 	// Плотности
 	if bitumenDensity > 0 {
@@ -425,7 +416,7 @@ func enrichRecipe(
 			IngredientID: reqItem.IngredientID,
 			CategoryID:   ing.CategoryID,
 			Density:      density,
-			Content:      reqItem.Content,
+			ContentPct:   reqItem.Content,
 		}
 		result = append(result, item)
 	}

@@ -13,9 +13,6 @@ import (
 
 // Seed наполняет базу данными из JSON-файлов
 func Seed(ctx context.Context, dataDir string, repo *repository.Repository) error {
-	if err := seedIngredients(ctx, dataDir, repo); err != nil {
-		return fmt.Errorf("seed ingredients: %w", err)
-	}
 	if err := seedFullSamples(ctx, dataDir, repo); err != nil {
 		return fmt.Errorf("seed samples: %w", err)
 	}
@@ -24,44 +21,6 @@ func Seed(ctx context.Context, dataDir string, repo *repository.Repository) erro
 	return nil
 }
 
-// seedIngredients загружает ингредиенты из JSON
-func seedIngredients(ctx context.Context, dataDir string, repo *repository.Repository) error {
-	file := filepath.Join(dataDir, "ingredients.json")
-	data, err := os.ReadFile(file)
-	if err != nil {
-		return fmt.Errorf("read file: %w", err)
-	}
-
-	var seeds []models.Ingredient
-	if err := json.Unmarshal(data, &seeds); err != nil {
-		return fmt.Errorf("parse JSON: %w", err)
-	}
-
-	now := time.Now().Unix()
-	inserted := 0
-
-	for _, ing := range seeds {
-		// Пропускаем если уже есть (по имени)
-		existing, err := repo.GetIngredientByName(ctx, ing.Name)
-		if err == nil && existing != nil {
-			continue // уже существует
-		}
-
-		ing.CreatedAt = now
-		ing.UpdatedAt = now
-
-		_, err = repo.CreateIngredient(ctx, ing)
-		if err != nil {
-			return fmt.Errorf("create ingredient %s: %w", ing.Name, err)
-		}
-		inserted++
-	}
-
-	fmt.Printf("✓ Seeded %d ingredients\n", inserted)
-	return nil
-}
-
-// seedFullSamples загружает образцы с рецептами и результатами
 func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repository) error {
 	file := filepath.Join(dataDir, "full_samples.json") // исправлено: множественное число
 	data, err := os.ReadFile(file)
@@ -79,17 +38,22 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 
 	for _, seed := range seeds {
 		// 1. Формируем состав рецепта
+
 		composition := make([]models.RecipeComposition, 0, len(seed.Recipe))
 		for _, comp := range seed.Recipe {
-			ing, err := repo.GetIngredientByName(ctx, comp.IngredientName)
+			catID, err := repo.GetCategoryIDByName(ctx, comp.CategoryName)
+			if err != nil {
+				return fmt.Errorf("get category ID: %w", err)
+			}
+			ingID, err := repo.GetOrCreateIngredient(ctx, comp.IngredientName, *comp.Density, catID)
 			if err != nil {
 				return fmt.Errorf("find ingredient %s: %w", comp.IngredientName, err)
 			}
 			composition = append(composition, models.RecipeComposition{
-				IngredientID: ing.ID,
+				IngredientID: ingID,
 				Density:      comp.Density,
-				Content:      comp.Content,
-				// SampleID проставится в репозитории
+				ContentPct:   comp.ContentPct,
+				CategoryID:   catID,
 			})
 		}
 
@@ -155,7 +119,8 @@ type SampleSeed struct {
 type RecipeSeed struct {
 	IngredientName string   `json:"ingredient_name"`
 	Density        *float64 `json:"density"`
-	Content        float64  `json:"content"`
+	CategoryName   string   `json:"category_name"`
+	ContentPct     float64  `json:"content_pct"`
 }
 
 type GranulometricSeed struct {

@@ -42,7 +42,7 @@ type RecipeComposition struct {
 	IngredientID int64    `db:"ingredient_id" json:"ingredient_id"`
 	CategoryID   int64    `db:"category_id" json:"category_id"`
 	Density      *float64 `db:"density" json:"density"` // Nullable (NULL если не указано)
-	Content      float64  `db:"content" json:"content"` // CHECK >= 0
+	ContentPct   float64  `db:"content_pct" json:"content_pct"`
 }
 
 // Granulometric соответствует таблице granulometric

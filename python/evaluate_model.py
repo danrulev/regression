@@ -46,10 +46,10 @@ def main():
         ('model', MultiOutputRegressor(Ridge(alpha=args.alpha, random_state=42)))
     ])
     
-    print(f"🔄 Running {args.n_splits}-fold Honest CV...")
+    print(f" Running {args.n_splits}-fold Honest CV...")
     y_pred_cv = cross_val_predict(pipeline, X_raw, y, cv=args.n_splits)
     
-    print("\n Independent Evaluation Results:")
+    print("\n📏 Independent Evaluation Results:")
     print("-" * 60)
     results = {}
     for i, target in enumerate(target_order):
