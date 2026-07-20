@@ -4,6 +4,9 @@ seed -> prepare -> train -> predict
 go run main.go seed
 go run main.go prepare
 
+2. Анализ параметров 
+python python/analyze_features.py
+
 train:
 python python/train_ridge.py
 python python/train_tree.py

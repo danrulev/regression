@@ -2,8 +2,7 @@
 """
 visualize_correlation.py — Построение корреляционной матрицы признаков.
 
-Улучшенная версия с исправленными путями, стабильной генерацией графиков 
-и корректным сохранением отчётов.
+Обновлено для 7 таргетов и 10 сит (ГОСТ Р 58406).
 
 Использование:
     python python/visualize_correlation.py
@@ -30,35 +29,54 @@ if not sys.flags.interactive and not plt.isinteractive():
 # 🔧 Надёжное определение корня проекта
 PROJECT_ROOT = Path(__file__).parent.parent.resolve()
 
-# Группировка признаков по физическому смыслу
+# Группировка признаков по физическому смыслу (обновлено для 10 сит и content_pct)
 FEATURE_GROUPS = {
-    'Массовые параметры': ['bitumen_mass', 'aggregate_mass', 'filler_mass', 'modifier_mass', 'total_mass'],
+    'Содержание компонентов': [
+        'bitumen_content', 'aggregate_content', 'filler_content', 
+        'modifier_content', 'total_content'
+    ],
     'Структурные отношения': ['bitumen_ratio', 'modifier_ratio'],
-    'Активность и плотности': ['modifier_activity', 'bitumen_density', 'aggregate_density'],
-    'Гранулометрия': ['sieve_0071', 'sieve_0315', 'sieve_0630', 'sieve_2500', 'sieve_5000', 'sieve_10000']
+    'Плотности компонентов': ['bitumen_density', 'aggregate_density'],
+    'Гранулометрия (10 сит)': [
+        'sieve_31500', 'sieve_22400', 'sieve_16000', 'sieve_11200',
+        'sieve_8000', 'sieve_5600', 'sieve_4000', 'sieve_2000',
+        'sieve_0125', 'sieve_0063'
+    ]
 }
 
-# Русские названия для подписей
+# Русские названия для подписей (обновлено)
 FEATURE_LABELS_RU = {
-    'bitumen_mass': 'Масса битума',
-    'aggregate_mass': 'Масса мин. части',
-    'filler_mass': 'Масса порошка',
-    'modifier_mass': 'Масса добавок',
-    'total_mass': 'Общая масса',
-    'bitumen_ratio': 'Доля битума',
-    'modifier_ratio': 'Доля добавок',
-    'modifier_activity': 'Активность мод.',
-    'bitumen_density': 'Плотность битума',
-    'aggregate_density': 'Плотность мин. мат.',
-    'sieve_0071': 'Сито 0.071 мм',
-    'sieve_0315': 'Сито 0.315 мм',
-    'sieve_0630': 'Сито 0.63 мм',
-    'sieve_2500': 'Сито 2.5 мм',
-    'sieve_5000': 'Сито 5.0 мм',
-    'sieve_10000': 'Сито 10.0 мм',
-    'strength_mpa': 'Прочность, МПа',
-    'density_gcm3': 'Плотность, г/см³',
-    'water_resistance': 'Водостойкость'
+    # Содержания
+    'bitumen_content': 'Содержание битума, %',
+    'aggregate_content': 'Содержание заполнителей, %',
+    'filler_content': 'Содержание порошка, %',
+    'modifier_content': 'Содержание добавок, %',
+    'total_content': 'Общая сумма содержаний, %',
+    # Отношения
+    'bitumen_ratio': 'Доля битума (отн. мин. части)',
+    'modifier_ratio': 'Доля добавок (отн. смеси)',
+    # Плотности
+    'bitumen_density': 'Плотность битума, г/см³',
+    'aggregate_density': 'Плотность заполнителей, г/см³',
+    # Гранулометрия (10 сит)
+    'sieve_31500': 'Сито 31,5 мм',
+    'sieve_22400': 'Сито 22,4 мм',
+    'sieve_16000': 'Сито 16,0 мм',
+    'sieve_11200': 'Сито 11,2 мм',
+    'sieve_8000': 'Сито 8,0 мм',
+    'sieve_5600': 'Сито 5,6 мм',
+    'sieve_4000': 'Сито 4,0 мм',
+    'sieve_2000': 'Сито 2,0 мм',
+    'sieve_0125': 'Сито 0,125 мм',
+    'sieve_0063': 'Сито 0,063 мм',
+    # Таргеты (7 штук)
+    'max_density': 'Максимальная плотность, г/см³',
+    'bulk_density': 'Насыпная плотность, г/см³',
+    'air_voids_pct': 'Воздушные поры, %',
+    'voids_in_mineral_aggregate_pct': 'VMA, %',
+    'bitumen_filled_voids_pct': 'VFA, %',
+    'water_resistance': 'Водостойкость, коэф.',
+    'rut_depth_mm': 'Глубина колеи, мм'
 }
 
 
@@ -77,7 +95,13 @@ def load_features_for_correlation(data_path: str, model_params_path: str = None)
             print(f"⚠️  Warning: Failed to load model params: {e}. Fallback to numeric columns.")
             
     if not feature_cols:
-        exclude = {'sample_id', 'id', 'strength_mpa', 'density_gcm3', 'water_resistance'}
+        exclude = {'sample_id', 'id'} | set(FEATURE_LABELS_RU.keys() & set(df.columns))
+        # Исключаем таргеты
+        exclude.update({
+            'max_density', 'bulk_density', 'air_voids_pct',
+            'voids_in_mineral_aggregate_pct', 'bitumen_filled_voids_pct',
+            'water_resistance', 'rut_depth_mm'
+        })
         feature_cols = [c for c in df.columns 
                        if c not in exclude and pd.api.types.is_numeric_dtype(df[c])]
     
@@ -93,7 +117,7 @@ def plot_correlation_matrix(
     title: str = 'Матрица корреляций входных признаков',
     annotate_threshold: float = 0.3,
     cmap: str = 'coolwarm',
-    figsize: tuple = (14, 10),
+    figsize: tuple = (16, 12),
     dpi: int = 300
 ):
     """Строит корреляционную матрицу с корректной аннотацией и оформлением."""
@@ -172,16 +196,21 @@ def print_correlation_report(corr: pd.DataFrame, output_path: str = None):
             
         multicollinear = analyze_multicollinearity(corr, threshold=0.85)
         if multicollinear:
-            print(f"\n⚠️  Обнаружено {len(multicollinear)} пар с высокой мультиколлинеарностью (|r| ≥ 0.85):")
+            print(f"\n️  Обнаружено {len(multicollinear)} пар с высокой мультиколлинеарностью (|r| ≥ 0.85):")
             for f1, f2, val in multicollinear:
                 print(f"   • {FEATURE_LABELS_RU.get(f1, f1)} ↔ {FEATURE_LABELS_RU.get(f2, f2)}: r = {val:+.3f}")
             print("\n   → Это обосновывает применение L2-регуляризации в модели.")
         else:
             print("\n✅ Пар с критической мультиколлинеарностью (|r| ≥ 0.85) не обнаружено.")
             
-        targets = [c for c in corr.columns if c in FEATURE_LABELS_RU and c in ['strength_mpa', 'density_gcm3', 'water_resistance']]
+        # 🔧 Обновленный список таргетов (7 штук)
+        targets = [c for c in corr.columns if c in FEATURE_LABELS_RU and c in [
+            'max_density', 'bulk_density', 'air_voids_pct',
+            'voids_in_mineral_aggregate_pct', 'bitumen_filled_voids_pct',
+            'water_resistance', 'rut_depth_mm'
+        ]]
         if targets:
-            print(f"\n🎯 Корреляции признаков с целевыми переменными:")
+            print(f"\n🎯 Корреляции признаков с целевыми переменными ({len(targets)} таргетов):")
             for target in targets:
                 print(f"\n   {FEATURE_LABELS_RU[target]}:")
                 top_corr = corr[target].drop(target, errors='ignore').abs().sort_values(ascending=False).head(5)
@@ -222,16 +251,16 @@ def main():
     fig, corr = plot_correlation_matrix(
         X=X, output_path=str(heatmap_path),
         annotate_threshold=0.0 if args.no_annotate else 0.3,
-        title='Матрица парных корреляций входных признаков модели'
+        title='Матрица парных корреляций входных признаков модели (19 признаков)'
     )
     
     print_correlation_report(corr, output_path=str(output_dir / "correlation_report.txt"))
     
-    print("🔍 Generating clustered correlation map...")
+    print(" Generating clustered correlation map...")
     try:
         cluster_grid = sns.clustermap(
             corr, cmap='coolwarm', center=0, annot=False,
-            figsize=(10, 8), method='ward', metric='euclidean',
+            figsize=(12, 10), method='ward', metric='euclidean',
             cbar_kws={'label': 'Коэффициент корреляции'},
             dendrogram_ratio=(0.15, 0.15)
         )

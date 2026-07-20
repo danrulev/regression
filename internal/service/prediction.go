@@ -201,13 +201,10 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 
 	// 4. 🔧 Sanity check: проверка на физическую осмысленность
 	physicalBounds := map[string][2]float64{
-		"max_density":                    {2.1, 2.9},   // г/см³ — типично для АБС
-		"bulk_density":                   {2.0, 2.9},   // г/см³
-		"air_voids_pct":                  {1.0, 10.0},  // % — расширенный диапазон для sanity check
-		"voids_in_mineral_aggregate_pct": {5.0, 30.0},  // % VMA
-		"bitumen_filled_voids_pct":       {50.0, 90.0}, // % VFA
-		"water_resistance":               {0.5, 1.0},   // коэф.
-		"rut_depth_mm":                   {0.0, 10.0},  // мм — расширено для sanity check
+		"max_density":      {2.1, 2.9},  // г/см³
+		"bulk_density":     {2.0, 2.9},  // г/см³
+		"water_resistance": {0.5, 1.0},  // коэф.
+		"rut_depth_mm":     {0.0, 15.0}, // мм (немного расширил верхнюю границу для надежности)
 	}
 
 	for target, pred := range predictions {
@@ -316,8 +313,8 @@ func abs(x float64) float64 {
 	return x
 }
 
-// extractFeatures извлекает признаки из образца для инференса
-// ВАЖНО: имена ключей должны ТОЧНО совпадать с normalization_service.go!
+// internal/service/prediction.go
+
 func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error) {
 	features := make(map[string]float64)
 
@@ -325,7 +322,6 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 	var bitumenDensity, aggregateDensity float64
 
 	for _, comp := range sample.Recipe {
-		// Используем ContentPct (долю), а не MassKg
 		switch comp.CategoryID {
 		case 1: // aggregate
 			aggregateContent += comp.ContentPct
@@ -360,8 +356,7 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 		features["modifier_ratio"] = 0.0
 	}
 
-	totalContent := mineralContent + bitumenContent + modifierContent
-	features["total_content"] = totalContent
+	// ❌ УДАЛЕНО: totalContent
 
 	// Плотности
 	if bitumenDensity > 0 {

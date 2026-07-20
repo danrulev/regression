@@ -177,6 +177,8 @@ type FlatRecord struct {
 
 // flattenSample преобразует ExportFullSample в плоские признаки
 // ВАЖНО: Использует ContentPct (доли %) из нового репозитория
+// internal/service/normalization_service.go
+
 func (s *NormalizationService) flattenSample(
 	sample models.ExportFullSample,
 ) (*FlatRecord, error) {
@@ -234,8 +236,7 @@ func (s *NormalizationService) flattenSample(
 		record.Features["modifier_ratio"] = 0.0
 	}
 
-	totalContent := mineralContent + bitumenContent + modifierContent
-	record.Features["total_content"] = totalContent
+	// ❌ УДАЛЕНО: totalContent и запись в Features
 
 	// Гранулометрия
 	record.Features["sieve_31500"] = sample.Granulometric.Sieve31500

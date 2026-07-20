@@ -8,25 +8,20 @@ from pathlib import Path
 from typing import Tuple, List, Optional
 
 # 7 новых целевых переменных в точном соответствии с Go-кодом
+# Оставляем только 4 ключевых таргета
 DEFAULT_TARGETS = [
     'max_density',
     'bulk_density',
-    'air_voids_pct',
-    'voids_in_mineral_aggregate_pct',
-    'bitumen_filled_voids_pct',
     'water_resistance',
     'rut_depth_mm'
 ]
 
 EXCLUDED_COLS = ['sample_id', 'id'] + DEFAULT_TARGETS
 
-# Единицы измерения для красивого вывода метрик в консоль
+# Единицы измерения
 TARGET_UNITS = {
     'max_density': 'g/cm³',
     'bulk_density': 'g/cm³',
-    'air_voids_pct': '%',
-    'voids_in_mineral_aggregate_pct': '%',
-    'bitumen_filled_voids_pct': '%',
     'water_resistance': 'coef',
     'rut_depth_mm': 'mm'
 }

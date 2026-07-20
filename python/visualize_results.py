@@ -192,9 +192,16 @@ def plot_predicted_vs_actual(
     ax.plot([min_val, max_val], [min_val, max_val], 
             'r--', linewidth=1.5, label='Идеальный прогноз (y = x)')
     
+    # Нормативные границы (если заданы)
+    if gost_min is not None:
+        ax.axhline(y=gost_min, color='orange', linestyle=':', linewidth=1.2, 
+                   label=f'Норматив min={gost_min}')
+    if gost_max is not None:
+        ax.axhline(y=gost_max, color='orange', linestyle=':', linewidth=1.2, 
+                   label=f'Норматив max={gost_max}')
     
-    ax.set_xlabel(f'Фактическое значение', fontsize=10)
-    ax.set_ylabel(f'{mode_label}', fontsize=10)
+    ax.set_xlabel(f'Фактическое значение ({unit})', fontsize=10)
+    ax.set_ylabel(f'{mode_label} ({unit})', fontsize=10)
     ax.set_title(f'{target_name}', fontsize=11, fontweight='bold')
     ax.legend(loc='lower right', fontsize=8)
     ax.grid(True, alpha=0.3, linestyle='--')
@@ -210,12 +217,12 @@ def plot_predicted_vs_actual(
 
 
 # ============================================================================
-# 🚀 MAIN
+#  MAIN
 # ============================================================================
 
 def main():
     parser = argparse.ArgumentParser(description='Visualize model predictions')
-    parser.add_argument('--model', type=str, default=str(PROJECT_ROOT / 'export' / 'model_tree.json'))
+    parser.add_argument('--model', type=str, default=str(PROJECT_ROOT / 'export' / 'model_ridge.json'))
     parser.add_argument('--data', type=str, default=str(PROJECT_ROOT / 'export' / 'training_data.csv'))
     parser.add_argument('--output-dir', type=str, default=str(PROJECT_ROOT / 'export' / 'figures'))
     parser.add_argument('--cv', action='store_true', help='Use cross-validation predictions instead of training predictions')
@@ -251,7 +258,7 @@ def main():
     if args.cv:
         print(f"🔄 Making CV predictions ({args.n_splits}-fold)...")
         y_pred = get_cv_predictions(model_data, X_raw, y_true, n_splits=args.n_splits)
-        mode_label = "Прогноз"
+        mode_label = "Прогноз (CV)"
         suffix = "_cv"
     else:
         print(f"🔮 Making predictions on training data ({model_data.get('model_type', 'Unknown')})...")
@@ -259,11 +266,43 @@ def main():
         mode_label = "Прогноз модели"
         suffix = ""
     
-    # Конфигурация для каждого таргета
+    #  Конфигурация для всех 7 таргетов
     target_config = {
-        'strength_mpa': {'unit': '', 'gost_min': 2.0, 'gost_max': 7, 'name': 'Предел прочности при сжатии, МПа'},
-        'density_gcm3': {'unit': '', 'gost_min': 2.1, 'gost_max': 2.50, 'name': 'Плотность уплотнённого образца, г/см³'},
-        'water_resistance': {'unit': '', 'gost_min': 0.85, 'gost_max': 1, 'name': 'Коэффициент водостойкости'}
+        'max_density': {
+            'unit': 'г/см³', 
+            'gost_min': 2.3, 'gost_max': 2.8, 
+            'name': 'Максимальная плотность'
+        },
+        'bulk_density': {
+            'unit': 'г/см³', 
+            'gost_min': 2.2, 'gost_max': 2.7, 
+            'name': 'Насыпная плотность'
+        },
+        'air_voids_pct': {
+            'unit': '%', 
+            'gost_min': 3.5, 'gost_max': 6.0, 
+            'name': 'Пористость по воздушным порам'
+        },
+        'voids_in_mineral_aggregate_pct': {
+            'unit': '%', 
+            'gost_min': 12.0, 'gost_max': 20.0, 
+            'name': 'Пористость минерального остова (VMA)'
+        },
+        'bitumen_filled_voids_pct': {
+            'unit': '%', 
+            'gost_min': 65.0, 'gost_max': 78.0, 
+            'name': 'Степень заполнения пор битумом (VFA)'
+        },
+        'water_resistance': {
+            'unit': 'коэф.', 
+            'gost_min': 0.85, 'gost_max': 1.0, 
+            'name': 'Коэффициент водостойкости'
+        },
+        'rut_depth_mm': {
+            'unit': 'мм', 
+            'gost_min': 0.0, 'gost_max': 6.0, 
+            'name': 'Глубина колеи (при 60°C)'
+        }
     }
     
     print("📊 Generating plots...")
