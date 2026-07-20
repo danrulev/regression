@@ -6,8 +6,10 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"regression/internal/models"
 	"regression/internal/repository"
+	"strings"
 )
 
 // ============================================================================
@@ -425,4 +427,181 @@ func enrichRecipe(
 	}
 
 	return result, nil
+}
+
+type SingleTargetModel struct {
+	Target       string               `json:"target"`
+	ModelType    string               `json:"model_type"`
+	BaseFeatures []string             `json:"base_features"` // <-- ДОБАВИТЬ ЭТО ПОЛЕ
+	NormParams   map[string]NormParam `json:"norm_params"`
+	Intercept    float64              `json:"intercept"`
+	Coefficients map[string]float64   `json:"coefficients"` // Ключи здесь будут вида "sieve_0063 bitumen_content"
+	R2Score      float64              `json:"r2_score"`
+}
+
+// internal/service/prediction.go
+
+// PredictionModelSet набор моделей (по одной на таргет)
+type PredictionModelSet struct {
+	Models map[string]*SingleTargetModel `json:"models"`
+	repo   *repository.Repository
+}
+
+// LoadPredictionModelSet загружает каскадные модели
+// LoadPredictionModelSet загружает все модели из директории
+func LoadPredictionModelSet(modelsDir string, repo *repository.Repository) (*PredictionModelSet, error) {
+	entries, err := os.ReadDir(modelsDir)
+	if err != nil {
+		return nil, fmt.Errorf("read models dir: %w", err)
+	}
+
+	set := &PredictionModelSet{
+		Models: make(map[string]*SingleTargetModel),
+		repo:   repo,
+	}
+
+	for _, entry := range entries {
+		if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".json") {
+			continue
+		}
+
+		filepath := filepath.Join(modelsDir, entry.Name())
+		data, err := os.ReadFile(filepath)
+		if err != nil {
+			log.Printf("⚠️  Failed to read %s: %v", filepath, err)
+			continue
+		}
+
+		var model SingleTargetModel
+		if err := json.Unmarshal(data, &model); err != nil {
+			log.Printf("⚠️  Failed to parse %s: %v", filepath, err)
+			continue
+		}
+
+		set.Models[model.Target] = &model
+		log.Printf("✅ Loaded model for %s: %s (R²=%.4f,)",
+			model.Target, model.ModelType, model.R2Score)
+	}
+
+	if len(set.Models) == 0 {
+		return nil, fmt.Errorf("no models loaded from %s", modelsDir)
+	}
+
+	return set, nil
+}
+
+// Predict делает каскадный прогноз
+func (s *PredictionModelSet) Predict(ctx context.Context, req models.PredictRequest, debug bool) (map[string]float64, error) {
+	// Обогащение рецептуры
+	enrichedRecipe, err := enrichRecipe(ctx, s.repo, req.Recipe)
+	if err != nil {
+		return nil, fmt.Errorf("enrich recipe: %w", err)
+	}
+
+	sample := &models.ExportFullSample{
+		Sample:        models.Sample{ID: -1, Name: "prediction_request"},
+		Recipe:        enrichedRecipe,
+		Granulometric: req.Granulometric,
+	}
+
+	// Извлекаем все признаки
+	allFeatures, err := extractFeatures(sample)
+	if err != nil {
+		return nil, fmt.Errorf("extract features: %w", err)
+	}
+
+	predictions := make(map[string]float64)
+
+	// Предсказываем 4 таргета
+	for target, model := range s.Models {
+		pred, err := s.predictSingleModel(model, allFeatures, debug)
+		if err != nil {
+			log.Printf("⚠️  Failed to predict %s: %v", target, err)
+			continue
+		}
+		predictions[target] = pred
+	}
+
+	// Рассчитываем дополнительные свойства по формулам
+	if maxDensity, ok := predictions["max_density"]; ok && maxDensity > 0 {
+		if bulkDensity, ok := predictions["bulk_density"]; ok && bulkDensity > 0 {
+			// air_voids_pct = (1 - bulk/max) × 100
+			airVoids := (1.0 - bulkDensity/maxDensity) * 100.0
+			predictions["air_voids_pct"] = airVoids
+
+			// VMA = 100 - (bulk × aggregate_content / aggregate_density)
+			aggregateContent := allFeatures["aggregate_content"]
+			aggregateDensity := allFeatures["aggregate_density"]
+			if aggregateDensity > 0 {
+				vma := 100.0 - (bulkDensity * aggregateContent / aggregateDensity)
+				predictions["voids_in_mineral_aggregate_pct"] = vma
+
+				// VFA = (VMA - air_voids) / VMA × 100
+				if vma > 0 {
+					vfa := (vma - airVoids) / vma * 100.0
+					predictions["bitumen_filled_voids_pct"] = vfa
+				}
+			}
+		}
+	}
+
+	return predictions, nil
+}
+
+// predictSingleModel делает прогноз для одной модели с поддержкой полиномиальных признаков
+func (s *PredictionModelSet) predictSingleModel(
+	model *SingleTargetModel,
+	features map[string]float64,
+	debug bool,
+) (float64, error) {
+
+	// 1. Нормализуем БАЗОВЫЕ признаки
+	normalized := make(map[string]float64, len(model.BaseFeatures))
+	for _, fname := range model.BaseFeatures {
+		value, exists := features[fname]
+		if !exists {
+			value = 0.0
+		}
+
+		if param, ok := model.NormParams[fname]; ok && param.Std > 1e-10 {
+			normalized[fname] = (value - param.Mean) / param.Std
+		} else {
+			normalized[fname] = value
+		}
+	}
+
+	// 2. Создаем пространство полиномиальных признаков (взаимодействия 2-й степени)
+	// Это эмулирует PolynomialFeatures(degree=2, interaction_only=True, include_bias=False)
+	polyFeatures := make(map[string]float64)
+
+	// Сначала копируем нормализованные базовые признаки
+	for fname, val := range normalized {
+		polyFeatures[fname] = val
+	}
+
+	// Добавляем попарные произведения (взаимодействия)
+	baseCount := len(model.BaseFeatures)
+	for i := 0; i < baseCount; i++ {
+		for j := i + 1; j < baseCount; j++ {
+			fname1 := model.BaseFeatures[i]
+			fname2 := model.BaseFeatures[j]
+			// Имя признака должно точно совпадать с тем, что генерирует sklearn: "fname1 fname2"
+			polyName := fname1 + " " + fname2
+			polyFeatures[polyName] = normalized[fname1] * normalized[fname2]
+		}
+	}
+
+	// 3. Линейная модель: y = intercept + Σ(coef * x)
+	pred := model.Intercept
+	for fname, coef := range model.Coefficients {
+		if val, exists := polyFeatures[fname]; exists {
+			pred += coef * val
+		}
+	}
+
+	if debug {
+		log.Printf("🔍 [%s] prediction = %.4f", model.Target, pred)
+	}
+
+	return pred, nil
 }

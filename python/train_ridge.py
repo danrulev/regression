@@ -85,7 +85,11 @@ def main():
     # =========================================================================
     # 2. Создание Pipeline для честной CV
     # =========================================================================
+    from sklearn.impute import SimpleImputer
+
+    # В train_ridge.py, раздел 2. Создание Pipeline
     pipeline = Pipeline([
+        ('imputer', SimpleImputer(strategy='median')), # <-- ДОБАВЛЕНО: честная импутация
         ('scaler', StandardScaler()),
         ('model', MultiOutputRegressor(Ridge(alpha=args.alpha, random_state=42)))
     ])

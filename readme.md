@@ -11,6 +11,9 @@ train:
 python python/train_ridge.py
 python python/train_tree.py
 
+каскад
+python python/train_cascade_models.py
+
 go run main.go predict
 
 

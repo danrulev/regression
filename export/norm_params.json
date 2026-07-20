@@ -30,12 +30,6 @@
       "std": 0.00990338463410156,
       "method": "zscore"
     },
-    "coarse_fine_ratio": {
-      "feature_name": "coarse_fine_ratio",
-      "mean": 5.722722875575961,
-      "std": 2.324587560636044,
-      "method": "zscore"
-    },
     "filler_content": {
       "feature_name": "filler_content",
       "mean": 5.0444621513944226,
@@ -60,6 +54,18 @@
       "std": 3.2983929444407103,
       "method": "zscore"
     },
+    "sieve_0125": {
+      "feature_name": "sieve_0125",
+      "mean": 10.831872509960158,
+      "std": 5.779399629691761,
+      "method": "zscore"
+    },
+    "sieve_11200": {
+      "feature_name": "sieve_11200",
+      "mean": 84.3438247011952,
+      "std": 13.017744494079897,
+      "method": "zscore"
+    },
     "sieve_16000": {
       "feature_name": "sieve_16000",
       "mean": 92.81235059760954,
@@ -70,6 +76,36 @@
       "feature_name": "sieve_2000",
       "mean": 36.82629482071716,
       "std": 10.091355994946017,
+      "method": "zscore"
+    },
+    "sieve_22400": {
+      "feature_name": "sieve_22400",
+      "mean": 99.37370517928287,
+      "std": 2.70173755511765,
+      "method": "zscore"
+    },
+    "sieve_31500": {
+      "feature_name": "sieve_31500",
+      "mean": 99.96095617529879,
+      "std": 0.24704145820431211,
+      "method": "zscore"
+    },
+    "sieve_4000": {
+      "feature_name": "sieve_4000",
+      "mean": 50.59163346613545,
+      "std": 12.868621127421365,
+      "method": "zscore"
+    },
+    "sieve_5600": {
+      "feature_name": "sieve_5600",
+      "mean": 73.86015936254984,
+      "std": 14.208727120136478,
+      "method": "zscore"
+    },
+    "sieve_8000": {
+      "feature_name": "sieve_8000",
+      "mean": 77.60717131474102,
+      "std": 15.260394109148487,
       "method": "zscore"
     }
   },
@@ -123,13 +159,19 @@
     "bitumen_content",
     "bitumen_density",
     "bitumen_ratio",
-    "coarse_fine_ratio",
     "filler_content",
     "modifier_content",
     "modifier_ratio",
     "sieve_0063",
+    "sieve_0125",
+    "sieve_11200",
     "sieve_16000",
-    "sieve_2000"
+    "sieve_2000",
+    "sieve_22400",
+    "sieve_31500",
+    "sieve_4000",
+    "sieve_5600",
+    "sieve_8000"
   ],
   "target_order": [
     "air_voids_pct",

@@ -121,7 +121,7 @@ func (s *NormalizationService) exportRawToCSV(
 		for _, fname := range featureOrder {
 			val := rec.Features[fname]
 			if math.IsNaN(val) || math.IsInf(val, 0) {
-				row = append(row, "0.0")
+				row = append(row, "NaN") // <-- ИЗМЕНЕНО: не "0.0"
 			} else {
 				row = append(row, fmt.Sprintf("%.8f", val))
 			}
