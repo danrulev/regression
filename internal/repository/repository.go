@@ -48,7 +48,7 @@ func (r *Repository) CreateFullSample(ctx context.Context, sample models.CreateF
 		sample.Sample.UpdatedAt,
 	)
 	if err != nil {
-		return fmt.Errorf("insert sample: %w", err)
+		return fmt.Errorf("insert sample: %w, %s", err, sample.Sample.Name)
 	}
 
 	sampleID, err := res.LastInsertId()
