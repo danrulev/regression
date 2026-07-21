@@ -192,16 +192,8 @@ def plot_predicted_vs_actual(
     ax.plot([min_val, max_val], [min_val, max_val], 
             'r--', linewidth=1.5, label='Идеальный прогноз (y = x)')
     
-    # Нормативные границы (если заданы)
-    if gost_min is not None:
-        ax.axhline(y=gost_min, color='orange', linestyle=':', linewidth=1.2, 
-                   label=f'Норматив min={gost_min}')
-    if gost_max is not None:
-        ax.axhline(y=gost_max, color='orange', linestyle=':', linewidth=1.2, 
-                   label=f'Норматив max={gost_max}')
-    
-    ax.set_xlabel(f'Фактическое значение ({unit})', fontsize=10)
-    ax.set_ylabel(f'{mode_label} ({unit})', fontsize=10)
+    ax.set_xlabel(f'Фактическое значение', fontsize=10)
+    ax.set_ylabel(f'{mode_label}', fontsize=10)
     ax.set_title(f'{target_name}', fontsize=11, fontweight='bold')
     ax.legend(loc='lower right', fontsize=8)
     ax.grid(True, alpha=0.3, linestyle='--')
@@ -271,12 +263,12 @@ def main():
         'max_density': {
             'unit': 'г/см³', 
             'gost_min': 2.3, 'gost_max': 2.8, 
-            'name': 'Максимальная плотность'
+            'name': 'Максимальная плотность, г/см³'
         },
         'bulk_density': {
             'unit': 'г/см³', 
             'gost_min': 2.2, 'gost_max': 2.7, 
-            'name': 'Насыпная плотность'
+            'name': 'Объемная плотность, г/см³'
         },
         'air_voids_pct': {
             'unit': '%', 
@@ -301,7 +293,7 @@ def main():
         'rut_depth_mm': {
             'unit': 'мм', 
             'gost_min': 0.0, 'gost_max': 6.0, 
-            'name': 'Глубина колеи (при 60°C)'
+            'name': 'Глубина колеи, мм'
         }
     }
     

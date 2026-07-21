@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """
 utils/data_loader.py — Загрузка сырых данных для обучения.
-Адаптировано под 7 новых таргетов и динамический набор признаков (включая 10 сит).
+Адаптировано под новые физические признаки.
 """
 import pandas as pd
 from pathlib import Path
 from typing import Tuple, List, Optional
 
-# 7 новых целевых переменных в точном соответствии с Go-кодом
-# Оставляем только 4 ключевых таргета
+# Целевые переменные
 DEFAULT_TARGETS = [
     'max_density',
     'bulk_density',
@@ -18,7 +17,6 @@ DEFAULT_TARGETS = [
 
 EXCLUDED_COLS = ['sample_id', 'id'] + DEFAULT_TARGETS
 
-# Единицы измерения
 TARGET_UNITS = {
     'max_density': 'g/cm³',
     'bulk_density': 'g/cm³',
@@ -33,7 +31,6 @@ def load_training_data_raw(
 ) -> Tuple[pd.DataFrame, pd.DataFrame, List[str], List[str]]:
     """
     Загружает СЫРЫЕ данные из CSV.
-    Возвращает X, y, список признаков и таргетов.
     """
     csv_path = Path(csv_path)
     if not csv_path.exists():
@@ -56,7 +53,7 @@ def load_training_data_raw(
             
     print(f"   🎯 Targets ({len(target_order)}): {target_order}")
 
-    # 2. Определение признаков (автоматически подхватит все 10 новых сит и ratios)
+    # 2. Определение признаков
     if feature_order is None:
         numeric_cols = df.select_dtypes(include=['number']).columns.tolist()
         feature_order = [c for c in numeric_cols 
@@ -83,8 +80,7 @@ def load_sample_for_prediction(
     feature_order: List[str]
 ) -> pd.DataFrame:
     """
-    Применяет сохраненные параметры нормализации к одному образцу (для тестов).
-    В Go это делает TransformOne / Predict.
+    Применяет сохраненные параметры нормализации к одному образцу.
     """
     normalized = {}
     for fname in feature_order:

@@ -73,7 +73,6 @@ func (s *NormalizationService) PrepareForPython(
 	featureParams, targetParams := s.computeNormParams(flatData)
 
 	// 3. Экспортируем СЫРЫЕ данные в CSV для Python
-	// Python (Pipeline) сам посчитает mean/std внутри каждого фолда CV
 	if err := s.exportRawToCSV(flatData, getSortedKeys(featureParams), getSortedKeys(targetParams), outputCSVPath); err != nil {
 		return nil, fmt.Errorf("export raw csv: %w", err)
 	}
@@ -93,7 +92,7 @@ func (s *NormalizationService) PrepareForPython(
 	return result, nil
 }
 
-// exportRawToCSV сохраняет СЫРЫЕ данные (доли %, плотности, сита)
+// exportRawToCSV сохраняет СЫРЫЕ данные
 func (s *NormalizationService) exportRawToCSV(
 	data []FlatRecord,
 	featureOrder, targetOrder []string,
@@ -121,7 +120,7 @@ func (s *NormalizationService) exportRawToCSV(
 		for _, fname := range featureOrder {
 			val := rec.Features[fname]
 			if math.IsNaN(val) || math.IsInf(val, 0) {
-				row = append(row, "NaN") // <-- ИЗМЕНЕНО: не "0.0"
+				row = append(row, "") // Пустая строка для NaN, чтобы pandas распознал как NaN
 			} else {
 				row = append(row, fmt.Sprintf("%.8f", val))
 			}
@@ -129,7 +128,7 @@ func (s *NormalizationService) exportRawToCSV(
 		for _, tname := range targetOrder {
 			val := rec.Targets[tname]
 			if math.IsNaN(val) || math.IsInf(val, 0) {
-				row = append(row, "0.0")
+				row = append(row, "")
 			} else {
 				row = append(row, fmt.Sprintf("%.8f", val))
 			}
@@ -177,8 +176,6 @@ type FlatRecord struct {
 
 // flattenSample преобразует ExportFullSample в плоские признаки
 // ВАЖНО: Использует ContentPct (доли %) из нового репозитория
-// internal/service/normalization_service.go
-
 func (s *NormalizationService) flattenSample(
 	sample models.ExportFullSample,
 ) (*FlatRecord, error) {
@@ -189,6 +186,27 @@ func (s *NormalizationService) flattenSample(
 	}
 
 	var bitumenContent, aggregateContent, fillerContent, modifierContent float64
+	var bitumenDensity, aggregateDensity, fillerDensity float64
+
+	// Для расчета модуля крупности и SSA нам нужны данные по ситам
+	// Предполагаем, что SieveXXX - это % ОСТАТКА на сите (Retained)
+	// Если у вас % ПРОХОДА (Passing), логику SSA нужно будет инвертировать
+
+	sieves := []struct {
+		sizeMm float64
+		val    float64
+	}{
+		{31.5, sample.Granulometric.Sieve31500},
+		{22.4, sample.Granulometric.Sieve22400},
+		{16.0, sample.Granulometric.Sieve16000},
+		{11.2, sample.Granulometric.Sieve11200},
+		{8.0, sample.Granulometric.Sieve8000},
+		{5.6, sample.Granulometric.Sieve5600},
+		{4.0, sample.Granulometric.Sieve4000},
+		{2.0, sample.Granulometric.Sieve2000},
+		{0.125, sample.Granulometric.Sieve0125},
+		{0.063, sample.Granulometric.Sieve0063},
+	}
 
 	for _, comp := range sample.Recipe {
 		ing, err := s.repo.GetIngredient(context.Background(), comp.IngredientID)
@@ -196,49 +214,47 @@ func (s *NormalizationService) flattenSample(
 			continue
 		}
 
-		// Плотности компонентов
-		if comp.Density != nil {
-			switch ing.CategoryID {
-			case 2: // binder
-				record.Features["bitumen_density"] = *comp.Density
-			case 1: // aggregate
-				record.Features["aggregate_density"] = *comp.Density
-			}
+		dens := 1.0
+		if comp.Density != nil && *comp.Density > 0 {
+			dens = *comp.Density
 		}
 
-		// Суммируем СОДЕРЖАНИЕ (доли %) по категориям
 		switch ing.CategoryID {
-		case 1:
+		case 1: // aggregate
 			aggregateContent += comp.ContentPct
-		case 2:
+			// Берем средневзвешенную или последнюю плотность, если щебень разный
+			aggregateDensity = dens
+		case 2: // binder
 			bitumenContent += comp.ContentPct
-		case 3:
+			bitumenDensity = dens
+		case 3: // filler
 			fillerContent += comp.ContentPct
-		case 4:
+			fillerDensity = dens
+		case 4: // modifier
 			modifierContent += comp.ContentPct
 		}
 	}
 
-	// Базовые признаки (суммы долей %)
+	mineralContent := aggregateContent + fillerContent
+	totalMass := mineralContent + bitumenContent + modifierContent
+
+	// 1. Базовые признаки состава (Без aggregate_content для избежания коллинеарности)
 	record.Features["bitumen_content"] = bitumenContent
-	record.Features["aggregate_content"] = aggregateContent
 	record.Features["filler_content"] = fillerContent
 	record.Features["modifier_content"] = modifierContent
 
-	mineralContent := aggregateContent + fillerContent
-
-	// Относительные доли (ЗАЩИТА от деления на ноль)
-	if mineralContent > 1e-10 {
-		record.Features["bitumen_ratio"] = bitumenContent / (mineralContent + bitumenContent)
-		record.Features["modifier_ratio"] = modifierContent / (mineralContent + modifierContent)
-	} else {
-		record.Features["bitumen_ratio"] = 0.0
-		record.Features["modifier_ratio"] = 0.0
+	// 2. Относительные доли
+	if totalMass > 1e-10 {
+		record.Features["bitumen_ratio"] = bitumenContent / totalMass
+		record.Features["filler_ratio"] = fillerContent / totalMass
+		record.Features["modifier_ratio"] = modifierContent / totalMass
 	}
 
-	// ❌ УДАЛЕНО: totalContent и запись в Features
+	// 3. Нелинейные признаки (Квадраты)
+	record.Features["bitumen_content_sq"] = bitumenContent * bitumenContent
+	record.Features["filler_content_sq"] = fillerContent * fillerContent
 
-	// Гранулометрия
+	// 4. Гранулометрия (сырые значения)
 	record.Features["sieve_31500"] = sample.Granulometric.Sieve31500
 	record.Features["sieve_22400"] = sample.Granulometric.Sieve22400
 	record.Features["sieve_16000"] = sample.Granulometric.Sieve16000
@@ -250,6 +266,75 @@ func (s *NormalizationService) flattenSample(
 	record.Features["sieve_0125"] = sample.Granulometric.Sieve0125
 	record.Features["sieve_0063"] = sample.Granulometric.Sieve0063
 
+	// 5. РАСЧЕТНЫЕ ФИЗИЧЕСКИЕ ПРИЗНАКИ
+
+	// А. Теоретическая максимальная плотность (Rule of Mixtures)
+	// V = m / rho
+	vAgg := 0.0
+	if aggregateDensity > 1e-10 {
+		vAgg = aggregateContent / aggregateDensity
+	}
+
+	vBit := 0.0
+	if bitumenDensity > 1e-10 {
+		vBit = bitumenContent / bitumenDensity
+	}
+
+	vFill := 0.0
+	if fillerDensity > 1e-10 {
+		vFill = fillerContent / fillerDensity
+	}
+
+	// Объем модификатора часто мал или плотность близка к битуму, можно добавить если есть данные
+	vMod := 0.0
+	// if modifierDensity > 1e-10 { vMod = modifierContent / modifierDensity }
+
+	vTotal := vAgg + vBit + vFill + vMod
+	rhoTheor := 0.0
+	if vTotal > 1e-10 {
+		rhoTheor = totalMass / vTotal
+	}
+	record.Features["theoretical_density"] = rhoTheor
+
+	// Б. Индекс площади поверхности (SSA Index)
+	// Эвристика: вклад фракции обратно пропорционален размеру частиц.
+	// Используем % ОСТАТКА на сите. Чем больше остатка на мелких ситах, тем выше SSA.
+	ssaIndex := 0.0
+	for _, s := range sieves {
+		if s.sizeMm > 0 {
+			// Весовой коэффициент: чем мельче сито, тем больше вклад в площадь
+			// sqrt используется для смягчения влияния очень мелких частиц
+			ssaIndex += s.val / math.Sqrt(s.sizeMm)
+		}
+	}
+	record.Features["ssa_index"] = ssaIndex
+
+	// В. Модуль крупности (Fineness Modulus approximation)
+	// Взвешенная сумма размеров сит
+	fmSum := 0.0
+	totalSieveVal := 0.0
+	for _, s := range sieves {
+		fmSum += s.val * s.sizeMm
+		totalSieveVal += s.val
+	}
+	fm := 0.0
+	if totalSieveVal > 1e-10 {
+		fm = fmSum / totalSieveVal
+	}
+	record.Features["fineness_modulus"] = fm
+
+	// Г. Толщина битумной пленки (Bitumen Film Thickness proxy)
+	// Отношение объема битума к площади поверхности минерального скелета
+	// Чем тоньше пленка, тем хуже водостойкость, но может быть лучше сопротивление сдвигу (до предела)
+	bitumenVolume := vBit
+	mineralSurfaceAreaProxy := ssaIndex // Используем наш индекс как прокси площади
+
+	bft := 0.0
+	if mineralSurfaceAreaProxy > 1e-10 {
+		bft = bitumenVolume / mineralSurfaceAreaProxy
+	}
+	record.Features["bitumen_film_thickness"] = bft
+
 	// Целевые переменные
 	for _, res := range sample.TestResults {
 		switch res.TargetPropertyID {
@@ -257,12 +342,6 @@ func (s *NormalizationService) flattenSample(
 			record.Targets["max_density"] = res.PropertyValue
 		case 2:
 			record.Targets["bulk_density"] = res.PropertyValue
-		case 3:
-			record.Targets["air_voids_pct"] = res.PropertyValue
-		case 4:
-			record.Targets["voids_in_mineral_aggregate_pct"] = res.PropertyValue
-		case 5:
-			record.Targets["bitumen_filled_voids_pct"] = res.PropertyValue
 		case 6:
 			record.Targets["water_resistance"] = res.PropertyValue
 		case 7:

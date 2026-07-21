@@ -1,39 +1,51 @@
 {
   "feature_params": {
-    "aggregate_content": {
-      "feature_name": "aggregate_content",
-      "mean": 94.77398406374503,
-      "std": 3.387556887159983,
-      "method": "zscore"
-    },
-    "aggregate_density": {
-      "feature_name": "aggregate_density",
-      "mean": 2.665521912350587,
-      "std": 0.030631005826258613,
-      "method": "zscore"
-    },
     "bitumen_content": {
       "feature_name": "bitumen_content",
       "mean": 5.706764940239034,
       "std": 1.1186868393459795,
       "method": "zscore"
     },
-    "bitumen_density": {
-      "feature_name": "bitumen_density",
-      "mean": 1.0034661354581673,
-      "std": 0.009609258483648912,
+    "bitumen_content_sq": {
+      "feature_name": "bitumen_content_sq",
+      "mean": 33.81364043027889,
+      "std": 14.02398173075938,
+      "method": "zscore"
+    },
+    "bitumen_film_thickness": {
+      "feature_name": "bitumen_film_thickness",
+      "mean": 0.022253481633933193,
+      "std": 0.0030205172026478264,
       "method": "zscore"
     },
     "bitumen_ratio": {
       "feature_name": "bitumen_ratio",
-      "mean": 0.053981748367316285,
-      "std": 0.00990338463410156,
+      "mean": 0.053944973684097314,
+      "std": 0.009882167844634597,
       "method": "zscore"
     },
     "filler_content": {
       "feature_name": "filler_content",
       "mean": 5.0444621513944226,
       "std": 3.0228462100414144,
+      "method": "zscore"
+    },
+    "filler_content_sq": {
+      "feature_name": "filler_content_sq",
+      "mean": 34.54779282868527,
+      "std": 37.74982497944843,
+      "method": "zscore"
+    },
+    "filler_ratio": {
+      "feature_name": "filler_ratio",
+      "mean": 0.04753431162425585,
+      "std": 0.0281102566615861,
+      "method": "zscore"
+    },
+    "fineness_modulus": {
+      "feature_name": "fineness_modulus",
+      "mean": 14.477135776438562,
+      "std": 0.8546134080062383,
       "method": "zscore"
     },
     "modifier_content": {
@@ -44,8 +56,8 @@
     },
     "modifier_ratio": {
       "feature_name": "modifier_ratio",
-      "mean": 0.0006679294942797372,
-      "std": 0.0011157983818084435,
+      "mean": 0.0006289170016074051,
+      "std": 0.0010484028216886567,
       "method": "zscore"
     },
     "sieve_0063": {
@@ -107,21 +119,21 @@
       "mean": 77.60717131474102,
       "std": 15.260394109148487,
       "method": "zscore"
+    },
+    "ssa_index": {
+      "feature_name": "ssa_index",
+      "mean": 256.51315693475306,
+      "std": 41.16894284245998,
+      "method": "zscore"
+    },
+    "theoretical_density": {
+      "feature_name": "theoretical_density",
+      "mean": 2.4506140654746114,
+      "std": 0.04084793587313985,
+      "method": "zscore"
     }
   },
   "target_params": {
-    "air_voids_pct": {
-      "feature_name": "air_voids_pct",
-      "mean": 3.7486852589641417,
-      "std": 0.8553396194154886,
-      "method": "zscore"
-    },
-    "bitumen_filled_voids_pct": {
-      "feature_name": "bitumen_filled_voids_pct",
-      "mean": 75.96494023904383,
-      "std": 7.058150316932498,
-      "method": "zscore"
-    },
     "bulk_density": {
       "feature_name": "bulk_density",
       "mean": 2.3625617529880474,
@@ -140,12 +152,6 @@
       "std": 0.9463427611145677,
       "method": "zscore"
     },
-    "voids_in_mineral_aggregate_pct": {
-      "feature_name": "voids_in_mineral_aggregate_pct",
-      "mean": 16.034661354581672,
-      "std": 1.5379056488811524,
-      "method": "zscore"
-    },
     "water_resistance": {
       "feature_name": "water_resistance",
       "mean": 0.8796414342629482,
@@ -154,12 +160,14 @@
     }
   },
   "feature_order": [
-    "aggregate_content",
-    "aggregate_density",
     "bitumen_content",
-    "bitumen_density",
+    "bitumen_content_sq",
+    "bitumen_film_thickness",
     "bitumen_ratio",
     "filler_content",
+    "filler_content_sq",
+    "filler_ratio",
+    "fineness_modulus",
     "modifier_content",
     "modifier_ratio",
     "sieve_0063",
@@ -171,15 +179,14 @@
     "sieve_31500",
     "sieve_4000",
     "sieve_5600",
-    "sieve_8000"
+    "sieve_8000",
+    "ssa_index",
+    "theoretical_density"
   ],
   "target_order": [
-    "air_voids_pct",
-    "bitumen_filled_voids_pct",
     "bulk_density",
     "max_density",
     "rut_depth_mm",
-    "voids_in_mineral_aggregate_pct",
     "water_resistance"
   ]
 }
