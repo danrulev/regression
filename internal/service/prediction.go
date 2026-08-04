@@ -11,14 +11,13 @@ import (
 )
 
 // ============================================================================
-// 🔀 УНИВЕРСАЛЬНАЯ МОДЕЛЬ: поддержка Ridge и DecisionTree
+// 🌳 DECISION TREE MODEL
 // ============================================================================
 
 // ModelType перечисление типов моделей
 type ModelType string
 
 const (
-	ModelTypeRidge        ModelType = "Ridge"
 	ModelTypeDecisionTree ModelType = "DecisionTreeRegressor"
 )
 
@@ -32,20 +31,16 @@ type TreeNode struct {
 	Value     float64   `json:"value,omitempty"` // только для листов
 }
 
-// NormParam параметры нормализации (общие для всех моделей)
+// NormParam параметры нормализации
 type NormParam struct {
 	Mean   float64 `json:"mean"`
 	Std    float64 `json:"std"`
 	Method string  `json:"method,omitempty"`
 }
 
-// PredictionModel универсальная структура загруженной модели
+// PredictionModel структура модели дерева решений
 type PredictionModel struct {
 	ModelType ModelType `json:"model_type"`
-
-	// 🔹 Для линейной регрессии (Ridge)
-	Intercept    map[string]float64            `json:"intercept,omitempty"`
-	Coefficients map[string]map[string]float64 `json:"coefficients,omitempty"`
 
 	// 🔹 Для дерева решений
 	Trees              map[string]*TreeNode          `json:"trees,omitempty"`
@@ -59,7 +54,7 @@ type PredictionModel struct {
 	repo *repository.Repository
 }
 
-// LoadPredictionModel загружает модель из JSON с автоопределением типа
+// LoadPredictionModel загружает модель дерева решений из JSON
 func LoadPredictionModel(filepath string, repo *repository.Repository) (*PredictionModel, error) {
 	data, err := os.ReadFile(filepath)
 	if err != nil {
@@ -79,29 +74,12 @@ func LoadPredictionModel(filepath string, repo *repository.Repository) (*Predict
 		return nil, fmt.Errorf("feature_order or target_order missing")
 	}
 
-	// 🔧 Автоопределение типа модели по наличию полей
-	if model.ModelType == "" {
-		if len(model.Coefficients) > 0 {
-			model.ModelType = ModelTypeRidge
-		} else if len(model.Trees) > 0 {
-			model.ModelType = ModelTypeDecisionTree
-		} else {
-			return nil, fmt.Errorf("cannot detect model type: missing coefficients and trees")
-		}
-	}
+	// 🔧 Устанавливаем тип модели
+	model.ModelType = ModelTypeDecisionTree
 
-	// 🔧 Валидация структуры в зависимости от типа
-	switch model.ModelType {
-	case ModelTypeRidge:
-		if model.Intercept == nil || model.Coefficients == nil {
-			return nil, fmt.Errorf("Ridge model requires intercept and coefficients")
-		}
-	case ModelTypeDecisionTree:
-		if model.Trees == nil {
-			return nil, fmt.Errorf("DecisionTree model requires trees structure")
-		}
-	default:
-		return nil, fmt.Errorf("unsupported model type: %s", model.ModelType)
+	// 🔧 Валидация структуры дерева
+	if model.Trees == nil {
+		return nil, fmt.Errorf("DecisionTree model requires trees structure")
 	}
 
 	// 🔧 Валидация: все признаки из FeatureOrder должны быть в NormParams
@@ -119,9 +97,9 @@ func LoadPredictionModel(filepath string, repo *repository.Repository) (*Predict
 	return &model, nil
 }
 
-// Predict универсальный метод прогноза — маршрутизирует по типу модели
+// Predict метод прогноза для дерева решений
 func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest, debug bool) (map[string]float64, error) {
-	// 0. Обогащение рецептуры (общее для всех моделей)
+	// 0. Обогащение рецептуры
 	enrichedRecipe, err := enrichRecipe(ctx, m.repo, req.Recipe)
 	if err != nil {
 		return nil, fmt.Errorf("enrich recipe: %w", err)
@@ -136,7 +114,7 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 		Granulometric: req.Granulometric,
 	}
 
-	// 1. Извлечение признаков (общая функция)
+	// 1. Извлечение признаков
 	features, err := extractFeatures(sample)
 	if err != nil {
 		return nil, fmt.Errorf("extract features: %w", err)
@@ -164,7 +142,6 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 
 		param, ok := m.NormParams[fname]
 		if !ok {
-			// Если параметра нормализации нет — используем как есть (логгируем предупреждение)
 			log.Printf("⚠️  Warning: no norm param for feature '%s', using raw value", fname)
 			normalized[fname] = value
 			continue
@@ -173,7 +150,6 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 		if param.Std > 1e-10 {
 			normalized[fname] = (value - param.Mean) / param.Std
 		} else {
-			// Если std ≈ 0, признак константный — используем сырое значение
 			normalized[fname] = value
 		}
 	}
@@ -185,22 +161,13 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 		}
 	}
 
-	// 3. Прогноз — выбор алгоритма по типу модели
-	var predictions map[string]float64
-	switch m.ModelType {
-	case ModelTypeRidge:
-		predictions, err = m.predictLinear(normalized, debug)
-	case ModelTypeDecisionTree:
-		predictions, err = m.predictTree(normalized, debug)
-	default:
-		return nil, fmt.Errorf("unknown model type: %s", m.ModelType)
-	}
+	// 3. Прогноз через дерево решений
+	predictions, err := m.predictTree(normalized, debug)
 	if err != nil {
 		return nil, err
 	}
 
 	// 4. 🔧 Sanity check: проверка на физическую осмысленность
-	//    (защита от аномалий из-за рассинхрона нормализации)
 	physicalBounds := map[string][2]float64{
 		"density_gcm3":     {1.8, 2.8},
 		"strength_mpa":     {0.5, 50.0},
@@ -212,61 +179,8 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 			if pred < bounds[0] || pred > bounds[1] {
 				log.Printf("⚠️  WARNING: Prediction for %s = %.4f is outside physical bounds [%.2f, %.2f]",
 					target, pred, bounds[0], bounds[1])
-				// В production можно вернуть ошибку или использовать fallback-модель
 			}
 		}
-	}
-
-	return predictions, nil
-}
-
-// predictLinear прогноз через линейную формулу: y = b₀ + Σ(wⱼ·xⱼ)
-func (m *PredictionModel) predictLinear(normalized map[string]float64, debug bool) (map[string]float64, error) {
-	predictions := make(map[string]float64, len(m.TargetOrder))
-
-	for _, target := range m.TargetOrder {
-		// Начинаем с intercept (свободный член)
-		intercept, ok := m.Intercept[target]
-		if !ok {
-			return nil, fmt.Errorf("intercept not found for target: %s", target)
-		}
-		value := intercept
-
-		// 🔧 КРИТИЧНО: идём СТРОГО по FeatureOrder, как при обучении
-		// Итерация по map в Go не детерминирована!
-		for _, fname := range m.FeatureOrder {
-			fval, exists := normalized[fname]
-			if !exists {
-				return nil, fmt.Errorf("normalized feature '%s' not found for target %s", fname, target)
-			}
-
-			// Получаем коэффициент: coefficients[feature][target]
-			targetCoefs, ok := m.Coefficients[fname]
-			if !ok {
-				// Признак есть в order, но нет в коэффициентах — считаем coef=0
-				continue
-			}
-			coef, ok := targetCoefs[target]
-			if !ok {
-				// Коэффициент для этого таргета не найден — считаем 0
-				continue
-			}
-
-			contribution := coef * fval
-			value += contribution
-
-			if debug && target == m.TargetOrder[0] {
-				// Логируем вклад первых признаков для первого таргета (отладка)
-				if abs(contribution) > 0.01 {
-					log.Printf("   [%s] %.4f * %.4f = %.4f", fname, fval, coef, contribution)
-				}
-			}
-		}
-		predictions[target] = value
-	}
-
-	if debug {
-		log.Printf("🔍 DEBUG: Linear predictions: %v", predictions)
 	}
 
 	return predictions, nil
@@ -302,8 +216,6 @@ func traverseTree(node *TreeNode, features map[string]float64) float64 {
 
 	featureVal, ok := features[node.Feature]
 	if !ok {
-		// В production лучше логгировать, но не падать
-		// log.Printf("⚠️  Missing feature %s in tree traversal, using 0.0", node.Feature)
 		featureVal = 0.0
 	}
 
@@ -312,14 +224,6 @@ func traverseTree(node *TreeNode, features map[string]float64) float64 {
 		return traverseTree(node.Left, features)
 	}
 	return traverseTree(node.Right, features)
-}
-
-// abs вспомогательная функция для отладки
-func abs(x float64) float64 {
-	if x < 0 {
-		return -x
-	}
-	return x
 }
 
 // ============================================================================
