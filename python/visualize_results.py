@@ -55,10 +55,7 @@ def _traverse_tree(node: dict, features: dict) -> float:
 
 
 def predict_batch(model_data: dict, X_raw: pd.DataFrame) -> pd.DataFrame:
-    """
-    Векторизованный прогноз для набора образцов.
-    Поддерживает: DecisionTreeRegressor
-    """
+    """Векторизованный прогноз для набора образцов (DecisionTree)."""
     # 1. Нормализация признаков
     X_norm = pd.DataFrame(index=X_raw.index)
     norm_params = model_data.get('norm_params', {})
@@ -67,55 +64,36 @@ def predict_batch(model_data: dict, X_raw: pd.DataFrame) -> pd.DataFrame:
         if fname not in X_raw.columns:
             continue
         param = norm_params.get(fname, {})
-        mean = param.get('mean', 0.0)
-        std = param.get('std', 1.0)
+        mean, std = param.get('mean', 0.0), param.get('std', 1.0)
         
         raw_vals = X_raw[fname].values
         norm_vals = np.empty_like(raw_vals, dtype=float)
         valid_mask = ~np.isnan(raw_vals)
         
-        if std > 1e-10:
-            norm_vals[valid_mask] = (raw_vals[valid_mask] - mean) / std
-        else:
-            norm_vals[valid_mask] = raw_vals[valid_mask]
-        norm_vals[~valid_mask] = 0.0  # Как при обучении
+        norm_vals[valid_mask] = (raw_vals[valid_mask] - mean) / std if std > 1e-10 else raw_vals[valid_mask]
+        norm_vals[~valid_mask] = 0.0
         
         X_norm[fname] = norm_vals
     
-    # 2. Определение типа модели
-    model_type = model_data.get('model_type')
-    if not model_type:
-        model_type = 'DecisionTreeRegressor' if 'trees' in model_data else 'DecisionTreeRegressor'
-        
+    # 2. Прогноз через дерево решений
+    trees = model_data.get('trees', {})
     predictions = pd.DataFrame(index=X_raw.index)
     
-    # 3. Прогноз в зависимости от типа
-    if model_type == 'DecisionTreeRegressor':
-        trees = model_data['trees']
-        for target in model_data['target_order']:
-            if target not in trees:
-                predictions[target] = np.nan
-                continue
-            tree = trees[target]
-            preds = [_traverse_tree(tree, row.to_dict()) for _, row in X_norm.iterrows()]
-            predictions[target] = preds
-    else:
-        raise ValueError(f"Неподдерживаемый тип модели: {model_type}")
+    for target in model_data['target_order']:
+        if target not in trees:
+            predictions[target] = np.nan
+            continue
+        tree = trees[target]
+        predictions[target] = [_traverse_tree(tree, row.to_dict()) for _, row in X_norm.iterrows()]
         
     return predictions
 
 
 def get_cv_predictions(model_data: dict, X_raw: pd.DataFrame, y_true: pd.DataFrame, n_splits: int = 5):
-    """
-    Получает честные прогнозы через cross_val_predict.
-    Возвращает DataFrame с прогнозами, где каждая точка предсказана моделью, которая её не видела.
-    """
-    from sklearn.model_selection import cross_val_predict
-    
+    """Получает честные прогнозы через cross_val_predict."""
     norm_params = model_data.get('norm_params', {})
     feature_order = model_data['feature_order']
     target_order = model_data['target_order']
-    model_type = model_data.get('model_type', 'DecisionTreeRegressor')
     
     # Создаём скалер с предзаполненными параметрами
     means = [norm_params[f]['mean'] for f in feature_order]
@@ -126,17 +104,11 @@ def get_cv_predictions(model_data: dict, X_raw: pd.DataFrame, y_true: pd.DataFra
     scaler.scale_ = np.array(stds)
     scaler.n_features_in_ = len(feature_order)
     
-    # Создаём базовую модель
-    if model_type == 'DecisionTreeRegressor':
-        base_model = DecisionTreeRegressor(random_state=42, max_depth=None)
-    else:
-        raise ValueError(f"Unknown model type: {model_type}")
+    # Создаём базовую модель DecisionTree
+    base_model = DecisionTreeRegressor(random_state=42, max_depth=None)
     
     # MultiOutput если нужно
-    if len(target_order) > 1:
-        estimator = MultiOutputRegressor(base_model)
-    else:
-        estimator = base_model
+    estimator = MultiOutputRegressor(base_model) if len(target_order) > 1 else base_model
     
     # Пайплайн: скалинг -> модель
     pipeline = Pipeline([('scaler', scaler), ('model', estimator)])

@@ -19,7 +19,6 @@ from sklearn.multioutput import MultiOutputRegressor
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 
-# 🔧 Определение путей
 PROJECT_ROOT = Path(__file__).parent.parent.resolve()
 sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -39,16 +38,11 @@ def load_and_prepare_data(model_path: Path, data_path: Path):
     return model_data, X_raw, y_true, feature_cols, target_cols
 
 def recreate_sklearn_model(model_data: dict):
-    """
-    Воссоздает объект sklearn модели из JSON, чтобы использовать 
-    встроенные методы CV.
-    """
-    model_type = model_data.get('model_type', 'DecisionTreeRegressor')
+    """Воссоздает sklearn Pipeline для Cross-Validation."""
     norm_params = model_data.get('norm_params', {})
     feature_order = model_data['feature_order']
     
-    # 1. Создаем скалер
-    # Важно: порядок признаков в скалере должен совпадать с feature_order
+    # 1. Создаем скалер с предзаполненными параметрами
     means = [norm_params[f]['mean'] for f in feature_order]
     stds = [norm_params[f]['std'] for f in feature_order]
     
@@ -57,32 +51,14 @@ def recreate_sklearn_model(model_data: dict):
     scaler.scale_ = np.array(stds)
     scaler.n_features_in_ = len(feature_order)
     
-    # 2. Создаем базовую модель
-    if model_type == 'DecisionTreeRegressor':
-        # Для дерева параметры можно попытаться восстановить, 
-        # но для честного CV мы тоже должны обучать новые деревья на фолдах.
-        # Поэтому создаем пустое дерево с разумными параметрами.
-        # Примечание: Если вы хотите оценить именно ЭТО конкретное дерево, 
-        # то CV к нему неприменимо напрямую через sklearn pipeline без хаков.
-        # Но обычно под "честной оценкой" понимают оценку алгоритма, а не конкретного экземпляра.
-        base_model = DecisionTreeRegressor(random_state=42, max_depth=None)
-        
-    else:
-        raise ValueError(f"Unknown model type: {model_type}")
-
-    # 3. Оборачиваем в MultiOutput если нужно (судя по target_order > 1)
-    if len(model_data['target_order']) > 1:
-        estimator = MultiOutputRegressor(base_model)
-    else:
-        estimator = base_model
+    # 2. Создаем базовую модель DecisionTree
+    base_model = DecisionTreeRegressor(random_state=42, max_depth=None)
+    
+    # 3. Оборачиваем в MultiOutput если нужно
+    estimator = MultiOutputRegressor(base_model) if len(model_data['target_order']) > 1 else base_model
         
     # 4. Создаем пайплайн: Скалинг -> Модель
-    # Это гарантирует, что внутри каждого фолда CV нормализация считается 
-    # только на train-части, что предотвращает data leakage.
-    pipeline = Pipeline([
-        ('scaler', scaler),
-        ('model', estimator)
-    ])
+    pipeline = Pipeline([('scaler', scaler), ('model', estimator)])
     
     return pipeline
 
