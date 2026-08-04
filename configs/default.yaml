@@ -1,9 +1,9 @@
 app:
-  name: "asphalt-regression"
+  name: "asphalt-tree"
   version: "0.1.0"
   env: "development"
   mode: "predict" # predict seed prepare
-  model: "ridge" # ridge tree
+  model: "tree" # tree
 
 db:
   local_path: "./data/lab_data.db"
