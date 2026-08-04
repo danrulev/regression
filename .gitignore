@@ -1,49 +1,35 @@
 ```
-# Go build artifacts
-*.o
-*.a
-*.so
-*.dylib
-*.dll
-*.exe
-*.out
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
 
-# Go cache and tools
-go.work.sum
-coverage.out
-vendor/
+# Build artifacts
+build/
+dist/
 
-# Dependencies
-node_modules/
-vendor/
-
-# Logs and temp files
+# Logs
 *.log
-*.tmp
-*.swp
 
 # Environment
 .env
 .env.local
-.env.*
+*.env.*
 
 # Editors
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# OS generated files
-.DS_Store
-Thumbs.db
+*.tmp
 
 # Coverage
+.coverage
 coverage/
 htmlcov/
-.coverage
 
-# Build directories (if present)
-dist/
-build/
-target/
+# Dependencies
+.venv/
+venv/
 ```

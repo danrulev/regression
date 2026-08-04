@@ -5,14 +5,14 @@ visualize_results.py — Построение графиков прогноза 
 Поддерживает:
   • Прогноз на обучающих данных (по умолчанию)
   • Честные прогнозы через Cross-Validation (--cv флаг)
-  • Обе модели: Ridge и DecisionTreeRegressor
+  • Модель DecisionTreeRegressor
 
 Использование:
     # Обычный режим (прогноз на тех же данных, на которых обучали)
-    python python/visualize_results.py --model export/model_ridge.json --data export/training_data.csv
+    python python/visualize_results.py --model export/model_tree.json --data export/training_data.csv
     
     # Честный режим (CV-прогнозы, как в evaluate_model.py)
-    python python/visualize_results.py --model export/model_ridge.json --data export/training_data.csv --cv
+    python python/visualize_results.py --model export/model_tree.json --data export/training_data.csv --cv
 """
 
 import argparse
@@ -27,7 +27,6 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 from sklearn.model_selection import cross_val_predict
-from sklearn.linear_model import Ridge
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.multioutput import MultiOutputRegressor
 from sklearn.preprocessing import StandardScaler
@@ -58,7 +57,7 @@ def _traverse_tree(node: dict, features: dict) -> float:
 def predict_batch(model_data: dict, X_raw: pd.DataFrame) -> pd.DataFrame:
     """
     Векторизованный прогноз для набора образцов.
-    Поддерживает: Ridge, DecisionTreeRegressor
+    Поддерживает: DecisionTreeRegressor
     """
     # 1. Нормализация признаков
     X_norm = pd.DataFrame(index=X_raw.index)
@@ -86,24 +85,12 @@ def predict_batch(model_data: dict, X_raw: pd.DataFrame) -> pd.DataFrame:
     # 2. Определение типа модели
     model_type = model_data.get('model_type')
     if not model_type:
-        model_type = 'DecisionTreeRegressor' if 'trees' in model_data else 'Ridge'
+        model_type = 'DecisionTreeRegressor' if 'trees' in model_data else 'DecisionTreeRegressor'
         
     predictions = pd.DataFrame(index=X_raw.index)
     
     # 3. Прогноз в зависимости от типа
-    if model_type == 'Ridge':
-        intercepts = model_data['intercept']
-        coefficients = model_data['coefficients']
-        
-        for target in model_data['target_order']:
-            value = np.full(len(X_norm), intercepts[target])
-            for fname in model_data['feature_order']:
-                if fname in X_norm.columns and fname in coefficients:
-                    coef = coefficients[fname].get(target, 0.0)
-                    value += coef * X_norm[fname].values
-            predictions[target] = value
-            
-    elif model_type == 'DecisionTreeRegressor':
+    if model_type == 'DecisionTreeRegressor':
         trees = model_data['trees']
         for target in model_data['target_order']:
             if target not in trees:
@@ -128,7 +115,7 @@ def get_cv_predictions(model_data: dict, X_raw: pd.DataFrame, y_true: pd.DataFra
     norm_params = model_data.get('norm_params', {})
     feature_order = model_data['feature_order']
     target_order = model_data['target_order']
-    model_type = model_data.get('model_type', 'Ridge')
+    model_type = model_data.get('model_type', 'DecisionTreeRegressor')
     
     # Создаём скалер с предзаполненными параметрами
     means = [norm_params[f]['mean'] for f in feature_order]
@@ -140,9 +127,7 @@ def get_cv_predictions(model_data: dict, X_raw: pd.DataFrame, y_true: pd.DataFra
     scaler.n_features_in_ = len(feature_order)
     
     # Создаём базовую модель
-    if model_type == 'Ridge':
-        base_model = Ridge(alpha=1.0, random_state=42)
-    elif model_type == 'DecisionTreeRegressor':
+    if model_type == 'DecisionTreeRegressor':
         base_model = DecisionTreeRegressor(random_state=42, max_depth=None)
     else:
         raise ValueError(f"Unknown model type: {model_type}")
