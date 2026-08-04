@@ -14,7 +14,6 @@ import pandas as pd
 import numpy as np
 from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
 from sklearn.model_selection import cross_val_predict
-from sklearn.linear_model import Ridge
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.multioutput import MultiOutputRegressor
 from sklearn.preprocessing import StandardScaler
@@ -44,7 +43,7 @@ def recreate_sklearn_model(model_data: dict):
     Воссоздает объект sklearn модели из JSON, чтобы использовать 
     встроенные методы CV.
     """
-    model_type = model_data.get('model_type', 'Ridge')
+    model_type = model_data.get('model_type', 'DecisionTreeRegressor')
     norm_params = model_data.get('norm_params', {})
     feature_order = model_data['feature_order']
     
@@ -59,18 +58,7 @@ def recreate_sklearn_model(model_data: dict):
     scaler.n_features_in_ = len(feature_order)
     
     # 2. Создаем базовую модель
-    if model_type == 'Ridge':
-        # Alpha обычно сохраняется в модели или берется дефолтная
-        # В вашем экспорте alpha может не быть явно, берем 1.0 как дефолт
-        base_model = Ridge(alpha=1.0, random_state=42) 
-        
-        # Восстанавливаем коэффициенты вручную, так как fit перезапишет их
-        # Но для cross_val_predict нам нужно, чтобы модель УМЕЛА обучаться.
-        # Поэтому мы НЕ восстанавливаем веса для CV! 
-        # CV сама обучит модель заново на фолдах.
-        # Нам нужна просто "пустая" модель того же типа.
-        
-    elif model_type == 'DecisionTreeRegressor':
+    if model_type == 'DecisionTreeRegressor':
         # Для дерева параметры можно попытаться восстановить, 
         # но для честного CV мы тоже должны обучать новые деревья на фолдах.
         # Поэтому создаем пустое дерево с разумными параметрами.
@@ -100,7 +88,7 @@ def recreate_sklearn_model(model_data: dict):
 
 def main():
     parser = argparse.ArgumentParser(description='Evaluate model with CV')
-    parser.add_argument('--model', type=str, default=str(PROJECT_ROOT / 'export' / 'model_ridge.json'))
+    parser.add_argument('--model', type=str, default=str(PROJECT_ROOT / 'export' / 'model_tree.json'))
     parser.add_argument('--data', type=str, default=str(PROJECT_ROOT / 'export' / 'training_data.csv'))
     parser.add_argument('--n-splits', type=int, default=5)
     args = parser.parse_args()
