@@ -3,7 +3,6 @@ import json
 from pathlib import Path
 from typing import Dict, List
 import numpy as np
-from sklearn.tree import DecisionTreeRegressor
 from sklearn.multioutput import MultiOutputRegressor
 
 
@@ -14,19 +13,15 @@ def export_tree_model_for_go(
     norm_params: Dict,
     output_path: str
 ) -> Dict:
-    """
-    Экспортирует DecisionTree модель в JSON для Go.
-    """
+    """Экспортирует DecisionTree модель в JSON для Go."""
+    
     def _extract_tree_node(tree, node_id: int, feature_names: List[str]) -> Dict:
         """Рекурсивно извлекает структуру дерева."""
         if tree.children_left[node_id] == -1:
-            # Листовой узел
-            return {
-                "type": "leaf",
-                "value": float(tree.value[node_id][0][0])
-            }
+            return {"type": "leaf", "value": float(tree.value[node_id][0][0])}
         
-        fname = feature_names[tree.feature[node_id]] if tree.feature[node_id] >= 0 else "unknown"
+        idx = tree.feature[node_id]
+        fname = feature_names[idx] if 0 <= idx < len(feature_names) else f"feature_{idx}"
         return {
             "type": "split",
             "feature": fname,
@@ -41,9 +36,7 @@ def export_tree_model_for_go(
     for i, target in enumerate(target_order):
         dt = model.estimators_[i]
         trees[target] = _extract_tree_node(dt.tree_, 0, feature_order)
-        importances[target] = {
-            f: float(v) for f, v in zip(feature_order, dt.feature_importances_)
-        }
+        importances[target] = {f: float(v) for f, v in zip(feature_order, dt.feature_importances_)}
     
     export_data = {
         "model_type": "DecisionTreeRegressor",
