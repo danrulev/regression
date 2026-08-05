@@ -226,7 +226,9 @@ func (s *NormalizationService) flattenSample(sample models.ExportFullSample) (*F
 		}
 	}
 
-	totalMass := bitumenMass + aggregateMass + fillerMass + modifierMass
+	mineralMass := aggregateMass + fillerMass         // Минеральная часть
+	totalBaseWithBitumen := mineralMass + bitumenMass // Минеральная + битум
+	totalMass := totalBaseWithBitumen + modifierMass  // Полная масса
 
 	// Базовые массы
 	record.Features["bitumen_mass"] = bitumenMass
@@ -234,11 +236,21 @@ func (s *NormalizationService) flattenSample(sample models.ExportFullSample) (*F
 	record.Features["filler_mass"] = fillerMass
 	record.Features["modifier_mass"] = modifierMass
 	record.Features["total_mass"] = totalMass
+	record.Features["mineral_mass"] = mineralMass // Новая фича: минеральная часть
 
-	// Относительные доли (ЗАЩИТА от деления на ноль)
-	if totalMass > 1e-10 {
-		record.Features["bitumen_ratio"] = bitumenMass / totalMass
-		record.Features["modifier_ratio"] = modifierMass / totalMass
+	// Процентное содержание по новому правилу:
+	// - Битум: % от минеральной части
+	// - Добавки: % от (минеральная + битум)
+	if mineralMass > 1e-10 {
+		record.Features["bitumen_ratio"] = bitumenMass / mineralMass
+	} else {
+		record.Features["bitumen_ratio"] = 0.0
+	}
+
+	if totalBaseWithBitumen > 1e-10 {
+		record.Features["modifier_ratio"] = modifierMass / totalBaseWithBitumen
+	} else {
+		record.Features["modifier_ratio"] = 0.0
 	}
 
 	// Активность модификатора

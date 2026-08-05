@@ -235,7 +235,7 @@ func traverseTree(node *TreeNode, features map[string]float64) float64 {
 func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error) {
 	features := make(map[string]float64)
 
-	var totalMass, bitumenMass, aggregateMass, fillerMass, modifierMass float64
+	var bitumenMass, aggregateMass, fillerMass, modifierMass float64
 	var bitumenDensity, aggregateDensity float64
 	modifierActivityWeighted := 0.0
 
@@ -247,8 +247,6 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 
 	// Агрегация по компонентам рецепта
 	for _, comp := range sample.Recipe {
-		totalMass += comp.MassKg
-
 		switch comp.CategoryID {
 		case 1: // aggregate
 			aggregateMass += comp.MassKg
@@ -271,19 +269,30 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 		// CategoryID 5 (water) игнорируется в признаках, если не нужен
 	}
 
+	mineralMass := aggregateMass + fillerMass         // Минеральная часть
+	totalBaseWithBitumen := mineralMass + bitumenMass // Минеральная + битум
+	totalMass := totalBaseWithBitumen + modifierMass  // Полная масса
+
 	// 🔧 Базовые массы
 	features["total_mass"] = totalMass
 	features["bitumen_mass"] = bitumenMass
 	features["aggregate_mass"] = aggregateMass
 	features["filler_mass"] = fillerMass
 	features["modifier_mass"] = modifierMass
+	features["mineral_mass"] = mineralMass // Новая фича: минеральная часть
 
-	// 🔧 Относительные доли (ЗАЩИТА от деления на ноль)
-	if totalMass > 1e-10 {
-		features["bitumen_ratio"] = bitumenMass / totalMass
-		features["modifier_ratio"] = modifierMass / totalMass
+	// 🔧 Относительные доли по новому правилу (ЗАЩИТА от деления на ноль)
+	// - Битум: % от минеральной части
+	// - Добавки: % от (минеральная + битум)
+	if mineralMass > 1e-10 {
+		features["bitumen_ratio"] = bitumenMass / mineralMass
 	} else {
 		features["bitumen_ratio"] = 0.0
+	}
+
+	if totalBaseWithBitumen > 1e-10 {
+		features["modifier_ratio"] = modifierMass / totalBaseWithBitumen
+	} else {
 		features["modifier_ratio"] = 0.0
 	}
 
