@@ -1121,7 +1121,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 22.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -1393,7 +1393,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 22-31.5 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 14.4 },
+      { "ingredient_name": "Щебень фр. 22.4-31.5 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 14.4 },
       { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 15.5 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 14.4 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 11.1 },
@@ -1427,8 +1427,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 28.9 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 16.1 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 28.9 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 16.1 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 17.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 35.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 3.0 },
@@ -1460,7 +1460,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 35.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 35.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 17.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 36.0 },
@@ -1494,7 +1494,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 23.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 23.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 25.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 8.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 39.0 },
@@ -1561,8 +1561,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 22,4-31,5 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 14.0 },
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 14.0 },
+      { "ingredient_name": "Щебень фр. 22.4-31.5 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 14.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 14.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 18.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 9.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 42.0 },
@@ -1596,7 +1596,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 28.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 28.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 23.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 6.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -1630,7 +1630,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 30.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 30.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 23.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 34.0 },
@@ -1729,9 +1729,9 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.5 },
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 14.9 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.2 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.5 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 14.9 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.2 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 8.3 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 37.1 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 3.0 },
@@ -1764,8 +1764,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 22-31,5 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 14.4 },
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 15.5 },
+      { "ingredient_name": "Щебень фр. 22.4-31.5 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 14.4 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 15.5 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 14.4 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 11.1 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 44.6 },
@@ -1798,9 +1798,9 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.6 },
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 6.6 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 18.8 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.6 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 6.6 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 18.8 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 9.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 35.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 3.0 },
@@ -1833,9 +1833,9 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 22.0 },
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 4.4 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 18.6 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 22.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 4.4 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 18.6 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 12.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 40.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 3.0 },
@@ -2032,7 +2032,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 22.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -2066,7 +2066,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 35.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 35.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 17.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 36.0 },
@@ -2100,7 +2100,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 28.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 28.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 23.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 6.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -2134,7 +2134,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 30.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 30.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 23.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 34.0 },
@@ -2168,7 +2168,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 31.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 31.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.70, "content_pct": 17.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 37.0 },
@@ -2333,7 +2333,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.9 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.9 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 20.1 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -2466,7 +2466,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.9 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.9 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 20.1 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -2603,8 +2603,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 22,4-31,5 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 14.0 },
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 14.0 },
+      { "ingredient_name": "Щебень фр. 22.4-31.5 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 14.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 14.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 18.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 9.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 42.0 },
@@ -2671,7 +2671,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 35.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 35.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 17.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 36.0 },
@@ -2705,7 +2705,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 28.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 28.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 23.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 6.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -2739,7 +2739,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 30.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 30.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 23.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 34.0 },
@@ -2916,7 +2916,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 29.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 29.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 21.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 9.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 37.0 },
@@ -2944,7 +2944,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 32.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 32.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 18.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 36.0 },
@@ -3053,7 +3053,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 28.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 28.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 22.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 36.0 },
@@ -3081,8 +3081,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 22,4-31,5 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 15.0 },
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 15.0 },
+      { "ingredient_name": "Щебень фр. 22.4-31.5 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 15.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 15.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 16.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 41.0 },
@@ -3137,7 +3137,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 49.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 49.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 27.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 13.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 11.0 },
@@ -3218,7 +3218,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 24.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 24.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 24.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 9.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -3273,7 +3273,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.5 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.5 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 20.5 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -3301,8 +3301,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 35.5 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 28.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 35.5 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 28.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 7.5 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 17.5 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 11.5 },
@@ -3463,7 +3463,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 29.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 29.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 21.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 9.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 37.0 },
@@ -3491,7 +3491,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 32.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 32.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 18.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 36.0 },
@@ -3600,7 +3600,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 20.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -3628,7 +3628,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 49.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 49.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 27.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 13.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 11.0 },
@@ -3709,7 +3709,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 31.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 31.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 19.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 36.0 },
@@ -3737,8 +3737,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 35.5 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 28.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 35.5 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 28.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 7.5 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 17.5 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 11.5 },
@@ -3793,7 +3793,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.5 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.5 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 20.5 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -3902,7 +3902,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 28.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 28.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 21.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 9.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 37.0 },
@@ -3962,7 +3962,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 35.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 35.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 17.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 36.0 },
@@ -4334,7 +4334,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-31,5 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 32.0 },
+      { "ingredient_name": "Щебень фр. 16-31.5 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 32.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.59, "content_pct": 16.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.60, "content_pct": 17.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.81, "content_pct": 35.0 },
@@ -4368,7 +4368,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 30.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 30.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.59, "content_pct": 13.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.60, "content_pct": 17.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.81, "content_pct": 40.0 },
@@ -4434,7 +4434,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 25.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 25.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.59, "content_pct": 13.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 17.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.75, "content_pct": 45.0 },
@@ -4501,8 +4501,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-31,5 мм РУПП \"Гранит\"", "category_name": "aggregate", "density": 2.691, "content_pct": 29.0 },
-      { "ingredient_name": "Щебень фр. 8-16 мм РУПП \"Гранит\"", "category_name": "aggregate", "density": 2.510, "content_pct": 15.0 },
+      { "ingredient_name": "Щебень фр. 16-31.5 мм", "category_name": "aggregate", "density": 2.691, "content_pct": 29.0 },
+      { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.510, "content_pct": 15.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.650, "content_pct": 9.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.710, "content_pct": 47.0 },
       { "ingredient_name": "Битум ВН 70/100", "category_name": "binder", "density": null, "content_pct": 4.38 }
@@ -4535,7 +4535,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-16 мм РУПП \"Гранит\"", "category_name": "aggregate", "density": 2.610, "content_pct": 42.22 },
+      { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.610, "content_pct": 42.22 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.697, "content_pct": 13.33 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.680, "content_pct": 44.44 },
       { "ingredient_name": "Битум ВН 70/100", "category_name": "binder", "density": null, "content_pct": 5.8 }
@@ -4567,7 +4567,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.646, "content_pct": 28.51 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.646, "content_pct": 28.51 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.641, "content_pct": 11.13 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.650, "content_pct": 4.15 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.774, "content_pct": 56.21 },
@@ -4634,7 +4634,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 33.3 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 33.3 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.54, "content_pct": 11.5 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.58, "content_pct": 11.2 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 44.0 },
@@ -4700,7 +4700,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 32.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 32.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.54, "content_pct": 12.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.58, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 46.0 },
@@ -4798,7 +4798,7 @@
     "recipe": [
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 18.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 13.0 },
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 27.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 27.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 37.0 },
       { "ingredient_name": "Мин. порошок МП2", "category_name": "filler", "density": 2.72, "content_pct": 5.0 },
       { "ingredient_name": "Битум ВН 70/100", "category_name": "binder", "density": null, "content_pct": 5.0 },
@@ -4832,7 +4832,7 @@
     "recipe": [
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 18.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 12.0 },
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 30.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 30.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 35.0 },
       { "ingredient_name": "Мин. порошок МП2", "category_name": "filler", "density": 2.72, "content_pct": 5.0 },
       { "ingredient_name": "Битум ВН 70/100", "category_name": "binder", "density": null, "content_pct": 5.0 },
@@ -4899,7 +4899,7 @@
     "recipe": [
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 18.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 13.0 },
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 27.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 27.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 37.0 },
       { "ingredient_name": "Мин. порошок МП2", "category_name": "filler", "density": 2.72, "content_pct": 5.0 },
       { "ingredient_name": "Битум ВН 70/100", "category_name": "binder", "density": null, "content_pct": 5.0 },
@@ -4933,7 +4933,7 @@
     "recipe": [
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 18.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 12.0 },
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 30.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 30.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 35.0 },
       { "ingredient_name": "Мин. порошок МП2", "category_name": "filler", "density": 2.72, "content_pct": 5.0 },
       { "ingredient_name": "Битум ВН 70/100", "category_name": "binder", "density": null, "content_pct": 5.0 },
@@ -5804,13 +5804,13 @@
     },
     "recipe": [
       {
-        "ingredient_name": "Щебень фр. 11,2-16 мм",
+        "ingredient_name": "Щебень фр. 11.2-16 мм",
         "category_name": "aggregate",
         "density": 2.67,
         "content_pct": 21.0
       },
       {
-        "ingredient_name": "Щебень фр. 8-11,2 мм",
+        "ingredient_name": "Щебень фр. 8-11.2 мм",
         "category_name": "aggregate",
         "density": 2.66,
         "content_pct": 8.0
@@ -5972,19 +5972,19 @@
     },
     "recipe": [
       {
-        "ingredient_name": "Щебень фр. 16-22,4 мм",
+        "ingredient_name": "Щебень фр. 16-22.4 мм",
         "category_name": "aggregate",
         "density": 2.65,
         "content_pct": 26.5
       },
       {
-        "ingredient_name": "Щебень фр. 11,2-16 мм",
+        "ingredient_name": "Щебень фр. 11.2-16 мм",
         "category_name": "aggregate",
         "density": 2.67,
         "content_pct": 14.9
       },
       {
-        "ingredient_name": "Щебень фр. 8-11,2 мм",
+        "ingredient_name": "Щебень фр. 8-11.2 мм",
         "category_name": "aggregate",
         "density": 2.66,
         "content_pct": 10.2
@@ -6068,7 +6068,7 @@
     },
     "recipe": [
       {
-        "ingredient_name": "Щебень фр. 16-22,4 мм",
+        "ingredient_name": "Щебень фр. 16-22.4 мм",
         "category_name": "aggregate",
         "density": 2.65,
         "content_pct": 28.0
@@ -6567,7 +6567,7 @@
     },
     "recipe": [
       {
-        "ingredient_name": "Щебень фр. 16-22,4 мм",
+        "ingredient_name": "Щебень фр. 16-22.4 мм",
         "category_name": "aggregate",
         "density": 2.65,
         "content_pct": 24.0
@@ -6786,7 +6786,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 22.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -6883,7 +6883,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 48.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 48.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 28.8 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 12.2 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 11.0 },
@@ -6916,8 +6916,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 18.0 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 18.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 21.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 47.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
@@ -6949,9 +6949,9 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.5 },
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 14.9 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.2 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.5 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 14.9 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.2 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 8.3 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 37.1 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 3.0 },
@@ -7142,7 +7142,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 31.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 31.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.70, "content_pct": 17.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 37.0 },
@@ -7175,7 +7175,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 23.80 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 23.80 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 19.05 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 19.05 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 38.10 },
@@ -7209,7 +7209,7 @@
     },
     "recipe": [
       {
-        "ingredient_name": "Щебень фр. 16-22,4 мм",
+        "ingredient_name": "Щебень фр. 16-22.4 мм",
         "category_name": "aggregate",
         "density": 2.692,
         "content_pct": 40.96
@@ -7621,7 +7621,7 @@
     },
     "recipe": [
       {
-        "ingredient_name": "Щебень фр. 16-22,4 мм",
+        "ingredient_name": "Щебень фр. 16-22.4 мм",
         "category_name": "aggregate",
         "density": 2.65,
         "content_pct": 26.0
@@ -7712,9 +7712,9 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.5 },
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 14.9 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.2 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.5 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 14.9 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.2 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 8.3 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 37.1 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 3.0 },
@@ -7747,8 +7747,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 21.0 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 21.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 24.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 42.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 5.0 },
@@ -7781,8 +7781,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 18.0 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 18.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 21.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 47.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
@@ -7815,8 +7815,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 28.9 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 16.1 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 28.9 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 16.1 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 17.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 35.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 3.0 },
@@ -7881,9 +7881,9 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 29.0 },
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 13.0 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 29.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 13.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 8.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 37.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 3.0 },
@@ -7949,7 +7949,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 22.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -7983,9 +7983,9 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.5 },
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 14.9 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.2 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.5 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 14.9 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.2 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 8.3 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 37.1 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 3.0 },
@@ -8018,8 +8018,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 21.0 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 21.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 8.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 24.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 42.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 5.0 },
@@ -8116,7 +8116,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 25.25 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 25.25 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 20.2 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 20.2 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.73, "content_pct": 30.3 },
@@ -8151,7 +8151,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16,0-22,4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 22.99 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 22.99 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 19.54 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 17.24 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 40.23 },
@@ -8481,7 +8481,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 25.25 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 25.25 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 20.2 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 20.2 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.73, "content_pct": 30.3 },
@@ -8616,7 +8616,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 68.35 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 68.35 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 15.86 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.781, "content_pct": 7.29 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.79, "content_pct": 8.5 },
@@ -8651,7 +8651,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16,0-22,4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 22.99 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 22.99 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 19.54 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 17.24 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 40.23 },
@@ -8716,9 +8716,9 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 29.0 },
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 13.0 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 29.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 13.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 10.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 8.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 37.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 3.0 },
@@ -8751,8 +8751,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 35.5 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 18.2 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 35.5 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 18.2 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 15.8 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 19.5 },
       { "ingredient_name": "Мин. порошок МП-1", "category_name": "filler", "density": 2.73, "content_pct": 11.0 },
@@ -8820,7 +8820,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 45.5 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 45.5 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 22.3 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.2 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
@@ -8854,7 +8854,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 35.8 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 35.8 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 22.5 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.70, "content_pct": 36.2 },
       { "ingredient_name": "Битум БНД 90/130", "category_name": "binder", "density": null, "content_pct": 5.5 }
@@ -8950,7 +8950,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 22.5 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 22.5 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 20.3 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 12.5 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 40.7 },
@@ -9082,7 +9082,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 26.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 22.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 10.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 38.0 },
@@ -9182,7 +9182,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 65.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 65.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 18.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.78, "content_pct": 8.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.79, "content_pct": 9.0 },
@@ -9216,9 +9216,9 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 28.0 },
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 15.0 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 12.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 28.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.67, "content_pct": 15.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 12.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 9.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 33.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 3.0 },
@@ -9283,7 +9283,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 24.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 24.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 21.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 18.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 37.0 },
@@ -9316,8 +9316,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 36.0 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 19.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 36.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 19.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 16.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 18.0 },
       { "ingredient_name": "Мин. порошок МП-1", "category_name": "filler", "density": 2.73, "content_pct": 11.0 },
@@ -9385,7 +9385,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 44.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 44.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 23.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
@@ -9419,7 +9419,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 37.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 37.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 24.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.70, "content_pct": 39.0 },
       { "ingredient_name": "Битум БНД 90/130", "category_name": "binder", "density": null, "content_pct": 5.7 }
@@ -9515,7 +9515,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 23.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 23.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 21.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 13.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 39.0 },
@@ -9647,7 +9647,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 23.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 11.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 36.0 },
@@ -9713,7 +9713,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 16-22,4 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 26.0 },
+      { "ingredient_name": "Щебень фр. 16-22.4 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 26.0 },
       { "ingredient_name": "Щебень фр. 8-16 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 21.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.63, "content_pct": 21.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.73, "content_pct": 28.0 },
@@ -9748,8 +9748,8 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 11,2-16 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 34.0 },
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 19.0 },
+      { "ingredient_name": "Щебень фр. 11.2-16 мм", "category_name": "aggregate", "density": 2.71, "content_pct": 34.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 19.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.69, "content_pct": 17.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.68, "content_pct": 20.0 },
       { "ingredient_name": "Мин. порошок МП-1", "category_name": "filler", "density": 2.73, "content_pct": 10.0 },
@@ -9817,7 +9817,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 46.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.66, "content_pct": 46.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 21.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.65, "content_pct": 27.0 },
       { "ingredient_name": "Мин. порошок МП-2", "category_name": "filler", "density": 2.71, "content_pct": 6.0 },
@@ -9851,7 +9851,7 @@
       "is_valid_for_training": 1
     },
     "recipe": [
-      { "ingredient_name": "Щебень фр. 8-11,2 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 38.0 },
+      { "ingredient_name": "Щебень фр. 8-11.2 мм", "category_name": "aggregate", "density": 2.64, "content_pct": 38.0 },
       { "ingredient_name": "Щебень фр. 4-8 мм", "category_name": "aggregate", "density": 2.62, "content_pct": 23.0 },
       { "ingredient_name": "Песок дробленый фр. 0-4 мм", "category_name": "aggregate", "density": 2.70, "content_pct": 39.0 },
       { "ingredient_name": "Битум БНД 90/130", "category_name": "binder", "density": null, "content_pct": 5.6 }
