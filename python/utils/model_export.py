@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """
-utils/model_export.py — Экспорт модели в JSON для Go-сервиса.
-Совместим с PredictionModel struct из prediction.go
+utils/model_export.py — Экспорт модели Decision Tree в JSON для Go-сервиса.
 """
 import json
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Any
 from sklearn.multioutput import MultiOutputRegressor
 
 
-def export_ridge_model_for_go(
+def export_tree_model_for_go(
     model: MultiOutputRegressor,
     feature_order: List[str],
     target_order: List[str],
@@ -17,32 +16,36 @@ def export_ridge_model_for_go(
     output_path: str
 ) -> Dict:
     """
-    Экспортирует Ridge модель.
-    ВАЖНО: model.estimators_[j] соответствует j-му таргету из target_order.
-           .coef_[i] соответствует i-му признаку из feature_order.
+    Экспортирует Decision Tree модель в формате для Go.
     """
-    # Intercept: target -> value
-    intercept = {}
-    for j, target in enumerate(target_order):
-        intercept[target] = float(model.estimators_[j].intercept_)
+    def extract_tree_node(tree, node_id: int, feature_names: list) -> Dict:
+        """Рекурсивно извлекает структуру узла дерева решений."""
+        if tree.children_left[node_id] == -1:
+            return {"type": "leaf", "value": float(tree.value[node_id][0][0])}
         
-    # Coefficients: feature -> {target: coef}
-    coefficients = {}
-    for i, fname in enumerate(feature_order):
-        coefficients[fname] = {}
-        for j, target in enumerate(target_order):
-            coef = float(model.estimators_[j].coef_[i])
-            coefficients[fname][target] = coef
-            
+        feature_idx = tree.feature[node_id]
+        fname = feature_names[feature_idx] if 0 <= feature_idx < len(feature_names) else f"feature_{feature_idx}"
+        
+        return {
+            "type": "split",
+            "feature": fname,
+            "threshold": float(tree.threshold[node_id]),
+            "left": extract_tree_node(tree, tree.children_left[node_id], feature_names),
+            "right": extract_tree_node(tree, tree.children_right[node_id], feature_names)
+        }
+    
+    trees = {}
+    for j, target in enumerate(target_order):
+        tree_estimator = model.estimators_[j]
+        trees[target] = extract_tree_node(tree_estimator.tree_, 0, feature_order)
+    
     export_data = {
-        "model_type": "Ridge",
-        "intercept": intercept,
-        "coefficients": coefficients,
+        "model_type": "DecisionTreeRegressor",
+        "trees": trees,
         "feature_order": feature_order,
         "target_order": target_order,
         "norm_params": norm_params,
         "metadata": {
-            "alpha": getattr(model.estimators_[0], 'alpha', None),
             "n_features": len(feature_order),
             "n_targets": len(target_order)
         }

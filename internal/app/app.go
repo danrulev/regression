@@ -221,8 +221,6 @@ func runSeedMode(ctx context.Context,
 
 func getParsedModelPath(model string) (string, error) {
 	switch model {
-	case "ridge":
-		return "export/model_ridge.json", nil
 	case "tree":
 		return "export/model_tree.json", nil
 	default:
