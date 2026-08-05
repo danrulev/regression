@@ -50,6 +50,9 @@ type RecipeComposition struct {
 	CategoryID   int64    `db:"category_id" json:"category_id"`
 	Density      *float64 `db:"density" json:"density"` // Nullable (NULL если не указано)
 	MassKg       float64  `db:"mass_kg" json:"mass_kg"` // CHECK >= 0
+	// Процентное содержание (заполняется при чтении)
+	PercentByMineralPart float64 `json:"percent_by_mineral_part,omitempty"` // % от минеральной части (для битума)
+	PercentByTotalBase   float64 `json:"percent_by_total_base,omitempty"`   // % от (минеральная + битум) для добавок
 }
 
 // Granulometric соответствует таблице granulometric
@@ -93,10 +96,14 @@ type PredictRequest struct {
 	Granulometric Granulometric   `json:"granulometric"`
 }
 
+// RecipeRequest запрос на добавление ингредиента в рецепт
 type RecipeRequest struct {
 	IngredientID int64    `db:"ingredient_id" json:"ingredient_id"`
 	Density      *float64 `db:"density" json:"density"` // Nullable (NULL если не указано)
 	MassKg       float64  `db:"mass_kg" json:"mass_kg"` // CHECK >= 0
+	// При создании можно указать проценты вместо массы (опционально)
+	PercentByMineralPart *float64 `json:"percent_by_mineral_part,omitempty"` // % от минеральной части
+	PercentByTotalBase   *float64 `json:"percent_by_total_base,omitempty"`   // % от (минеральная + битум)
 }
 
 type FlatSampleData struct {
