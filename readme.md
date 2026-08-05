@@ -5,6 +5,8 @@ go run main.go seed
 go run main.go prepare
 
 2. Анализ параметров 
+python python/diagnose_data.py           диагностика данных
+python python/check_correlations.py      проверка корреляций
 python python/analyze_features.py
 
 train:

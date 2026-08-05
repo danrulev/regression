@@ -1,5 +1,11 @@
 {
   "feature_params": {
+    "bitumen_agg_ratio": {
+      "feature_name": "bitumen_agg_ratio",
+      "mean": 0.06051374829631094,
+      "std": 0.013206069051832128,
+      "method": "zscore"
+    },
     "bitumen_content": {
       "feature_name": "bitumen_content",
       "mean": 5.706764940239034,
@@ -12,16 +18,16 @@
       "std": 14.02398173075938,
       "method": "zscore"
     },
-    "bitumen_film_thickness": {
-      "feature_name": "bitumen_film_thickness",
-      "mean": 0.022253481633933193,
-      "std": 0.0030205172026478264,
+    "bitumen_filler_ratio": {
+      "feature_name": "bitumen_filler_ratio",
+      "mean": 1.0954277277038242,
+      "std": 0.33902397969091186,
       "method": "zscore"
     },
-    "bitumen_ratio": {
-      "feature_name": "bitumen_ratio",
-      "mean": 0.053944973684097314,
-      "std": 0.009882167844634597,
+    "dust_binder_ratio": {
+      "feature_name": "dust_binder_ratio",
+      "mean": 0.8513831548264711,
+      "std": 0.45089297131087785,
       "method": "zscore"
     },
     "filler_content": {
@@ -30,34 +36,10 @@
       "std": 3.0228462100414144,
       "method": "zscore"
     },
-    "filler_content_sq": {
-      "feature_name": "filler_content_sq",
-      "mean": 34.54779282868527,
-      "std": 37.74982497944843,
-      "method": "zscore"
-    },
-    "filler_ratio": {
-      "feature_name": "filler_ratio",
-      "mean": 0.04753431162425585,
-      "std": 0.0281102566615861,
-      "method": "zscore"
-    },
-    "fineness_modulus": {
-      "feature_name": "fineness_modulus",
-      "mean": 14.477135776438562,
-      "std": 0.8546134080062383,
-      "method": "zscore"
-    },
     "modifier_content": {
       "feature_name": "modifier_content",
       "mean": 0.0669282868525896,
       "std": 0.1121205192489465,
-      "method": "zscore"
-    },
-    "modifier_ratio": {
-      "feature_name": "modifier_ratio",
-      "mean": 0.0006289170016074051,
-      "std": 0.0010484028216886567,
       "method": "zscore"
     },
     "sieve_0063": {
@@ -120,12 +102,6 @@
       "std": 15.260394109148487,
       "method": "zscore"
     },
-    "ssa_index": {
-      "feature_name": "ssa_index",
-      "mean": 256.51315693475306,
-      "std": 41.16894284245998,
-      "method": "zscore"
-    },
     "theoretical_density": {
       "feature_name": "theoretical_density",
       "mean": 2.4506140654746114,
@@ -160,16 +136,13 @@
     }
   },
   "feature_order": [
+    "bitumen_agg_ratio",
     "bitumen_content",
     "bitumen_content_sq",
-    "bitumen_film_thickness",
-    "bitumen_ratio",
+    "bitumen_filler_ratio",
+    "dust_binder_ratio",
     "filler_content",
-    "filler_content_sq",
-    "filler_ratio",
-    "fineness_modulus",
     "modifier_content",
-    "modifier_ratio",
     "sieve_0063",
     "sieve_0125",
     "sieve_11200",
@@ -180,7 +153,6 @@
     "sieve_4000",
     "sieve_5600",
     "sieve_8000",
-    "ssa_index",
     "theoretical_density"
   ],
   "target_order": [

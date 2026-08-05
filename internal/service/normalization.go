@@ -12,15 +12,13 @@ import (
 	"sort"
 )
 
-// NormParams параметры нормализации одного признака
 type NormParams struct {
 	FeatureName string  `json:"feature_name"`
 	Mean        float64 `json:"mean"`
 	Std         float64 `json:"std"`
-	Method      string  `json:"method"` // "zscore" | "none"
+	Method      string  `json:"method"`
 }
 
-// NormalizationResult результат подготовки данных
 type NormalizationResult struct {
 	Samples       []NormalizedSample    `json:"samples"`
 	FeatureParams map[string]NormParams `json:"feature_params"`
@@ -29,14 +27,12 @@ type NormalizationResult struct {
 	TargetOrder   []string              `json:"target_order"`
 }
 
-// NormalizedSample один нормализованный образец
 type NormalizedSample struct {
 	SampleID int64              `json:"sample_id"`
 	Features map[string]float64 `json:"features"`
 	Targets  map[string]float64 `json:"targets"`
 }
 
-// NormalizationService сервис нормализации данных
 type NormalizationService struct {
 	repo *repository.Repository
 }
@@ -45,7 +41,6 @@ func NewNormalizationService(repo *repository.Repository) *NormalizationService 
 	return &NormalizationService{repo: repo}
 }
 
-// PrepareForPython основная публичная функция
 func (s *NormalizationService) PrepareForPython(
 	ctx context.Context,
 	outputCSVPath string,
@@ -59,7 +54,6 @@ func (s *NormalizationService) PrepareForPython(
 		return nil, fmt.Errorf("no valid samples for training")
 	}
 
-	// 1. Преобразуем в плоскую структуру (СЫРЫЕ данные в долях %)
 	flatData := make([]FlatRecord, 0, len(samples))
 	for _, sample := range samples {
 		record, err := s.flattenSample(sample)
@@ -69,15 +63,12 @@ func (s *NormalizationService) PrepareForPython(
 		flatData = append(flatData, *record)
 	}
 
-	// 2. Вычисляем параметры нормализации (Z-score) на основе СЫРЫХ данных
 	featureParams, targetParams := s.computeNormParams(flatData)
 
-	// 3. Экспортируем СЫРЫЕ данные в CSV для Python
 	if err := s.exportRawToCSV(flatData, getSortedKeys(featureParams), getSortedKeys(targetParams), outputCSVPath); err != nil {
 		return nil, fmt.Errorf("export raw csv: %w", err)
 	}
 
-	// 4. Сохраняем параметры нормализации для ИНФЕРЕНСА в Go
 	result := &NormalizationResult{
 		FeatureParams: featureParams,
 		TargetParams:  targetParams,
@@ -92,7 +83,6 @@ func (s *NormalizationService) PrepareForPython(
 	return result, nil
 }
 
-// exportRawToCSV сохраняет СЫРЫЕ данные
 func (s *NormalizationService) exportRawToCSV(
 	data []FlatRecord,
 	featureOrder, targetOrder []string,
@@ -116,11 +106,10 @@ func (s *NormalizationService) exportRawToCSV(
 
 	for _, rec := range data {
 		row := []string{fmt.Sprintf("%d", rec.SampleID)}
-
 		for _, fname := range featureOrder {
 			val := rec.Features[fname]
 			if math.IsNaN(val) || math.IsInf(val, 0) {
-				row = append(row, "") // Пустая строка для NaN, чтобы pandas распознал как NaN
+				row = append(row, "")
 			} else {
 				row = append(row, fmt.Sprintf("%.8f", val))
 			}
@@ -133,7 +122,6 @@ func (s *NormalizationService) exportRawToCSV(
 				row = append(row, fmt.Sprintf("%.8f", val))
 			}
 		}
-
 		if err := writer.Write(row); err != nil {
 			return err
 		}
@@ -141,41 +129,32 @@ func (s *NormalizationService) exportRawToCSV(
 	return nil
 }
 
-func (s *NormalizationService) exportParamsJSON(
-	result *NormalizationResult,
-	filepath string,
-) error {
+func (s *NormalizationService) exportParamsJSON(result *NormalizationResult, filepath string) error {
 	type ExportParams struct {
 		FeatureParams map[string]NormParams `json:"feature_params"`
 		TargetParams  map[string]NormParams `json:"target_params"`
 		FeatureOrder  []string              `json:"feature_order"`
 		TargetOrder   []string              `json:"target_order"`
 	}
-
 	params := ExportParams{
 		FeatureParams: result.FeatureParams,
 		TargetParams:  result.TargetParams,
 		FeatureOrder:  result.FeatureOrder,
 		TargetOrder:   result.TargetOrder,
 	}
-
 	data, err := json.MarshalIndent(params, "", "  ")
 	if err != nil {
 		return fmt.Errorf("marshal params JSON: %w", err)
 	}
-
 	return os.WriteFile(filepath, data, 0644)
 }
 
-// FlatRecord плоская запись для одного образца
 type FlatRecord struct {
 	SampleID int64
 	Features map[string]float64
 	Targets  map[string]float64
 }
 
-// flattenSample преобразует ExportFullSample в плоские признаки
-// ВАЖНО: Использует ContentPct (доли %) из нового репозитория
 func (s *NormalizationService) flattenSample(
 	sample models.ExportFullSample,
 ) (*FlatRecord, error) {
@@ -187,26 +166,6 @@ func (s *NormalizationService) flattenSample(
 
 	var bitumenContent, aggregateContent, fillerContent, modifierContent float64
 	var bitumenDensity, aggregateDensity, fillerDensity float64
-
-	// Для расчета модуля крупности и SSA нам нужны данные по ситам
-	// Предполагаем, что SieveXXX - это % ОСТАТКА на сите (Retained)
-	// Если у вас % ПРОХОДА (Passing), логику SSA нужно будет инвертировать
-
-	sieves := []struct {
-		sizeMm float64
-		val    float64
-	}{
-		{31.5, sample.Granulometric.Sieve31500},
-		{22.4, sample.Granulometric.Sieve22400},
-		{16.0, sample.Granulometric.Sieve16000},
-		{11.2, sample.Granulometric.Sieve11200},
-		{8.0, sample.Granulometric.Sieve8000},
-		{5.6, sample.Granulometric.Sieve5600},
-		{4.0, sample.Granulometric.Sieve4000},
-		{2.0, sample.Granulometric.Sieve2000},
-		{0.125, sample.Granulometric.Sieve0125},
-		{0.063, sample.Granulometric.Sieve0063},
-	}
 
 	for _, comp := range sample.Recipe {
 		ing, err := s.repo.GetIngredient(context.Background(), comp.IngredientID)
@@ -222,7 +181,6 @@ func (s *NormalizationService) flattenSample(
 		switch ing.CategoryID {
 		case 1: // aggregate
 			aggregateContent += comp.ContentPct
-			// Берем средневзвешенную или последнюю плотность, если щебень разный
 			aggregateDensity = dens
 		case 2: // binder
 			bitumenContent += comp.ContentPct
@@ -235,26 +193,28 @@ func (s *NormalizationService) flattenSample(
 		}
 	}
 
-	mineralContent := aggregateContent + fillerContent
-	totalMass := mineralContent + bitumenContent + modifierContent
+	totalMass := aggregateContent + bitumenContent + fillerContent + modifierContent
 
-	// 1. Базовые признаки состава (Без aggregate_content для избежания коллинеарности)
+	// 1. СОСТАВЫ (aggregate_content убираем из признаков, чтобы избежать линейной зависимости Sum=100%)
 	record.Features["bitumen_content"] = bitumenContent
 	record.Features["filler_content"] = fillerContent
 	record.Features["modifier_content"] = modifierContent
 
-	// 2. Относительные доли
-	if totalMass > 1e-10 {
-		record.Features["bitumen_ratio"] = bitumenContent / totalMass
-		record.Features["filler_ratio"] = fillerContent / totalMass
-		record.Features["modifier_ratio"] = modifierContent / totalMass
+	// 2. ОТНОШЕНИЯ (Критически важны для асфальтобетона)
+	if bitumenContent > 1e-10 {
+		record.Features["dust_binder_ratio"] = fillerContent / bitumenContent
+	}
+	if aggregateContent > 1e-10 {
+		record.Features["bitumen_agg_ratio"] = bitumenContent / aggregateContent
+	}
+	if fillerContent > 1e-10 {
+		record.Features["bitumen_filler_ratio"] = bitumenContent / fillerContent
 	}
 
-	// 3. Нелинейные признаки (Квадраты)
+	// 3. НЕЛИНЕЙНОСТЬ (Парабола битума)
 	record.Features["bitumen_content_sq"] = bitumenContent * bitumenContent
-	record.Features["filler_content_sq"] = fillerContent * fillerContent
 
-	// 4. Гранулометрия (сырые значения)
+	// 4. СЫРЫЕ СИТА (Оставляем как есть, не пытаемся дробить на фракции, чтобы не внести ошибки формата)
 	record.Features["sieve_31500"] = sample.Granulometric.Sieve31500
 	record.Features["sieve_22400"] = sample.Granulometric.Sieve22400
 	record.Features["sieve_16000"] = sample.Granulometric.Sieve16000
@@ -266,74 +226,26 @@ func (s *NormalizationService) flattenSample(
 	record.Features["sieve_0125"] = sample.Granulometric.Sieve0125
 	record.Features["sieve_0063"] = sample.Granulometric.Sieve0063
 
-	// 5. РАСЧЕТНЫЕ ФИЗИЧЕСКИЕ ПРИЗНАКИ
-
-	// А. Теоретическая максимальная плотность (Rule of Mixtures)
-	// V = m / rho
+	// 5. ТЕОРЕТИЧЕСКАЯ ПЛОТНОСТЬ (Rule of Mixtures)
 	vAgg := 0.0
 	if aggregateDensity > 1e-10 {
 		vAgg = aggregateContent / aggregateDensity
 	}
-
 	vBit := 0.0
 	if bitumenDensity > 1e-10 {
 		vBit = bitumenContent / bitumenDensity
 	}
-
 	vFill := 0.0
 	if fillerDensity > 1e-10 {
 		vFill = fillerContent / fillerDensity
 	}
 
-	// Объем модификатора часто мал или плотность близка к битуму, можно добавить если есть данные
-	vMod := 0.0
-	// if modifierDensity > 1e-10 { vMod = modifierContent / modifierDensity }
-
-	vTotal := vAgg + vBit + vFill + vMod
+	vTotal := vAgg + vBit + vFill
 	rhoTheor := 0.0
 	if vTotal > 1e-10 {
 		rhoTheor = totalMass / vTotal
 	}
 	record.Features["theoretical_density"] = rhoTheor
-
-	// Б. Индекс площади поверхности (SSA Index)
-	// Эвристика: вклад фракции обратно пропорционален размеру частиц.
-	// Используем % ОСТАТКА на сите. Чем больше остатка на мелких ситах, тем выше SSA.
-	ssaIndex := 0.0
-	for _, s := range sieves {
-		if s.sizeMm > 0 {
-			// Весовой коэффициент: чем мельче сито, тем больше вклад в площадь
-			// sqrt используется для смягчения влияния очень мелких частиц
-			ssaIndex += s.val / math.Sqrt(s.sizeMm)
-		}
-	}
-	record.Features["ssa_index"] = ssaIndex
-
-	// В. Модуль крупности (Fineness Modulus approximation)
-	// Взвешенная сумма размеров сит
-	fmSum := 0.0
-	totalSieveVal := 0.0
-	for _, s := range sieves {
-		fmSum += s.val * s.sizeMm
-		totalSieveVal += s.val
-	}
-	fm := 0.0
-	if totalSieveVal > 1e-10 {
-		fm = fmSum / totalSieveVal
-	}
-	record.Features["fineness_modulus"] = fm
-
-	// Г. Толщина битумной пленки (Bitumen Film Thickness proxy)
-	// Отношение объема битума к площади поверхности минерального скелета
-	// Чем тоньше пленка, тем хуже водостойкость, но может быть лучше сопротивление сдвигу (до предела)
-	bitumenVolume := vBit
-	mineralSurfaceAreaProxy := ssaIndex // Используем наш индекс как прокси площади
-
-	bft := 0.0
-	if mineralSurfaceAreaProxy > 1e-10 {
-		bft = bitumenVolume / mineralSurfaceAreaProxy
-	}
-	record.Features["bitumen_film_thickness"] = bft
 
 	// Целевые переменные
 	for _, res := range sample.TestResults {
@@ -352,10 +264,7 @@ func (s *NormalizationService) flattenSample(
 	return record, nil
 }
 
-// computeNormParams вычисляет параметры Z-score нормализации
-func (s *NormalizationService) computeNormParams(
-	data []FlatRecord,
-) (featureParams, targetParams map[string]NormParams) {
+func (s *NormalizationService) computeNormParams(data []FlatRecord) (featureParams, targetParams map[string]NormParams) {
 	featureParams = make(map[string]NormParams)
 	targetParams = make(map[string]NormParams)
 
@@ -371,37 +280,18 @@ func (s *NormalizationService) computeNormParams(
 	}
 
 	for fname := range featureNames {
-		values := extractValues(data, func(r FlatRecord) (float64, bool) {
-			v, ok := r.Features[fname]
-			return v, ok
-		})
+		values := extractValues(data, func(r FlatRecord) (float64, bool) { v, ok := r.Features[fname]; return v, ok })
 		mean, std := calcZScoreParams(values)
-		featureParams[fname] = NormParams{
-			FeatureName: fname,
-			Mean:        mean,
-			Std:         std,
-			Method:      "zscore",
-		}
+		featureParams[fname] = NormParams{FeatureName: fname, Mean: mean, Std: std, Method: "zscore"}
 	}
 
 	for tname := range targetNames {
-		values := extractValues(data, func(r FlatRecord) (float64, bool) {
-			v, ok := r.Targets[tname]
-			return v, ok
-		})
+		values := extractValues(data, func(r FlatRecord) (float64, bool) { v, ok := r.Targets[tname]; return v, ok })
 		mean, std := calcZScoreParams(values)
-		targetParams[tname] = NormParams{
-			FeatureName: tname,
-			Mean:        mean,
-			Std:         std,
-			Method:      "zscore",
-		}
+		targetParams[tname] = NormParams{FeatureName: tname, Mean: mean, Std: std, Method: "zscore"}
 	}
-
 	return featureParams, targetParams
 }
-
-// ============ Вспомогательные функции ============
 
 func extractValues(data []FlatRecord, getter func(FlatRecord) (float64, bool)) []float64 {
 	values := make([]float64, 0, len(data))
@@ -418,24 +308,20 @@ func calcZScoreParams(values []float64) (mean, std float64) {
 	if n == 0 {
 		return 0, 1
 	}
-
 	sum := 0.0
 	for _, v := range values {
 		sum += v
 	}
 	mean = sum / float64(n)
-
 	if n < 2 {
 		return mean, 1
 	}
-
 	variance := 0.0
 	for _, v := range values {
 		d := v - mean
 		variance += d * d
 	}
 	std = math.Sqrt(variance / float64(n-1))
-
 	if std < 1e-10 {
 		std = 1.0
 	}

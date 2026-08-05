@@ -11,8 +11,8 @@ from typing import Tuple, List, Optional
 DEFAULT_TARGETS = [
     'max_density',
     'bulk_density',
-    'water_resistance',
-    'rut_depth_mm'
+    'rut_depth_mm',
+    'water_resistance'
 ]
 
 EXCLUDED_COLS = ['sample_id', 'id'] + DEFAULT_TARGETS
@@ -20,8 +20,8 @@ EXCLUDED_COLS = ['sample_id', 'id'] + DEFAULT_TARGETS
 TARGET_UNITS = {
     'max_density': 'g/cm³',
     'bulk_density': 'g/cm³',
-    'water_resistance': 'coef',
-    'rut_depth_mm': 'mm'
+    'rut_depth_mm': 'mm',
+    'water_resistance': 'coef'
 }
 
 def load_training_data_raw(
