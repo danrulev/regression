@@ -25,27 +25,6 @@ from utils.validation import evaluate_model_cv, print_validation_report
 from utils.model_export import export_tree_model_for_go
 
 
-def _extract_tree_node(tree, node_id: int, feature_names: list) -> dict:
-    """Рекурсивно извлекает структуру узла дерева решений."""
-    if tree.children_left[node_id] == -1:
-        # Листовой узел
-        return {
-            "type": "leaf",
-            "value": float(tree.value[node_id][0][0])
-        }
-    
-    feature_idx = tree.feature[node_id]
-    fname = feature_names[feature_idx] if feature_idx >= 0 and feature_idx < len(feature_names) else f"feature_{feature_idx}"
-    
-    return {
-        "type": "split",
-        "feature": fname,
-        "threshold": float(tree.threshold[node_id]),
-        "left": _extract_tree_node(tree, tree.children_left[node_id], feature_names),
-        "right": _extract_tree_node(tree, tree.children_right[node_id], feature_names)
-    }
-
-
 def main():
     parser = argparse.ArgumentParser(description='Train Decision Tree model')
     parser.add_argument('--input', type=str, default=str(PROJECT_ROOT / 'export' / 'training_data.csv'))
@@ -77,14 +56,15 @@ def main():
         print(f"❌ Error: {e}")
         return 1
     
-    # 2. Нормализация (для дерева не обязательна, но делаем для консистентности с Go)
+    # 2. Нормализация (векторизованная версия)
     print("\n📊 Computing normalization parameters...")
     norm_params = {}
-    X_norm_data = np.zeros_like(X_raw.values, dtype=float)
+    X_norm_data = np.empty_like(X_raw.values, dtype=float)
     
     for i, fname in enumerate(feature_order):
         col = X_raw[fname].values
-        valid_vals = col[~np.isnan(col)]
+        valid_mask = ~np.isnan(col)
+        valid_vals = col[valid_mask]
         
         if len(valid_vals) == 0:
             mean_val, std_val = 0.0, 1.0
@@ -97,14 +77,7 @@ def main():
                 std_val = 1.0
         
         norm_params[fname] = {"mean": mean_val, "std": std_val, "method": "zscore"}
-        
-        for j, val in enumerate(col):
-            if np.isnan(val):
-                X_norm_data[j, i] = 0.0
-            elif std_val > 1e-10:
-                X_norm_data[j, i] = (val - mean_val) / std_val
-            else:
-                X_norm_data[j, i] = val
+        X_norm_data[:, i] = np.where(valid_mask, (col - mean_val) / std_val if std_val > 1e-10 else col, 0.0)
     
     X_norm = pd.DataFrame(X_norm_data, columns=feature_order)
     print("   ✓ Normalization complete")

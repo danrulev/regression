@@ -195,7 +195,7 @@ func (r *Repository) GetFullSample(ctx context.Context, sampleID int64) (*models
 
 // GetFullSamples экспортирует все валидные образцы для обучения (плоская структура)
 func (r *Repository) GetFullSamples(ctx context.Context) ([]models.ExportFullSample, error) {
-	// Получаем список ID валидных образцов
+	// Получаем список ID валидных образцов одним запросом
 	queryIDs := `SELECT id FROM samples WHERE is_valid_for_training = 1 ORDER BY id`
 	var ids []int64
 	err := r.db.SelectContext(ctx, &ids, queryIDs)
@@ -207,17 +207,84 @@ func (r *Repository) GetFullSamples(ctx context.Context) ([]models.ExportFullSam
 		return []models.ExportFullSample{}, nil
 	}
 
+	// Используем batch-запросы вместо цикла для эффективности
 	result := make([]models.ExportFullSample, 0, len(ids))
-	for _, id := range ids {
-		sample, err := r.GetFullSample(ctx, id)
+	
+	// Загружаем все данные одним комплексным запросом
+	query := `
+		SELECT 
+			s.id as sample_id, s.name, s.is_valid_for_training, s.created_at, s.updated_at,
+			rc.id as rc_id, rc.ingredient_id, i.category_id, rc.density, rc.mass_kg,
+			g.id as g_id, g.sieve_0071, g.sieve_0315, g.sieve_0630, g.sieve_2500, g.sieve_5000, g.sieve_10000,
+			tr.id as tr_id, tr.target_property_id, tr.property_value, tr.created_at as tr_created_at,
+			iac.id as iac_id, iac.activity_coef
+		FROM samples s
+		LEFT JOIN recipe_composition rc ON s.id = rc.sample_id
+		LEFT JOIN ingredients i ON rc.ingredient_id = i.id
+		LEFT JOIN granulometric g ON s.id = g.sample_id
+		LEFT JOIN test_results tr ON s.id = tr.sample_id
+		LEFT JOIN ingredient_activity_coefficients iac ON rc.ingredient_id = iac.ingredient_id
+		WHERE s.is_valid_for_training = 1
+		ORDER BY s.id, rc.id, tr.id
+	`
+	
+	rows, err := r.db.QueryContext(ctx, query)
+	if err != nil {
+		return nil, fmt.Errorf("query samples: %w", err)
+	}
+	defer rows.Close()
+	
+	sampleMap := make(map[int64]*models.ExportFullSample)
+	for rows.Next() {
+		var sampleID int64
+		var sample models.Sample
+		var rcID, gID sql.NullInt64
+		var rc models.RecipeComposition
+		var g models.Granulometric
+		var tr models.TestResult
+		var iac models.IngredientActivityCoefficient
+		
+		err := rows.Scan(
+			&sampleID, &sample.Name, &sample.IsValidForTraining, &sample.CreatedAt, &sample.UpdatedAt,
+			&rcID, &rc.IngredientID, &rc.CategoryID, &rc.Density, &rc.MassKg,
+			&gID, &g.Sieve0071, &g.Sieve0315, &g.Sieve0630, &g.Sieve2500, &g.Sieve5000, &g.Sieve10000,
+			&tr.ID, &tr.TargetPropertyID, &tr.PropertyValue, &tr.CreatedAt,
+			&iac.ID, &iac.ActivityCoef,
+		)
 		if err != nil {
-			// Логируем ошибку, но продолжаем обработку остальных
-			// В продакшене здесь лучше использовать logger
-			continue
+			return nil, fmt.Errorf("scan row: %w", err)
 		}
+		
+		if _, exists := sampleMap[sampleID]; !exists {
+			sample.ID = sampleID
+			sampleMap[sampleID] = &models.ExportFullSample{
+				Sample:        sample,
+				Recipe:        make([]models.RecipeComposition, 0),
+				Granulometric: g,
+				TestResults:   make([]models.TestResult, 0),
+				Coefficients:  make([]models.IngredientActivityCoefficient, 0),
+			}
+		}
+		
+		s := sampleMap[sampleID]
+		if rcID.Valid {
+			rc.SampleID = sampleID
+			s.Recipe = append(s.Recipe, rc)
+		}
+		if tr.ID > 0 {
+			tr.SampleID = sampleID
+			s.TestResults = append(s.TestResults, tr)
+		}
+		if iac.ID > 0 {
+			iac.IngredientID = rc.IngredientID
+			s.Coefficients = append(s.Coefficients, iac)
+		}
+	}
+	
+	for _, sample := range sampleMap {
 		result = append(result, *sample)
 	}
-
+	
 	return result, nil
 }
 

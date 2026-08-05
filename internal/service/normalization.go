@@ -192,80 +192,78 @@ func (s *NormalizationService) flattenSample(sample models.ExportFullSample) (*F
 	}
 
 	var bitumenMass, aggregateMass, fillerMass, modifierMass float64
+	var bitumenDensity, aggregateDensity *float64
+	modifierActivityWeighted := 0.0
 
-	for _, comp := range sample.Recipe {
-		ing, err := s.repo.GetIngredient(context.Background(), comp.IngredientID)
-		if err != nil {
-			continue
-		}
-
-		if comp.Density != nil {
-			switch ing.CategoryID {
-			case 2:
-				record.Features["bitumen_density"] = *comp.Density
-			case 1:
-				record.Features["aggregate_density"] = *comp.Density
-			}
-		}
-
-		switch ing.CategoryID {
-		case 1:
-			aggregateMass += comp.MassKg
-		case 2:
-			bitumenMass += comp.MassKg
-		case 3:
-			fillerMass += comp.MassKg
-		case 4:
-			modifierMass += comp.MassKg
+	// Коэффициенты активности модификаторов (предзагрузка)
+	coefMap := make(map[int64]float64)
+	for _, coef := range sample.Coefficients {
+		if coef.ActivityCoef > 0 {
+			coefMap[coef.IngredientID] = coef.ActivityCoef
 		}
 	}
 
+	// Агрегация по компонентам рецепта (один проход)
+	for _, comp := range sample.Recipe {
+		switch comp.CategoryID {
+		case 1: // aggregate
+			aggregateMass += comp.MassKg
+			if comp.Density != nil && *comp.Density > 0 {
+				aggregateDensity = comp.Density
+			}
+		case 2: // binder (bitumen)
+			bitumenMass += comp.MassKg
+			if comp.Density != nil && *comp.Density > 0 {
+				bitumenDensity = comp.Density
+			}
+		case 3: // filler
+			fillerMass += comp.MassKg
+		case 4: // modifier
+			modifierMass += comp.MassKg
+			if actCoef, ok := coefMap[comp.IngredientID]; ok {
+				modifierActivityWeighted += comp.MassKg * actCoef
+			}
+		}
+	}
+
+	totalMass := bitumenMass + aggregateMass + fillerMass + modifierMass
+
+	// Базовые массы
 	record.Features["bitumen_mass"] = bitumenMass
 	record.Features["aggregate_mass"] = aggregateMass
 	record.Features["filler_mass"] = fillerMass
 	record.Features["modifier_mass"] = modifierMass
-	record.Features["total_mass"] = bitumenMass + aggregateMass + fillerMass + modifierMass
+	record.Features["total_mass"] = totalMass
 
-	if record.Features["total_mass"] > 0 {
-		record.Features["bitumen_ratio"] = bitumenMass / record.Features["total_mass"]
-		record.Features["modifier_ratio"] = modifierMass / record.Features["total_mass"]
+	// Относительные доли (ЗАЩИТА от деления на ноль)
+	if totalMass > 1e-10 {
+		record.Features["bitumen_ratio"] = bitumenMass / totalMass
+		record.Features["modifier_ratio"] = modifierMass / totalMass
 	}
 
-	modifierActivity := 0.0
-	if modifierMass > 0 {
-		weightedSum := 0.0
-		for _, comp := range sample.Recipe {
-			if comp.MassKg == 0 {
-				continue
-			}
-			ing, err := s.repo.GetIngredient(context.Background(), comp.IngredientID)
-			if err != nil || ing.CategoryID != 4 {
-				continue
-			}
-			avgCoef := 1.0
-			count := 0
-			for _, coef := range sample.Coefficients {
-				if coef.IngredientID == comp.IngredientID {
-					avgCoef += coef.ActivityCoef
-					count++
-				}
-			}
-			if count > 0 {
-				avgCoef /= float64(count)
-			}
-			weightedSum += comp.MassKg * avgCoef
-		}
-		modifierActivity = weightedSum / modifierMass
+	// Активность модификатора
+	if modifierMass > 1e-10 {
+		record.Features["modifier_activity"] = modifierActivityWeighted / modifierMass
 	}
-	record.Features["modifier_activity"] = modifierActivity
 
-	record.Features["sieve_0071"] = sample.Granulometric.Sieve0071
-	record.Features["sieve_0315"] = sample.Granulometric.Sieve0315
-	record.Features["sieve_0630"] = sample.Granulometric.Sieve0630
-	record.Features["sieve_2500"] = sample.Granulometric.Sieve2500
-	record.Features["sieve_5000"] = sample.Granulometric.Sieve5000
-	record.Features["sieve_10000"] = sample.Granulometric.Sieve10000
+	// Плотности (если заданы)
+	if bitumenDensity != nil && *bitumenDensity > 0 {
+		record.Features["bitumen_density"] = *bitumenDensity
+	}
+	if aggregateDensity != nil && *aggregateDensity > 0 {
+		record.Features["aggregate_density"] = *aggregateDensity
+	}
 
+	// Гранулометрический состав
+	g := sample.Granulometric
+	record.Features["sieve_0071"] = g.Sieve0071
+	record.Features["sieve_0315"] = g.Sieve0315
+	record.Features["sieve_0630"] = g.Sieve0630
+	record.Features["sieve_2500"] = g.Sieve2500
+	record.Features["sieve_5000"] = g.Sieve5000
+	record.Features["sieve_10000"] = g.Sieve10000
+
+	// Таргеты
 	for _, res := range sample.TestResults {
 		switch res.TargetPropertyID {
 		case 1:
