@@ -25,8 +25,8 @@ def main():
     # 2. Подготовка данных
     run_command("go run main.go prepare")
     
-    # 3. Обучение модели на Python
-    run_command("python python/train_ridge.py")
+    # 3. Обучение модели дерева решений на Python
+    run_command("python python/train_tree.py")
     
     run_command("go build -o lab.exe .")
     
