@@ -26,7 +26,7 @@ def main():
     run_command("go run main.go prepare")
     
     # 3. Обучение модели на Python
-    run_command("python python/train_ridge.py")
+    run_command("python python/compare_models.py")
     
     run_command("go build -o lab.exe .")
     
