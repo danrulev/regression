@@ -22,16 +22,13 @@ import (
 )
 
 func getModeFromArgs() string {
-	// go run main.go predict
-	// os.Args[0] = путь к main.go
-	// os.Args[1] = "predict"
 	if len(os.Args) > 1 {
 		mode := os.Args[1]
 		if mode == "prepare" || mode == "predict" || mode == "seed" {
 			return mode
 		}
 	}
-	return "" // Пусть конфиг решает
+	return ""
 }
 
 func Run() {
@@ -46,7 +43,6 @@ func Run() {
 		cfg.App.Mode = cliMode
 	}
 
-	// Валидация режима
 	if cfg.App.Mode != "prepare" && cfg.App.Mode != "predict" && cfg.App.Mode != "seed" {
 		log.Fatalf("Invalid mode: %s. Use 'prepare' or 'predict'\nUsage: go run main.go [prepare|predict|seed]", cfg.App.Mode)
 		return
@@ -94,7 +90,6 @@ func runPrepareMode(
 ) {
 	svc := service.NewNormalizationService(repo)
 
-	// Создаём директорию экспорта
 	if err := os.MkdirAll(cfg.DB.ExportDir, 0755); err != nil {
 		log.Fatal("create export dir", zap.Error(err))
 	}
@@ -117,7 +112,6 @@ func runPrepareMode(
 	fmt.Println("\n📋 Next step: training")
 }
 
-// runPredictMode: загрузка модели и прогнозирование
 func runPredictMode(
 	ctx context.Context,
 	cfg *config.Config,
@@ -128,7 +122,6 @@ func runPredictMode(
 	if err != nil {
 		log.Fatal("get model data path failde", zap.Error(err))
 	}
-	// 1. Загружаем обученную модель
 	model, err := service.LoadPredictionModel(modelPath, repo)
 	if err != nil {
 		log.Fatal("load model failed", zap.Error(err))
@@ -166,7 +159,6 @@ func runPredictMode(
 	}
 }
 
-// getTargetUnit возвращает единицы измерения для таргета
 func getTargetUnit(target string) string {
 	switch target {
 	case "strength_mpa":

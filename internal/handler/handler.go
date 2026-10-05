@@ -36,7 +36,6 @@ func (h *Handler) Init() *gin.Engine {
 
 	router.Static("/static", "./static")
 
-	// Или редирект корня на HTML-файл:
 	router.GET("/", func(c *gin.Context) {
 		c.File("./static/predict.html")
 	})
@@ -65,7 +64,6 @@ func (h *Handler) predict(c *gin.Context) {
 		return
 	}
 
-	// 🔧 Оборачиваем результат в поле "predictions" для совместимости с фронтендом
 	c.JSON(http.StatusOK, gin.H{
 		"predictions": result,
 		"success":     true,

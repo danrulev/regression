@@ -59,25 +59,23 @@ def main():
     
     args = parser.parse_args()
     
-    print(f"🌳 Starting Decision Tree training")
-    print(f"📥 Data: {args.input}")
-    print(f"📤 Output: {args.output}")
+    print(f"Starting Decision Tree training")
+    print(f"Data: {args.input}")
+    print(f"Output: {args.output}")
     
     feature_order = args.features.split(',') if args.features else None
     target_order = args.targets.split(',') if args.targets else None
     
-    # 1. Загрузка данных
-    print("\n📦 Loading data...")
+    print("\nLoading data...")
     try:
         X_raw, y, feature_order, target_order = load_training_data_raw(
             args.input, feature_order, target_order
         )
-        print(f"   ✓ Loaded {len(X_raw)} samples")
+        print(f"Loaded {len(X_raw)} samples")
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"Error: {e}")
         return 1
     
-    # 2. Нормализация (для дерева не обязательна, но делаем для консистентности с Go)
     print("\n📊 Computing normalization parameters...")
     norm_params = {}
     X_norm_data = np.zeros_like(X_raw.values, dtype=float)
@@ -107,10 +105,9 @@ def main():
                 X_norm_data[j, i] = val
     
     X_norm = pd.DataFrame(X_norm_data, columns=feature_order)
-    print("   ✓ Normalization complete")
+    print("Normalization complete")
     
-    # 3. Обучение модели
-    print(f"\n🔧 Creating DecisionTree (max_depth={args.max_depth})...")
+    print(f"\nCreating DecisionTree (max_depth={args.max_depth})...")
     base_model = DecisionTreeRegressor(
         max_depth=args.max_depth,
         min_samples_split=args.min_samples_split,
@@ -119,15 +116,14 @@ def main():
     )
     model = MultiOutputRegressor(base_model)
     model.fit(X_norm, y)
-    print("   ✓ Training complete")
+    print("Training complete")
     
-    # 4. Валидация
     if not args.no_validate:
-        print("\n🔍 Running cross-validation...")
+        print("\nRunning cross-validation...")
         cv_results = evaluate_model_cv(model, X_norm, y, target_order, n_splits=5)
         print_validation_report(cv_results)
         
-        print("\n📏 CV Metrics:")
+        print("\nCV Metrics:")
         y_pred_cv = cross_val_predict(model, X_norm, y, cv=5)
         for i, target in enumerate(target_order):
             y_true = y.iloc[:, i].values

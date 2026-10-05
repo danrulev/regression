@@ -232,14 +232,12 @@
   <div class="container">
     <h1>🔬 Прогноз свойств асфальтобетона</h1>
 
-    <!-- Левая колонка: Форма ввода -->
     <div class="card">
-      <h2>📋 Параметры смеси</h2>
+      <h2>Параметры смеси</h2>
       
       <div id="errorBox" class="error"></div>
 
       <form id="predictForm">
-        <!-- Гранулометрия -->
         <div class="section-header">
           Гранулометрический состав (проход через сита), %
         </div>
@@ -270,7 +268,6 @@
           </div>
         </div>
 
-        <!-- Рецепт -->
         <div class="section-header">
           Состав смеси
           <span id="totalBadge" class="total-badge ok">Σ = 0%</span>
@@ -278,7 +275,6 @@
         <p class="hint" style="margin-bottom: 12px;">Введите содержание компонентов в % по массе. Сумма должна быть близка к 100%.</p>
         
         <div id="recipeContainer">
-          <!-- Динамические строки добавляются здесь -->
         </div>
         <button type="button" id="addIngredientBtn" class="btn btn-secondary">+ Добавить компонент</button>
 
@@ -286,9 +282,8 @@
       </form>
     </div>
 
-    <!-- Правая колонка: Результаты -->
     <div class="card">
-      <h2>📊 Результаты прогноза</h2>
+      <h2>Результаты прогноза</h2>
       
       <div id="loading" class="loading">
         <div class="spinner"></div>
@@ -327,11 +322,9 @@
   </div>
 
   <script>
-    // === Глобальные переменные ===
     let ingredients = [];
     let recipeCounter = 0;
 
-    // === DOM элементы ===
     const form = document.getElementById('predictForm');
     const recipeContainer = document.getElementById('recipeContainer');
     const addBtn = document.getElementById('addIngredientBtn');
@@ -342,15 +335,13 @@
     const emptyState = document.getElementById('emptyState');
     const totalBadge = document.getElementById('totalBadge');
 
-    // === Инициализация ===
     document.addEventListener('DOMContentLoaded', async () => {
       await loadIngredients();
-      addIngredientRow(); // Добавить первую строку по умолчанию
+      addIngredientRow();
       setupEventListeners();
       updateTotal();
     });
 
-    // === Загрузка ингредиентов с сервера ===
     async function loadIngredients() {
       try {
         const res = await fetch('/ingredients');
@@ -364,12 +355,10 @@
       }
     }
 
-    // === Обработчики событий ===
     function setupEventListeners() {
       addBtn.addEventListener('click', () => addIngredientRow());
       form.addEventListener('submit', handlePredict);
       
-      // Делегирование событий для динамических элементов
       recipeContainer.addEventListener('input', (e) => {
         if (e.target.classList.contains('input-pct') || e.target.classList.contains('input-density')) {
           updateTotal();
@@ -383,7 +372,6 @@
       });
     }
 
-    // === При выборе ингредиента автозаполняем плотность ===
     function onIngredientChange(selectEl) {
       const row = selectEl.closest('.recipe-item');
       const densityInput = row.querySelector('.input-density');
@@ -398,7 +386,6 @@
       updateTotal();
     }
 
-    // === Добавление строки рецепта ===
     function addIngredientRow(ingredientId = null, contentPct = '', density = '') {
       const rowId = `recipe_${recipeCounter++}`;
       
@@ -420,14 +407,12 @@
       
       recipeContainer.appendChild(row);
       
-      // Обработчик удаления
       row.querySelector('.remove-btn').addEventListener('click', () => {
         row.remove();
         updateTotal();
       });
     }
 
-    // === Подсчет общей суммы процентов ===
     function updateTotal() {
       const inputs = document.querySelectorAll('.input-pct');
       let total = 0;
@@ -443,7 +428,6 @@
       
       totalBadge.textContent = `Σ = ${total.toFixed(1)}%`;
       
-      // Визуальная индикация
       totalBadge.className = 'total-badge';
       if (count === 0) {
         totalBadge.classList.add('ok');
@@ -456,12 +440,10 @@
       }
     }
 
-    // === Обработка отправки формы ===
     async function handlePredict(e) {
       e.preventDefault();
       hideError();
       
-      // Проверка суммы процентов
       const pctInputs = document.querySelectorAll('.input-pct');
       let totalPct = 0;
       pctInputs.forEach(inp => {
@@ -474,7 +456,6 @@
         return;
       }
       
-      // Гранулометрия
       const granulometric = {
         sieve_0071: parseFloat(document.getElementById('sieve_0071').value),
         sieve_0315: parseFloat(document.getElementById('sieve_0315').value),
@@ -511,13 +492,11 @@
         return;
       }
       
-      // Подготовка запроса
       const payload = {
         recipe,
         granulometric
       };
       
-      // UI: показ загрузки
       setLoading(true);
       
       try {
@@ -546,7 +525,6 @@
       }
     }
 
-    // === Отображение результатов ===
     function displayResults(predictions) {
       document.getElementById('strengthValue').textContent = 
         predictions.strength_mpa?.toFixed(2) || '—';
@@ -559,7 +537,6 @@
       results.style.display = 'grid';
     }
 
-    // === Управление состоянием UI ===
     function setLoading(isLoading) {
       predictBtn.disabled = isLoading;
       addBtn.disabled = isLoading;
@@ -581,7 +558,6 @@
       errorBox.classList.remove('show');
     }
 
-    // === Утилита: экранирование HTML ===
     function escapeHtml(str) {
       const div = document.createElement('div');
       div.textContent = str;

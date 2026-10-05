@@ -211,10 +211,8 @@ func (s *NormalizationService) flattenSample(
 		record.Features["bitumen_filler_ratio"] = bitumenContent / fillerContent
 	}
 
-	// 3. НЕЛИНЕЙНОСТЬ (Парабола битума)
 	record.Features["bitumen_content_sq"] = bitumenContent * bitumenContent
 
-	// 4. СЫРЫЕ СИТА (Оставляем как есть, не пытаемся дробить на фракции, чтобы не внести ошибки формата)
 	record.Features["sieve_31500"] = sample.Granulometric.Sieve31500
 	record.Features["sieve_22400"] = sample.Granulometric.Sieve22400
 	record.Features["sieve_16000"] = sample.Granulometric.Sieve16000
@@ -226,7 +224,6 @@ func (s *NormalizationService) flattenSample(
 	record.Features["sieve_0125"] = sample.Granulometric.Sieve0125
 	record.Features["sieve_0063"] = sample.Granulometric.Sieve0063
 
-	// 5. ТЕОРЕТИЧЕСКАЯ ПЛОТНОСТЬ (Rule of Mixtures)
 	vAgg := 0.0
 	if aggregateDensity > 1e-10 {
 		vAgg = aggregateContent / aggregateDensity
@@ -247,7 +244,6 @@ func (s *NormalizationService) flattenSample(
 	}
 	record.Features["theoretical_density"] = rhoTheor
 
-	// Целевые переменные
 	for _, res := range sample.TestResults {
 		switch res.TargetPropertyID {
 		case 1:

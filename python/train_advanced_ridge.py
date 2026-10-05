@@ -27,10 +27,10 @@ from utils.data_loader import load_training_data_raw, TARGET_UNITS
 
 
 def get_quality_label(r2: float) -> str:
-    if r2 > 0.85: return "✅ Отлично"
-    elif r2 > 0.70: return "✅ Хорошо"
-    elif r2 > 0.50: return "⚠️ Удовл."
-    else: return "❌ Низкое"
+    if r2 > 0.85: return "Отлично"
+    elif r2 > 0.70: return "Хорошо"
+    elif r2 > 0.50: return "Удовл."
+    else: return "Низкое"
 
 
 def remove_outliers(X: pd.DataFrame, y: pd.DataFrame, targets: list) -> tuple:
@@ -60,7 +60,7 @@ def main():
     parser.add_argument('--robust', action='store_true', help='Use RobustScaler instead of StandardScaler')
     args = parser.parse_args()
     
-    print("🚀 Starting Advanced Ridge training")
+    print("Starting Advanced Ridge training")
     
     X_raw, y, feature_order, target_order = load_training_data_raw(args.input)
     
@@ -74,7 +74,7 @@ def main():
     # 1. УДАЛЕНИЕ ВЫБРОСОВ (опционально)
     # =========================================================================
     if args.remove_outliers:
-        print("\n🧹 Removing outliers...")
+        print("\nRemoving outliers...")
         X_clean, y_clean = remove_outliers(X_raw, y, target_order)
         print(f"   Removed {len(X_raw) - len(X_clean)} samples with outliers")
         print(f"   Remaining: {len(X_clean)} samples")
@@ -84,7 +84,7 @@ def main():
     # 2. FEATURE SELECTION на основе корреляции
     # =========================================================================
     if args.correlation_threshold > 0:
-        print(f"\n🔍 Feature selection (|correlation| >= {args.correlation_threshold})...")
+        print(f"\nFeature selection (|correlation| >= {args.correlation_threshold})...")
         selected_features = []
         
         for feat in feature_order:
@@ -110,7 +110,7 @@ def main():
     # 3. ОБУЧЕНИЕ ОТДЕЛЬНОЙ МОДЕЛИ ДЛЯ КАЖДОГО ТАРГЕТА
     # =========================================================================
     print("\n" + "=" * 80)
-    print("🎯 ОБУЧЕНИЕ ИНДИВИДУАЛЬНЫХ МОДЕЛЕЙ ДЛЯ КАЖДОГО ТАРГЕТА")
+    print("ОБУЧЕНИЕ ИНДИВИДУАЛЬНЫХ МОДЕЛЕЙ ДЛЯ КАЖДОГО ТАРГЕТА")
     print("=" * 80)
     
     scaler_class = RobustScaler if args.robust else StandardScaler
@@ -122,7 +122,7 @@ def main():
     
     for target in target_order:
         print(f"\n{'─' * 80}")
-        print(f"📊 Target: {target}")
+        print(f"Target: {target}")
         print(f"{'─' * 80}")
         
         y_target = y[target].values
@@ -140,7 +140,7 @@ def main():
         grid_search.fit(X_raw, y_target)
         
         best_alpha = grid_search.best_params_['model__alpha']
-        print(f"   ✅ Best Alpha: {best_alpha}")
+        print(f"Best Alpha: {best_alpha}")
         
         # Финальная модель с лучшим alpha
         pipeline.set_params(model__alpha=best_alpha)
@@ -196,7 +196,7 @@ def main():
             reverse=True
         )
         
-        print(f"\n   📈 Top-5 важных признаков (по |коэффициенту|):")
+        print(f"\nTop-5 важных признаков (по |коэффициенту|):")
         for feat, c in coef_importance[:5]:
             coefficients[target]['features'][feat] = float(c)
             print(f"      {feat:30s} : {c:+.6f}")
@@ -205,7 +205,7 @@ def main():
     # 4. СВОДНАЯ ТАБЛИЦА
     # =========================================================================
     print("\n" + "=" * 80)
-    print("📊 СВОДНАЯ ТАБЛИЦА РЕЗУЛЬТАТОВ")
+    print("СВОДНАЯ ТАБЛИЦА РЕЗУЛЬТАТОВ")
     print("=" * 80)
     print(f"{'Target':<35s} {'R²':>8s} {'MAE':>10s} {'RMSE':>10s} {'Alpha':>10s}")
     print("─" * 80)
@@ -217,7 +217,7 @@ def main():
     # =========================================================================
     # 5. ЭКСПОРТ
     # =========================================================================
-    print(f"\n💾 Exporting model to {args.output}...")
+    print(f"\nExporting model to {args.output}...")
     
     import json
     model_data = {
@@ -237,8 +237,8 @@ def main():
     with open(args.output, 'w', encoding='utf-8') as f:
         json.dump(model_data, f, indent=2, ensure_ascii=False)
     
-    print(f"   ✅ Saved individual models to {args.output}")
-    print("\n✅ TRAINING COMPLETE")
+    print(f"Saved individual models to {args.output}")
+    print("\nTRAINING COMPLETE")
 
 
 if __name__ == '__main__':

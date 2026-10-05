@@ -29,7 +29,7 @@ from train_pls import calculate_vip
 # =============================================================================
 rcParams.update({
     'font.family': 'serif',
-    'font.serif': ['Times New Roman', 'DejaVu Serif'],
+    'font.serif': ['Arial', 'DejaVu Serif'],
     'font.size': 12,
     'axes.labelsize': 14,
     'axes.titlesize': 14,

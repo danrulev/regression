@@ -11,7 +11,6 @@ import (
 	"time"
 )
 
-// Seed наполняет базу данными из JSON-файлов
 func Seed(ctx context.Context, dataDir string, repo *repository.Repository) error {
 	if err := seedFullSamples(ctx, dataDir, repo); err != nil {
 		return fmt.Errorf("seed samples: %w", err)
@@ -22,7 +21,7 @@ func Seed(ctx context.Context, dataDir string, repo *repository.Repository) erro
 }
 
 func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repository) error {
-	file := filepath.Join(dataDir, "full_samples.json") // исправлено: множественное число
+	file := filepath.Join(dataDir, "full_samples.json")
 	data, err := os.ReadFile(file)
 	if err != nil {
 		return fmt.Errorf("read file: %w", err)
@@ -37,8 +36,6 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 	inserted := 0
 
 	for _, seed := range seeds {
-		// 1. Формируем состав рецепта
-
 		composition := make([]models.RecipeComposition, 0, len(seed.Recipe))
 		for _, comp := range seed.Recipe {
 			catID, err := repo.GetCategoryIDByName(ctx, comp.CategoryName)
@@ -61,7 +58,6 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 			})
 		}
 
-		// 2. Формируем результаты испытаний
 		results := make([]models.TestResult, 0, len(seed.TestResults))
 		for _, res := range seed.TestResults {
 			prop, err := repo.GetTargetPropertyByName(ctx, res.TargetProperty)
@@ -72,11 +68,9 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 				TargetPropertyID: prop.ID,
 				PropertyValue:    res.PropertyValue,
 				CreatedAt:        now,
-				// SampleID проставится в репозитории
 			})
 		}
 
-		// 3. Собираем запрос
 		req := models.CreateFullSample{
 			Sample: models.Sample{
 				Name:               seed.Sample.Name,
@@ -100,7 +94,6 @@ func seedFullSamples(ctx context.Context, dataDir string, repo *repository.Repos
 	return nil
 }
 
-// toModel вспомогательный метод конвертации
 func (g GranulometricSeed) toModel() models.Granulometric {
 	siev := 100.0
 	if g.Sieve31500 == nil {
@@ -146,8 +139,6 @@ func (g GranulometricSeed) toModel() models.Granulometric {
 		Sieve0063:  *g.Sieve0063,
 	}
 }
-
-// ============ Seed-структуры ============
 
 type SampleSeed struct {
 	Name               string `json:"name"`

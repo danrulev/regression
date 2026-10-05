@@ -2,6 +2,7 @@
 """
 plot_feature_importance.py — ТОЧНАЯ РЕПЛИКА параметров из train_pls.py --remove-outliers.
 StandardScaler + захардкоженные числа компонент = идентичные VIP.
+Версия для статьи — увеличенные шрифты + отдельные графики для каждого таргета.
 """
 import sys
 from pathlib import Path
@@ -11,7 +12,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib import rcParams
 from sklearn.cross_decomposition import PLSRegression
-from sklearn.preprocessing import StandardScaler  # ← StandardScaler, НЕ RobustScaler!
+from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 from sklearn.impute import SimpleImputer
 
@@ -23,17 +24,17 @@ from utils.data_loader import load_training_data_raw, TARGET_UNITS
 from train_pls import calculate_vip
 
 # =============================================================================
-# СТИЛЬ
+# СТИЛЬ — УВЕЛИЧЕННЫЕ ШРИФТЫ ДЛЯ СТАТЬИ
 # =============================================================================
 rcParams.update({
     'font.family': 'serif',
-    'font.serif': ['Times New Roman', 'DejaVu Serif'],
-    'font.size': 11,
-    'axes.labelsize': 12,
-    'axes.titlesize': 13,
-    'xtick.labelsize': 10,
-    'ytick.labelsize': 10,
-    'legend.fontsize': 9,
+    'font.serif': ['Arial', 'DejaVu Serif'],
+    'font.size': 12,
+    'axes.labelsize': 16,
+    'axes.titlesize': 18,
+    'xtick.labelsize': 16,
+    'ytick.labelsize': 16,
+    'legend.fontsize': 16,
     'figure.dpi': 150,
     'savefig.dpi': 300,
     'savefig.bbox': 'tight',
@@ -100,10 +101,6 @@ def main():
         feature_order = sorted(feature_order)
         X_raw = X_raw[feature_order]
 
-    # =========================================================================
-    # КЛЮЧЕВОЕ: Захардкоженные числа компонент из train_pls.py --remove-outliers
-    # БЕЗ GridSearchCV — точно как в статье!
-    # =========================================================================
     FIXED_COMPONENTS = {
         'max_density': 4,
         'bulk_density': 3,
@@ -126,10 +123,9 @@ def main():
         n_comp = FIXED_COMPONENTS[target]
         print(f"   Компонент: {n_comp} (захардкожено из статьи)")
 
-        # StandardScaler — как в train_pls.py --remove-outliers (БЕЗ --robust)
         pipeline = Pipeline([
             ('imputer', SimpleImputer(strategy='median')),
-            ('scaler', StandardScaler()),  # ← StandardScaler!
+            ('scaler', StandardScaler()),
             ('pls', PLSRegression(scale=False, n_components=n_comp))
         ])
         pipeline.fit(X_train, y_target)
@@ -150,9 +146,6 @@ def main():
         for feat, vip in vip_sorted[:5]:
             print(f"      {FEATURE_RU.get(feat, feat):<25s} {vip:.3f}")
 
-    # =========================================================================
-    # Отбор признаков VIP > 0.8
-    # =========================================================================
     vip_mean = np.mean([list(vip_matrix[t].values()) for t in target_order], axis=0)
     selected_mask = vip_mean > 0.8
     selected_features = [f for f, m in zip(feature_order, selected_mask) if m]
@@ -162,7 +155,7 @@ def main():
     print(f"   Исключено: {[FEATURE_RU.get(f, f) for f in excluded_features]}")
 
     # =========================================================================
-    # РИСУНОК A: ТЕПЛОВАЯ КАРТА VIP
+    # РИСУНОК A: ТЕПЛОВАЯ КАРТА VIP (общая для всех таргетов)
     # =========================================================================
     print("\n📈 Рис. A: Тепловая карта VIP...")
 
@@ -172,20 +165,20 @@ def main():
 
     vip_data = np.array([[vip_matrix[t][f] for t in target_order] for f in sorted_features])
 
-    fig, ax = plt.subplots(figsize=(8, 10))
+    fig, ax = plt.subplots(figsize=(10, 12))
     im = ax.imshow(vip_data, cmap='YlOrRd', aspect='auto', vmin=0.5, vmax=2.0)
 
     ax.set_xticks(range(len(target_order)))
-    ax.set_xticklabels([TARGET_RU[t] for t in target_order], fontsize=11)
+    ax.set_xticklabels([TARGET_RU[t] for t in target_order], fontsize=14)
     ax.set_yticks(range(len(sorted_features)))
-    ax.set_yticklabels([FEATURE_RU.get(f, f) for f in sorted_features], fontsize=10)
+    ax.set_yticklabels([FEATURE_RU.get(f, f) for f in sorted_features], fontsize=16)
 
     for i in range(len(sorted_features)):
         for j in range(len(target_order)):
             val = vip_data[i, j]
             color = 'white' if val > 1.4 else 'black'
             ax.text(j, i, f'{val:.2f}', ha='center', va='center',
-                    fontsize=9, color=color,
+                    fontsize=12, color=color,
                     fontweight='bold' if val > 1.0 else 'normal')
 
     ax.set_xticks(np.arange(-.5, len(target_order), 1), minor=True)
@@ -199,13 +192,13 @@ def main():
         mpatches.Patch(facecolor='#BD0026', edgecolor='gray', label='VIP ≥ 1.0 (значим)'),
     ]
     ax.legend(handles=legend_elements, loc='upper center', bbox_to_anchor=(0.5, -0.08),
-              ncol=3, fontsize=9, framealpha=0.9)
+              ncol=3, fontsize=12, framealpha=0.9)
 
     ax.set_title('VIP-скоринг: значимость признаков для целевых переменных',
-                 fontsize=13, fontweight='bold', pad=15)
+                 fontsize=16, fontweight='bold', pad=15)
 
     cbar = plt.colorbar(im, ax=ax, shrink=0.6, pad=0.02)
-    cbar.set_label('VIP', fontsize=11)
+    cbar.set_label('VIP', fontsize=14)
 
     plt.tight_layout()
     fig.savefig(output_dir / 'fig_vip_heatmap.png', dpi=300, bbox_inches='tight')
@@ -213,16 +206,16 @@ def main():
     print(f"   ✅ fig_vip_heatmap.png")
 
     # =========================================================================
-    # РИСУНОК B: СТОЛБЧАТЫЕ ДИАГРАММЫ VIP
+    # РИСУНОК B: ОТДЕЛЬНЫЕ СТОЛБЧАТЫЕ ДИАГРАММЫ VIP ДЛЯ КАЖДОГО ТАРГЕТА
     # =========================================================================
-    print("\n📈 Рис. B: Столбчатые диаграммы VIP...")
+    print("\n📈 Рис. B: Столбчатые диаграммы VIP (отдельные для каждого таргета)...")
 
-    fig, axes = plt.subplots(2, 2, figsize=(14, 12))
-    axes_flat = axes.flatten()
     subplot_labels = ['а)', 'б)', 'в)', 'г)']
 
     for idx, target in enumerate(target_order):
-        ax = axes_flat[idx]
+        print(f"   Генерация для {target}...")
+        
+        fig, ax = plt.subplots(figsize=(10, 8))
 
         feat_vip = [(f, vip_matrix[target][f]) for f in selected_features]
         feat_vip.sort(key=lambda x: x[1])
@@ -237,28 +230,29 @@ def main():
                        edgecolor='white', linewidth=0.5)
 
         ax.set_yticks(range(len(features_sorted)))
-        ax.set_yticklabels([FEATURE_RU.get(f, f) for f in features_sorted], fontsize=9)
-        ax.set_xlabel('VIP', fontsize=11)
+        ax.set_yticklabels([FEATURE_RU.get(f, f) for f in features_sorted], fontsize=18)
+        ax.set_xlabel('VIP', fontsize=15)
         ax.set_title(f'{subplot_labels[idx]}',
-                     fontsize=12, fontweight='bold')
+                     fontsize=17, fontweight='bold')
 
-        ax.axvline(x=1.0, color='black', linestyle='--', linewidth=1, alpha=0.7,
+        ax.axvline(x=1.0, color='black', linestyle='--', linewidth=1.5, alpha=0.7,
                    label='VIP = 1.0')
-        ax.axvline(x=0.8, color='gray', linestyle=':', linewidth=1, alpha=0.5,
+        ax.axvline(x=0.8, color='gray', linestyle=':', linewidth=1.5, alpha=0.5,
                    label='VIP = 0.8')
 
         for i, (bar, v) in enumerate(zip(bars, vips_sorted)):
-            ax.text(v + 0.02, i, f'{v:.2f}', va='center', fontsize=8)
+            ax.text(v + 0.02, i, f'{v:.2f}', va='center', fontsize=12)
 
         ax.set_xlim(0, max(vips_sorted) * 1.15)
         ax.tick_params(direction='in', top=True, right=True)
         ax.grid(True, axis='x', alpha=0.3)
-        ax.legend(loc='lower right', fontsize=8)
+        ax.legend(loc='lower right', fontsize=12)
 
-    plt.tight_layout()
-    fig.savefig(output_dir / 'fig_vip_bars.png', dpi=300, bbox_inches='tight')
-    plt.close(fig)
-    print(f"   ✅ fig_vip_bars.png")
+        plt.tight_layout()
+        filename = f'fig_vip_bars_{target}.png'
+        fig.savefig(output_dir / filename, dpi=300, bbox_inches='tight')
+        plt.close(fig)
+        print(f"   ✅ {filename}")
 
     # =========================================================================
     # РИСУНОК C: ТЕПЛОВАЯ КАРТА КОЭФФИЦИЕНТОВ
@@ -274,20 +268,20 @@ def main():
         if std > 1e-10:
             coef_norm[:, j] = col / std
 
-    fig, ax = plt.subplots(figsize=(8, 10))
+    fig, ax = plt.subplots(figsize=(10, 12))
     im = ax.imshow(coef_norm, cmap='RdBu_r', aspect='auto', vmin=-2.5, vmax=2.5)
 
     ax.set_xticks(range(len(target_order)))
-    ax.set_xticklabels([TARGET_RU[t] for t in target_order], fontsize=11)
+    ax.set_xticklabels([TARGET_RU[t] for t in target_order], fontsize=18)
     ax.set_yticks(range(len(sorted_features)))
-    ax.set_yticklabels([FEATURE_RU.get(f, f) for f in sorted_features], fontsize=10)
+    ax.set_yticklabels([FEATURE_RU.get(f, f) for f in sorted_features], fontsize=18)
 
     for i in range(len(sorted_features)):
         for j in range(len(target_order)):
             val = coef_data[i, j]
             color = 'white' if abs(coef_norm[i, j]) > 1.5 else 'black'
             ax.text(j, i, f'{val:.4f}', ha='center', va='center',
-                    fontsize=7, color=color)
+                    fontsize=14, color=color)
 
     ax.set_xticks(np.arange(-.5, len(target_order), 1), minor=True)
     ax.set_yticks(np.arange(-.5, len(sorted_features), 1), minor=True)
@@ -295,7 +289,7 @@ def main():
     ax.tick_params(which='minor', size=0)
 
     cbar = plt.colorbar(im, ax=ax, shrink=0.6, pad=0.02)
-    cbar.set_label('Нормализованный β', fontsize=11)
+    cbar.set_label('Нормализованный β', fontsize=16)
 
     plt.tight_layout()
     fig.savefig(output_dir / 'fig_coef_heatmap.png', dpi=300, bbox_inches='tight')
@@ -314,7 +308,7 @@ def main():
     comp1 = loadings[:, 0]
     comp2 = loadings[:, 1]
 
-    fig, ax = plt.subplots(figsize=(9, 9))
+    fig, ax = plt.subplots(figsize=(11, 11))
 
     group_colors = {}
     for f in feature_order:
@@ -333,12 +327,12 @@ def main():
     for i, f in enumerate(feature_order):
         marker = 'o' if f in selected_features else 'x'
         alpha = 1.0 if f in selected_features else 0.4
-        size = 80 if f in selected_features else 40
+        size = 100 if f in selected_features else 50
         ax.scatter(comp1[i], comp2[i], c=group_colors[f], marker=marker,
-                   s=size, alpha=alpha, edgecolors='black', linewidth=0.5, zorder=3)
+                   s=size, alpha=alpha, edgecolors='black', linewidth=0.7, zorder=3)
         ax.annotate(FEATURE_RU.get(f, f), (comp1[i], comp2[i]),
                     xytext=(comp1[i] + 0.01, comp2[i] + 0.01),
-                    fontsize=8, alpha=alpha)
+                    fontsize=11, alpha=alpha)
 
     ax.axhline(y=0, color='gray', linewidth=0.5, linestyle='-')
     ax.axvline(x=0, color='gray', linewidth=0.5, linestyle='-')
@@ -346,26 +340,26 @@ def main():
     theta = np.linspace(0, 2 * np.pi, 100)
     ax.plot(np.cos(theta), np.sin(theta), 'k--', linewidth=0.5, alpha=0.3)
 
-    ax.set_xlabel('Компонента 1', fontsize=12)
-    ax.set_ylabel('Компонента 2', fontsize=12)
+    ax.set_xlabel('Компонента 1', fontsize=16)
+    ax.set_ylabel('Компонента 2', fontsize=16)
     ax.set_title(f'Нагрузки признаков в пространстве латентных компонент\n'
                  f'(модель для «{TARGET_RU_SHORT[target_for_loading]}», '
                  f'{FIXED_COMPONENTS[target_for_loading]} компонент)',
-                 fontsize=13, fontweight='bold')
+                 fontsize=16, fontweight='bold')
 
     legend_elements = [
         plt.Line2D([0], [0], marker='o', color='w', markerfacecolor='#2171B5',
-                   markersize=10, label='Гранулометрия'),
+                   markersize=12, label='Гранулометрия'),
         plt.Line2D([0], [0], marker='o', color='w', markerfacecolor='#238B45',
-                   markersize=10, label='Содержание компонентов'),
+                   markersize=12, label='Содержание компонентов'),
         plt.Line2D([0], [0], marker='o', color='w', markerfacecolor='#D95F0E',
-                   markersize=10, label='Структурные отношения'),
+                   markersize=12, label='Структурные отношения'),
         plt.Line2D([0], [0], marker='o', color='w', markerfacecolor='#756BB1',
-                   markersize=10, label='Теоретическая плотность'),
+                   markersize=12, label='Теоретическая плотность'),
         plt.Line2D([0], [0], marker='x', color='gray', linestyle='None',
-                   markersize=8, label='Исключённые (VIP < 0.8)'),
+                   markersize=10, label='Исключённые (VIP < 0.8)'),
     ]
-    ax.legend(handles=legend_elements, loc='lower left', fontsize=9, framealpha=0.9)
+    ax.legend(handles=legend_elements, loc='lower left', fontsize=12, framealpha=0.9)
 
     ax.set_aspect('equal')
     ax.tick_params(direction='in', top=True, right=True)

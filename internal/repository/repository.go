@@ -43,7 +43,7 @@ func (r *Repository) CreateFullSample(ctx context.Context, sample models.CreateF
 	res, err := tx.ExecContext(ctx, querySample,
 		sample.Sample.Name,
 		sample.Sample.Type,
-		boolToInt(sample.Sample.IsValidForTraining), // Helper function needed or cast manually
+		boolToInt(sample.Sample.IsValidForTraining),
 		sample.Sample.CreatedAt,
 		sample.Sample.UpdatedAt,
 	)
@@ -117,7 +117,6 @@ func (r *Repository) CreateFullSample(ctx context.Context, sample models.CreateF
 	return nil
 }
 
-// Helper to convert bool to int for SQLite
 func boolToInt(b bool) int {
 	if b {
 		return 1
@@ -129,7 +128,6 @@ func (r *Repository) GetFullSample(ctx context.Context, sampleID int64) (*models
 	result := &models.ExportFullSample{}
 
 	// 1. Load Sample
-	// FIX: Added 'type' to SELECT list to match models.Sample struct
 	querySample := `SELECT id, name, type, is_valid_for_training, created_at, updated_at FROM samples WHERE id = ?`
 	err := r.db.GetContext(ctx, &result.Sample, querySample, sampleID)
 	if err != nil {
@@ -140,7 +138,6 @@ func (r *Repository) GetFullSample(ctx context.Context, sampleID int64) (*models
 	}
 
 	// 2. Load RecipeComposition with JOIN
-	// FIX: Selected i.name and i.category_id to populate fields in models.RecipeComposition
 	queryRecipe := `
 		SELECT 
 			rc.id, 
@@ -211,7 +208,6 @@ func (r *Repository) GetFullSamples(ctx context.Context) ([]models.ExportFullSam
 	return result, nil
 }
 
-// ... остальные методы (GetIngredients и т.д.) остаются без изменений, они выглядят корректно ...
 func (r *Repository) GetIngredients(ctx context.Context) ([]models.Ingredient, error) {
 	query := `SELECT id, name, density, category_id, created_at, updated_at FROM ingredients ORDER BY name`
 	var ingredients []models.Ingredient

@@ -12,11 +12,6 @@ import (
 	"strings"
 )
 
-// ============================================================================
-// 🔀 УНИВЕРСАЛЬНАЯ МОДЕЛЬ: поддержка Ridge и DecisionTree
-// ============================================================================
-
-// ModelType перечисление типов моделей
 type ModelType string
 
 const (
@@ -24,36 +19,30 @@ const (
 	ModelTypeDecisionTree ModelType = "DecisionTreeRegressor"
 )
 
-// TreeNode рекурсивная структура узла дерева решений
 type TreeNode struct {
-	Type      string    `json:"type"` // "split" | "leaf"
+	Type      string    `json:"type"`
 	Feature   string    `json:"feature,omitempty"`
 	Threshold float64   `json:"threshold,omitempty"`
 	Left      *TreeNode `json:"left,omitempty"`
 	Right     *TreeNode `json:"right,omitempty"`
-	Value     float64   `json:"value,omitempty"` // только для листов
+	Value     float64   `json:"value,omitempty"`
 }
 
-// NormParam параметры нормализации (общие для всех моделей)
 type NormParam struct {
 	Mean   float64 `json:"mean"`
 	Std    float64 `json:"std"`
 	Method string  `json:"method,omitempty"`
 }
 
-// PredictionModel универсальная структура загруженной модели
 type PredictionModel struct {
 	ModelType ModelType `json:"model_type"`
 
-	// 🔹 Для линейной регрессии (Ridge)
 	Intercept    map[string]float64            `json:"intercept,omitempty"`
 	Coefficients map[string]map[string]float64 `json:"coefficients,omitempty"`
 
-	// 🔹 Для дерева решений
 	Trees              map[string]*TreeNode          `json:"trees,omitempty"`
 	FeatureImportances map[string]map[string]float64 `json:"feature_importances,omitempty"`
 
-	// 🔹 Общие поля
 	FeatureOrder []string             `json:"feature_order"`
 	TargetOrder  []string             `json:"target_order"`
 	NormParams   map[string]NormParam `json:"norm_params"`
@@ -61,7 +50,6 @@ type PredictionModel struct {
 	repo *repository.Repository
 }
 
-// LoadPredictionModel загружает модель из JSON с автоопределением типа
 func LoadPredictionModel(filepath string, repo *repository.Repository) (*PredictionModel, error) {
 	data, err := os.ReadFile(filepath)
 	if err != nil {
@@ -73,7 +61,6 @@ func LoadPredictionModel(filepath string, repo *repository.Repository) (*Predict
 		return nil, fmt.Errorf("parse model JSON: %w", err)
 	}
 
-	// 🔧 Валидация обязательных полей
 	if len(model.NormParams) == 0 {
 		return nil, fmt.Errorf("norm_params not loaded from JSON")
 	}
@@ -81,7 +68,6 @@ func LoadPredictionModel(filepath string, repo *repository.Repository) (*Predict
 		return nil, fmt.Errorf("feature_order or target_order missing")
 	}
 
-	//  Автоопределение типа модели по наличию полей
 	if model.ModelType == "" {
 		if len(model.Coefficients) > 0 {
 			model.ModelType = ModelTypeRidge
@@ -92,7 +78,6 @@ func LoadPredictionModel(filepath string, repo *repository.Repository) (*Predict
 		}
 	}
 
-	// 🔧 Валидация структуры в зависимости от типа
 	switch model.ModelType {
 	case ModelTypeRidge:
 		if model.Intercept == nil || model.Coefficients == nil {
@@ -106,7 +91,6 @@ func LoadPredictionModel(filepath string, repo *repository.Repository) (*Predict
 		return nil, fmt.Errorf("unsupported model type: %s", model.ModelType)
 	}
 
-	// 🔧 Валидация: все признаки из FeatureOrder должны быть в NormParams
 	for _, fname := range model.FeatureOrder {
 		if _, ok := model.NormParams[fname]; !ok {
 			log.Printf("️  Warning: feature '%s' in FeatureOrder but not in NormParams", fname)
@@ -121,9 +105,7 @@ func LoadPredictionModel(filepath string, repo *repository.Repository) (*Predict
 	return &model, nil
 }
 
-// Predict универсальный метод прогноза — маршрутизирует по типу модели
 func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest, debug bool) (map[string]float64, error) {
-	// 0. Обогащение рецептуры (общее для всех моделей)
 	enrichedRecipe, err := enrichRecipe(ctx, m.repo, req.Recipe)
 	if err != nil {
 		return nil, fmt.Errorf("enrich recipe: %w", err)
@@ -138,7 +120,6 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 		Granulometric: req.Granulometric,
 	}
 
-	// 1. Извлечение признаков (общая функция)
 	features, err := extractFeatures(sample)
 	if err != nil {
 		return nil, fmt.Errorf("extract features: %w", err)
@@ -156,7 +137,6 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 		}
 	}
 
-	// 2. Нормализация (ОБЯЗАТЕЛЬНО — пороги дерева обучены на X_norm!)
 	normalized := make(map[string]float64, len(m.FeatureOrder))
 	for _, fname := range m.FeatureOrder {
 		value, exists := features[fname]
@@ -166,7 +146,6 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 
 		param, ok := m.NormParams[fname]
 		if !ok {
-			// Если параметра нормализации нет — используем как есть (логгируем предупреждение)
 			log.Printf("⚠️  Warning: no norm param for feature '%s', using raw value", fname)
 			normalized[fname] = value
 			continue
@@ -175,7 +154,6 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 		if param.Std > 1e-10 {
 			normalized[fname] = (value - param.Mean) / param.Std
 		} else {
-			// Если std ≈ 0, признак константный — используем сырое значение
 			normalized[fname] = value
 		}
 	}
@@ -187,7 +165,6 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 		}
 	}
 
-	// 3. Прогноз — выбор алгоритма по типу модели
 	var predictions map[string]float64
 	switch m.ModelType {
 	case ModelTypeRidge:
@@ -201,12 +178,11 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 		return nil, err
 	}
 
-	// 4. 🔧 Sanity check: проверка на физическую осмысленность
 	physicalBounds := map[string][2]float64{
-		"max_density":      {2.1, 2.9},  // г/см³
-		"bulk_density":     {2.0, 2.9},  // г/см³
-		"water_resistance": {0.5, 1.0},  // коэф.
-		"rut_depth_mm":     {0.0, 15.0}, // мм (немного расширил верхнюю границу для надежности)
+		"max_density":      {2.1, 2.9},
+		"bulk_density":     {2.0, 2.9},
+		"water_resistance": {0.5, 1.0},
+		"rut_depth_mm":     {0.0, 15.0},
 	}
 
 	for target, pred := range predictions {
@@ -221,7 +197,6 @@ func (m *PredictionModel) Predict(ctx context.Context, req models.PredictRequest
 	return predictions, nil
 }
 
-// predictLinear прогноз через линейную формулу: y = b₀ + Σ(w·xⱼ)
 func (m *PredictionModel) predictLinear(normalized map[string]float64, debug bool) (map[string]float64, error) {
 	predictions := make(map[string]float64, len(m.TargetOrder))
 
@@ -232,7 +207,6 @@ func (m *PredictionModel) predictLinear(normalized map[string]float64, debug boo
 		}
 		value := intercept
 
-		// 🔧 КРИТИЧНО: идём СТРОГО по FeatureOrder
 		for _, fname := range m.FeatureOrder {
 			fval, exists := normalized[fname]
 			if !exists {
@@ -267,7 +241,6 @@ func (m *PredictionModel) predictLinear(normalized map[string]float64, debug boo
 	return predictions, nil
 }
 
-// predictTree прогноз через рекурсивный обход дерева
 func (m *PredictionModel) predictTree(normalized map[string]float64, debug bool) (map[string]float64, error) {
 	predictions := make(map[string]float64, len(m.TargetOrder))
 
@@ -286,7 +259,6 @@ func (m *PredictionModel) predictTree(normalized map[string]float64, debug bool)
 	return predictions, nil
 }
 
-// traverseTree рекурсивный обход до листового узла
 func traverseTree(node *TreeNode, features map[string]float64) float64 {
 	if node == nil {
 		return 0.0
@@ -300,22 +272,18 @@ func traverseTree(node *TreeNode, features map[string]float64) float64 {
 		featureVal = 0.0
 	}
 
-	// sklearn использует условие <= для левой ветви
 	if featureVal <= node.Threshold {
 		return traverseTree(node.Left, features)
 	}
 	return traverseTree(node.Right, features)
 }
 
-// abs вспомогательная функция для отладки
 func abs(x float64) float64 {
 	if x < 0 {
 		return -x
 	}
 	return x
 }
-
-// internal/service/prediction.go
 
 func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error) {
 	features := make(map[string]float64)
@@ -342,7 +310,6 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 		}
 	}
 
-	// Базовые признаки (суммы долей)
 	features["bitumen_content"] = bitumenContent
 	features["aggregate_content"] = aggregateContent
 	features["filler_content"] = fillerContent
@@ -358,8 +325,6 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 		features["modifier_ratio"] = 0.0
 	}
 
-	// ❌ УДАЛЕНО: totalContent
-
 	// Плотности
 	if bitumenDensity > 0 {
 		features["bitumen_density"] = bitumenDensity
@@ -368,7 +333,6 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 		features["aggregate_density"] = aggregateDensity
 	}
 
-	// Гранулометрический состав
 	features["sieve_31500"] = sample.Granulometric.Sieve31500
 	features["sieve_22400"] = sample.Granulometric.Sieve22400
 	features["sieve_16000"] = sample.Granulometric.Sieve16000
@@ -383,7 +347,6 @@ func extractFeatures(sample *models.ExportFullSample) (map[string]float64, error
 	return features, nil
 }
 
-// enrichRecipe подставляет CategoryID и плотность из репозитория
 func enrichRecipe(
 	ctx context.Context,
 	repo *repository.Repository,
@@ -391,7 +354,6 @@ func enrichRecipe(
 ) ([]models.RecipeComposition, error) {
 	result := make([]models.RecipeComposition, 0, len(requestRecipe))
 
-	// Дефолтные плотности по категориям (fallback)
 	defaultDensities := map[int64]float64{
 		1: 2.65, // aggregate
 		2: 1.02, // binder
@@ -406,7 +368,6 @@ func enrichRecipe(
 			return nil, fmt.Errorf("get ingredient %d: %w", reqItem.IngredientID, err)
 		}
 
-		// Приоритет: 1) из запроса, 2) из БД, 3) дефолт
 		density := reqItem.Density
 		if density == nil || *density <= 0 {
 			if ing.Density != nil && *ing.Density > 0 {
@@ -439,16 +400,11 @@ type SingleTargetModel struct {
 	R2Score      float64              `json:"r2_score"`
 }
 
-// internal/service/prediction.go
-
-// PredictionModelSet набор моделей (по одной на таргет)
 type PredictionModelSet struct {
 	Models map[string]*SingleTargetModel `json:"models"`
 	repo   *repository.Repository
 }
 
-// LoadPredictionModelSet загружает каскадные модели
-// LoadPredictionModelSet загружает все модели из директории
 func LoadPredictionModelSet(modelsDir string, repo *repository.Repository) (*PredictionModelSet, error) {
 	entries, err := os.ReadDir(modelsDir)
 	if err != nil {
@@ -490,9 +446,7 @@ func LoadPredictionModelSet(modelsDir string, repo *repository.Repository) (*Pre
 	return set, nil
 }
 
-// Predict делает каскадный прогноз
 func (s *PredictionModelSet) Predict(ctx context.Context, req models.PredictRequest, debug bool) (map[string]float64, error) {
-	// Обогащение рецептуры
 	enrichedRecipe, err := enrichRecipe(ctx, s.repo, req.Recipe)
 	if err != nil {
 		return nil, fmt.Errorf("enrich recipe: %w", err)
@@ -504,7 +458,6 @@ func (s *PredictionModelSet) Predict(ctx context.Context, req models.PredictRequ
 		Granulometric: req.Granulometric,
 	}
 
-	// Извлекаем все признаки
 	allFeatures, err := extractFeatures(sample)
 	if err != nil {
 		return nil, fmt.Errorf("extract features: %w", err)
@@ -512,7 +465,6 @@ func (s *PredictionModelSet) Predict(ctx context.Context, req models.PredictRequ
 
 	predictions := make(map[string]float64)
 
-	// Предсказываем 4 таргета
 	for target, model := range s.Models {
 		pred, err := s.predictSingleModel(model, allFeatures, debug)
 		if err != nil {
@@ -522,21 +474,17 @@ func (s *PredictionModelSet) Predict(ctx context.Context, req models.PredictRequ
 		predictions[target] = pred
 	}
 
-	// Рассчитываем дополнительные свойства по формулам
 	if maxDensity, ok := predictions["max_density"]; ok && maxDensity > 0 {
 		if bulkDensity, ok := predictions["bulk_density"]; ok && bulkDensity > 0 {
-			// air_voids_pct = (1 - bulk/max) × 100
 			airVoids := (1.0 - bulkDensity/maxDensity) * 100.0
 			predictions["air_voids_pct"] = airVoids
 
-			// VMA = 100 - (bulk × aggregate_content / aggregate_density)
 			aggregateContent := allFeatures["aggregate_content"]
 			aggregateDensity := allFeatures["aggregate_density"]
 			if aggregateDensity > 0 {
 				vma := 100.0 - (bulkDensity * aggregateContent / aggregateDensity)
 				predictions["voids_in_mineral_aggregate_pct"] = vma
 
-				// VFA = (VMA - air_voids) / VMA × 100
 				if vma > 0 {
 					vfa := (vma - airVoids) / vma * 100.0
 					predictions["bitumen_filled_voids_pct"] = vfa
@@ -548,14 +496,11 @@ func (s *PredictionModelSet) Predict(ctx context.Context, req models.PredictRequ
 	return predictions, nil
 }
 
-// predictSingleModel делает прогноз для одной модели с поддержкой полиномиальных признаков
 func (s *PredictionModelSet) predictSingleModel(
 	model *SingleTargetModel,
 	features map[string]float64,
 	debug bool,
 ) (float64, error) {
-
-	// 1. Нормализуем БАЗОВЫЕ признаки
 	normalized := make(map[string]float64, len(model.BaseFeatures))
 	for _, fname := range model.BaseFeatures {
 		value, exists := features[fname]
@@ -570,28 +515,22 @@ func (s *PredictionModelSet) predictSingleModel(
 		}
 	}
 
-	// 2. Создаем пространство полиномиальных признаков (взаимодействия 2-й степени)
-	// Это эмулирует PolynomialFeatures(degree=2, interaction_only=True, include_bias=False)
 	polyFeatures := make(map[string]float64)
 
-	// Сначала копируем нормализованные базовые признаки
 	for fname, val := range normalized {
 		polyFeatures[fname] = val
 	}
 
-	// Добавляем попарные произведения (взаимодействия)
 	baseCount := len(model.BaseFeatures)
 	for i := 0; i < baseCount; i++ {
 		for j := i + 1; j < baseCount; j++ {
 			fname1 := model.BaseFeatures[i]
 			fname2 := model.BaseFeatures[j]
-			// Имя признака должно точно совпадать с тем, что генерирует sklearn: "fname1 fname2"
 			polyName := fname1 + " " + fname2
 			polyFeatures[polyName] = normalized[fname1] * normalized[fname2]
 		}
 	}
 
-	// 3. Линейная модель: y = intercept + Σ(coef * x)
 	pred := model.Intercept
 	for fname, coef := range model.Coefficients {
 		if val, exists := polyFeatures[fname]; exists {

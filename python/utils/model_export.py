@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """
 utils/model_export.py — Экспорт модели в JSON для Go-сервиса.
-Совместим с PredictionModel struct из prediction.go
 """
 import json
 from pathlib import Path
@@ -16,11 +15,6 @@ def export_ridge_model_for_go(
     norm_params: Dict,
     output_path: str
 ) -> Dict:
-    """
-    Экспортирует Ridge модель.
-    ВАЖНО: model.estimators_[j] соответствует j-му таргету из target_order.
-           .coef_[i] соответствует i-му признаку из feature_order.
-    """
     # Intercept: target -> value
     intercept = {}
     for j, target in enumerate(target_order):

@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """
 utils/data_loader.py — Загрузка сырых данных для обучения.
-Адаптировано под новые физические признаки.
 """
 import pandas as pd
 from pathlib import Path
 from typing import Tuple, List, Optional
 
-# Целевые переменные
 DEFAULT_TARGETS = [
     'max_density',
     'bulk_density',
@@ -18,10 +16,10 @@ DEFAULT_TARGETS = [
 EXCLUDED_COLS = ['sample_id', 'id'] + DEFAULT_TARGETS
 
 TARGET_UNITS = {
-    'max_density': 'g/cm³',
-    'bulk_density': 'g/cm³',
-    'rut_depth_mm': 'mm',
-    'water_resistance': 'coef'
+    'max_density': 'г/cм³',
+    'bulk_density': 'г/cм³',
+    'rut_depth_mm': 'мм',
+    'water_resistance': ''
 }
 
 def load_training_data_raw(
@@ -37,9 +35,8 @@ def load_training_data_raw(
         raise FileNotFoundError(f"CSV file not found: {csv_path.absolute()}")
     
     df = pd.read_csv(csv_path)
-    print(f"   📄 Loaded CSV with {len(df.columns)} columns")
+    print(f"Loaded CSV with {len(df.columns)} columns")
     
-    # 1. Определение таргетов
     if target_order is None:
         found_targets = [t for t in DEFAULT_TARGETS if t in df.columns]
         if len(found_targets) != len(DEFAULT_TARGETS):
@@ -51,9 +48,8 @@ def load_training_data_raw(
         if missing:
             raise ValueError(f"Specified targets not found: {missing}")
             
-    print(f"   🎯 Targets ({len(target_order)}): {target_order}")
+    print(f"Targets ({len(target_order)}): {target_order}")
 
-    # 2. Определение признаков
     if feature_order is None:
         numeric_cols = df.select_dtypes(include=['number']).columns.tolist()
         feature_order = [c for c in numeric_cols 
