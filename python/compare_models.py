@@ -302,7 +302,6 @@ def main():
         X = X[feature_order]
 
     registry = build_registry(quick=args.quick)
-    register_grids(registry)
     if args.models:
         wanted = args.models.split(",")
         registry = {k: v for k, v in registry.items() if k in wanted}
@@ -317,7 +316,7 @@ def main():
         try:
             for j, target in enumerate(target_order):
                 y_col = y.iloc[:, j].values.astype(float)
-                oof, _ = honest_cv_predict(pipe, X, y_col, n_splits=args.splits)
+                oof, _ = honest_cv_predict(pipe, _grid, X, y_col, n_splits=args.splits)
                 m = compute_metrics(y_col, oof)
                 if m is None:
                     continue

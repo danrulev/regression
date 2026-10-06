@@ -33,7 +33,7 @@
         "model__min_samples_leaf": "1",
         "model__n_estimators": "200"
       },
-      "cv_r2": 0.7262062227557362
+      "cv_r2": 0.7262062227557351
     },
     "bulk_density": {
       "best_params": {
@@ -41,7 +41,7 @@
         "model__min_samples_leaf": "1",
         "model__n_estimators": "200"
       },
-      "cv_r2": 0.4780929520296664
+      "cv_r2": 0.47809295202967006
     },
     "rut_depth_mm": {
       "best_params": {
@@ -49,15 +49,15 @@
         "model__min_samples_leaf": "1",
         "model__n_estimators": "200"
       },
-      "cv_r2": 0.6459810265613054
+      "cv_r2": 0.6459810265613055
     },
     "water_resistance": {
       "best_params": {
-        "model__max_depth": "25",
+        "model__max_depth": "None",
         "model__min_samples_leaf": "3",
         "model__n_estimators": "200"
       },
-      "cv_r2": 0.007588970681298379
+      "cv_r2": 0.0075889706812984235
     }
   }
 }
