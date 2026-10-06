@@ -288,6 +288,10 @@ def main():
     parser.add_argument("--splits", type=int, default=5)
     parser.add_argument("--models", help="Comma-separated model names (default: all)")
     parser.add_argument("--quick", action="store_true", help="Smaller hyperparameter grids")
+    parser.add_argument("--no-save-oof", dest="save_oof", action="store_false", default=True,
+                        help="Не сохранять out-of-fold предсказания (oof_predictions.csv)")
+    parser.add_argument("--no-figures", dest="make_figures", action="store_false", default=True,
+                        help="Не вызывать plot_comparison.py после сравнения")
     args = parser.parse_args()
 
     outdir = Path(args.outdir)
@@ -311,6 +315,9 @@ def main():
     print(f"   Honest {args.splits}-fold StratifiedCV (tuning inside each fold)\n")
 
     rows = []
+    # OOF-предсказания всех моделей — сырьё для графиков в статье
+    # (pred_vs_actual, остатки, сравнение «модель A vs модель B», т.п.)
+    oof_frames = {}
     for name, (pipe, _grid) in registry.items():
         t0 = time.time()
         try:
@@ -321,6 +328,8 @@ def main():
                 if m is None:
                     continue
                 rows.append({"model": name, "target": target, **m})
+                store = oof_frames.setdefault(name, {"actual": y_col})
+                store[target] = oof
                 print(f"   {name:15s} | {target:18s} | R²={m['r2']: .4f} | "
                       f"RMSE={m['rmse']:.4f} | MAE={m['mae']:.4f} "
                       f"{TARGET_UNITS.get(target, '')}")
@@ -335,6 +344,16 @@ def main():
 
     csv_path = outdir / "comparison_results.csv"
     df.to_csv(csv_path, index=False)
+
+    if args.save_oof and oof_frames:
+        oof_rows = []
+        for name, store in oof_frames.items():
+            frame = pd.DataFrame(store)
+            frame.insert(0, "model", name)
+            oof_rows.append(frame)
+        oof_path = outdir / "oof_predictions.csv"
+        pd.concat(oof_rows, ignore_index=True).to_csv(oof_path, index=False)
+        print(f"\n📦 OOF-предсказания: {oof_path}")
 
     # --- Рейтинг: средняя ранговая позиция по R² среди целей ---
     pivot = df.pivot(index="model", columns="target", values="r2")
@@ -429,6 +448,21 @@ def main():
     print(f"📝 Report:        {md_path}")
     print(f"💾 Best model spec: {json_path}")
     print("=" * 80)
+
+    # --- Графики для статьи (R²-тепловые карты, pred-vs-actual, остатки и т.д.) ---
+    if args.make_figures:
+        try:
+            import plot_comparison
+            plot_comparison.main([
+                "--indir", str(outdir),
+                "--data", args.input,
+            ])
+        except SystemExit:
+            pass
+        except Exception as e:
+            print(f"⚠️  Генерация графиков не удалась: {e}")
+            print("   Запустите вручную: python python/plot_comparison.py")
+
     return 0
 
 
