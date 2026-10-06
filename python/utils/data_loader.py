@@ -3,6 +3,7 @@
 utils/data_loader.py — Загрузка сырых данных для обучения.
 """
 import pandas as pd
+import numpy as np
 from pathlib import Path
 from typing import Tuple, List, Optional
 
@@ -70,25 +71,29 @@ def load_training_data_raw(
     return X, y, feature_order, target_order
 
 
-def load_sample_for_prediction(
-    sample_features: dict,
-    norm_params: dict,
-    feature_order: List[str]
+def recipe_group_ids(df: pd.DataFrame, feature_cols: List[str]) -> np.ndarray:
+    """
+    Группирует строки по идентичному составу смеси (все признаки совпадают,
+    включая паттерн пропусков). Повторные испытания одного рецепта попадают
+    в одну группу — это нужно для честного GroupKFold (без leakage дублей).
+    """
+    key = df[feature_cols].astype(str).fillna("__NA__").agg("|".join, axis=1)
+    return pd.factorize(key)[0]
+
+
+def aggregate_duplicates(
+    df: pd.DataFrame,
+    feature_cols: List[str],
+    target_cols: List[str],
 ) -> pd.DataFrame:
     """
-    Применяет сохраненные параметры нормализации к одному образцу.
+    Усредняет целевые значения повторных испытаний одного и того же рецепта.
+    Шум измерений остаётся, но одна и та же смесь не «запоминается» моделью
+    в разных фолдах CV (это завышало R²).
     """
-    normalized = {}
-    for fname in feature_order:
-        raw_value = sample_features.get(fname, 0.0)
-        params = norm_params.get(fname, {})
-        
-        mean = params.get('mean', 0.0)
-        std = params.get('std', 1.0)
-        
-        if std > 1e-10:
-            normalized[fname] = (raw_value - mean) / std
-        else:
-            normalized[fname] = raw_value
-            
-    return pd.DataFrame([normalized], columns=feature_order)
+    grouped = df.groupby(feature_cols, dropna=False, sort=False)[target_cols]
+    out = grouped.mean()
+    counts = grouped.count().max(axis=1)
+    out.attrs["n_unique_recipes"] = len(out)
+    print(f"   🧮 Дедупликация: {int(counts.sum())} строк -> {len(out)} уникальных рецептов")
+    return out.reset_index()

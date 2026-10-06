@@ -49,7 +49,7 @@ from sklearn.ensemble import (
 )
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import ElasticNet, Ridge
-from sklearn.model_selection import GridSearchCV, StratifiedKFold, cross_val_predict
+from sklearn.model_selection import GridSearchCV, GroupKFold, StratifiedKFold
 from sklearn.neural_network import MLPRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import RobustScaler
@@ -175,35 +175,44 @@ def build_registry(quick: bool = False):
 # Честная кросс-валидация
 # ---------------------------------------------------------------------------
 
-def stratified_kfold_for(y_col: np.ndarray, n_splits: int) -> StratifiedKFold:
-    """StratifiedKFold по квантильным бинам цели (стабилизирует CV на малых выборках)."""
+def stratified_bins(y_col: np.ndarray, n_splits: int) -> np.ndarray:
+    """Квантильные бины цели для стратификации (стабилизирует CV на малых выборках)."""
     valid = ~np.isnan(y_col)
-    bins = np.full(len(y_col), -1, dtype=int)
+    bins = np.zeros(len(y_col), dtype=int)
     try:
-        bins[valid] = pd.qcut(y_col[valid], q=min(n_splits * 2, 8), labels=False, duplicates="drop")
+        bins[valid] = pd.qcut(y_col[valid], q=min(n_splits * 2, 8), labels=False,
+                              duplicates="drop").astype(int)
     except Exception:
-        bins[valid] = 0
-    return StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=RANDOM_STATE), bins
+        pass
+    return bins
 
 
-def honest_cv_predict(pipeline, X, y_col, n_splits=5):
+def honest_cv_predict(pipeline, grid, X, y_col, groups=None, n_splits=5):
     """Честный CV: подбор гиперпараметров И обучение — строго внутри тренировочных фолдов.
+
+    Если заданы `groups` (идентичные рецепты смесей), используется GroupKFold:
+    повторные испытания одного рецепта не попадают одновременно в train и test —
+    иначе дубли утекают в валидацию и R² оказывается искусственно завышенным.
 
     Если у pipeline задан target_transformer (log1p и т.п.), модель обучается на
     трансформированной цели, а OOF-предсказание возвращается в исходную шкалу.
     Это спасает чувствительные к масштабу методы (SVR, MLP) на целях с разбросом ~0.01.
     """
     tf = getattr(pipeline, "target_transformer", None)
-    skf, bins = stratified_kfold_for(y_col, n_splits)
+    if groups is not None and len(np.unique(groups)) >= n_splits:
+        splitter = list(GroupKFold(n_splits=n_splits).split(X, y_col, groups))
+    else:
+        skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=RANDOM_STATE)
+        splitter = skf.split(X, stratified_bins(y_col, n_splits))
+
     oof = np.full(len(y_col), np.nan)
     best_params_list = []
-    for tr_idx, te_idx in skf.split(X, bins):
-        y_tr = y_col[tr_idx]
-        valid_tr = tr_idx[~np.isnan(y_tr)]  # строки без NaN в цели — только для обучения
+    for tr_idx, te_idx in splitter:
+        valid_tr = tr_idx[~np.isnan(y_col[tr_idx])]  # строки без NaN в цели — только для обучения
         y_fit = y_col[valid_tr]
         if tf is not None:
             y_fit = tf(y_fit)
-        gs = GridSearchCV(clone(pipeline), _grid_for(pipeline), cv=3, scoring="r2", n_jobs=1)
+        gs = GridSearchCV(clone(pipeline), grid, cv=3, scoring="r2", n_jobs=1)
         gs.fit(X.iloc[valid_tr], y_fit)
         best_params_list.append(gs.best_params_)
         pred = gs.best_estimator_.predict(X.iloc[te_idx])
@@ -211,22 +220,6 @@ def honest_cv_predict(pipeline, X, y_col, n_splits=5):
             pred = tf.inverse(pred)
         oof[te_idx] = pred
     return oof, best_params_list
-
-
-_GRIDS = {}
-
-
-def _grid_for(pipe):
-    key = id(type(pipe.named_steps["model"]))
-    return _GRIDS.get(key, {})
-
-
-def register_grids(registry):
-    global _GRIDS
-    _GRIDS = {}
-    for name, (pipe, grid) in registry.items():
-        key = type(pipe.named_steps["model"])
-        _GRIDS[key] = grid
 
 
 # ---------------------------------------------------------------------------
