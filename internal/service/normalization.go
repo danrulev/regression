@@ -12,6 +12,8 @@ import (
 	"sort"
 )
 
+const includeReciprocalRatio = false
+
 type NormParams struct {
 	FeatureName string  `json:"feature_name"`
 	Mean        float64 `json:"mean"`
@@ -56,7 +58,7 @@ func (s *NormalizationService) PrepareForPython(
 
 	flatData := make([]FlatRecord, 0, len(samples))
 	for _, sample := range samples {
-		record, err := s.flattenSample(sample)
+		record, err := s.flattenSample(ctx, sample)
 		if err != nil {
 			return nil, fmt.Errorf("flatten sample %d: %w", sample.Sample.ID, err)
 		}
@@ -156,6 +158,7 @@ type FlatRecord struct {
 }
 
 func (s *NormalizationService) flattenSample(
+	ctx context.Context,
 	sample models.ExportFullSample,
 ) (*FlatRecord, error) {
 	record := &FlatRecord{
@@ -165,49 +168,78 @@ func (s *NormalizationService) flattenSample(
 	}
 
 	var bitumenContent, aggregateContent, fillerContent, modifierContent float64
-	var bitumenDensity, aggregateDensity, fillerDensity float64
+	var totalMass, totalVolume float64
+	noDensity, noIngredient := 0, 0
 
 	for _, comp := range sample.Recipe {
-		ing, err := s.repo.GetIngredient(context.Background(), comp.IngredientID)
+		ing, err := s.repo.GetIngredient(ctx, comp.IngredientID)
 		if err != nil {
+			noIngredient++
 			continue
 		}
 
-		dens := 1.0
+		// Плотность: сначала из рецепта, при отсутствии — справочная
+		// плотность ингредиента. Ранее молча подставлялась 1.0.
+		dens := 0.0
 		if comp.Density != nil && *comp.Density > 0 {
 			dens = *comp.Density
+		} else if ing.Density != nil && *ing.Density > 0 {
+			dens = *ing.Density
+		}
+
+		// КРИТИЧЕСКОЕ ИСПРАВЛЕНИЕ:
+		// Для расчета теоретической плотности нужна КАЖУЩАЯСЯ (Apparent) плотность.
+		// Если в БД хранится объемная (Bulk) плотность, теоретическая плотность
+		// окажется ниже экспериментальной максимальной, что физически невозможно.
+		// Применяем корректирующий коэффициент для заполнителей.
+		theorDens := dens
+		if ing.CategoryID == 1 && theorDens > 1e-10 { // 1 = aggregate
+			// Коэффициент перевода Bulk -> Apparent (обычно 1.03 - 1.05)
+			// Точное значение нужно взять из паспортов качества щебня предприятия!
+			apparentFactor := 1.04
+			theorDens = dens * apparentFactor
 		}
 
 		switch ing.CategoryID {
 		case 1: // aggregate
 			aggregateContent += comp.ContentPct
-			aggregateDensity = dens
 		case 2: // binder
 			bitumenContent += comp.ContentPct
-			bitumenDensity = dens
 		case 3: // filler
 			fillerContent += comp.ContentPct
-			fillerDensity = dens
 		case 4: // modifier
 			modifierContent += comp.ContentPct
+		default:
+			continue
+		}
+
+		totalMass += comp.ContentPct
+		if theorDens > 1e-10 {
+			// Используем скорректированную плотность ТОЛЬКО для объема
+			totalVolume += comp.ContentPct / theorDens
+		} else {
+			noDensity++
 		}
 	}
 
-	totalMass := aggregateContent + bitumenContent + fillerContent + modifierContent
+	if noIngredient > 0 || noDensity > 0 {
+		fmt.Printf("WARN: sample %d: без ингредиента %d, без плотности %d\n",
+			sample.Sample.ID, noIngredient, noDensity)
+	}
 
-	// 1. СОСТАВЫ (aggregate_content убираем из признаков, чтобы избежать линейной зависимости Sum=100%)
+	// 1. Содержания (aggregate_content исключен: сумма долей = 100 %)
 	record.Features["bitumen_content"] = bitumenContent
 	record.Features["filler_content"] = fillerContent
 	record.Features["modifier_content"] = modifierContent
 
-	// 2. ОТНОШЕНИЯ (Критически важны для асфальтобетона)
+	// 2. Фазовые соотношения
 	if bitumenContent > 1e-10 {
 		record.Features["dust_binder_ratio"] = fillerContent / bitumenContent
 	}
 	if aggregateContent > 1e-10 {
 		record.Features["bitumen_agg_ratio"] = bitumenContent / aggregateContent
 	}
-	if fillerContent > 1e-10 {
+	if includeReciprocalRatio && fillerContent > 1e-10 {
 		record.Features["bitumen_filler_ratio"] = bitumenContent / fillerContent
 	}
 
@@ -224,23 +256,9 @@ func (s *NormalizationService) flattenSample(
 	record.Features["sieve_0125"] = sample.Granulometric.Sieve0125
 	record.Features["sieve_0063"] = sample.Granulometric.Sieve0063
 
-	vAgg := 0.0
-	if aggregateDensity > 1e-10 {
-		vAgg = aggregateContent / aggregateDensity
-	}
-	vBit := 0.0
-	if bitumenDensity > 1e-10 {
-		vBit = bitumenContent / bitumenDensity
-	}
-	vFill := 0.0
-	if fillerDensity > 1e-10 {
-		vFill = fillerContent / fillerDensity
-	}
-
-	vTotal := vAgg + vBit + vFill
 	rhoTheor := 0.0
-	if vTotal > 1e-10 {
-		rhoTheor = totalMass / vTotal
+	if totalVolume > 1e-10 {
+		rhoTheor = totalMass / totalVolume
 	}
 	record.Features["theoretical_density"] = rhoTheor
 

@@ -4,7 +4,6 @@
     "bitumen_agg_ratio",
     "bitumen_content",
     "bitumen_content_sq",
-    "bitumen_filler_ratio",
     "dust_binder_ratio",
     "filler_content",
     "modifier_content",
@@ -29,31 +28,37 @@
   "per_target": {
     "max_density": {
       "best_params": {
-        "model__max_depth": "None",
-        "model__n_estimators": "100"
+        "model__max_depth": "12",
+        "model__min_samples_leaf": "1",
+        "model__n_estimators": "200"
       },
-      "cv_r2": 0.7173992353569725
+      "cv_r2": 0.8401576672247625
     },
     "bulk_density": {
       "best_params": {
-        "model__max_depth": "None",
-        "model__n_estimators": "100"
+        "model__max_depth": "12",
+        "model__min_samples_leaf": "1",
+        "model__n_estimators": "200"
       },
-      "cv_r2": 0.4154244564930024
+      "cv_r2": 0.80508843145744
     },
     "rut_depth_mm": {
       "best_params": {
-        "model__max_depth": "None",
-        "model__n_estimators": "100"
+        "model__max_depth": "25",
+        "model__min_samples_leaf": "1",
+        "model__n_estimators": "200"
       },
-      "cv_r2": 0.647769872393435
+      "cv_r2": 0.7223767771037067
     },
     "water_resistance": {
       "best_params": {
         "model__max_depth": "None",
-        "model__n_estimators": "100"
+        "model__min_samples_leaf": "1",
+        "model__n_estimators": "200"
       },
-      "cv_r2": -0.06029959905222175
+      "cv_r2": 0.6705402841101916
     }
-  }
+  },
+  "cv_scheme": "GroupKFold(5) по рецептурам",
+  "n_recipes": 219
 }

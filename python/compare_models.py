@@ -1,34 +1,17 @@
 #!/usr/bin/env python3
 """
-compare_models.py — Сравнительный эксперимент нескольких методов машинного обучения.
+compare_models.py — сравнительный эксперимент методов машинного обучения.
 
-Проект изначально обучал только регрессионные модели (ElasticNet/Ridge, DecisionTree).
-Этот скрипт добавляет новые методы и сравнивает их на ЕДИНЫХ данных и ЕДИНОЙ схеме
-валидации (StratifiedKFold по коридору целевой переменной, честный CV: вся предобработка
-внутри Pipeline, т.е. внутри каждого фолда — без data leakage).
+Схема валидации: честная групповая CV (GroupKFold по рецептурам) — повторные
+испытания одной рецептуры не попадают одновременно в train и test. Вся
+предобработка и подбор гиперпараметров — строго внутри обучающих фолдов.
+Флаг --no-groups переключает на стратифицированную схему (контрольная оценка
+смещения от повторов). Флаг --drop-full-duplicates удаляет полностью
+идентичные строки (вероятный двойной ввод) с отчетом о числе удаленных.
 
-Методы-участники (все регрессоры):
-  1. Linear        — Ridge (линейная базовая линия)
-  2. ElasticNet    — линейная модель с L1+L2 (аналог текущего train_ridge.py)
-  3. RandomForest  — ансамбль бэггинга деревьев
-  4. ExtraTrees    — сверхрандомизированные деревья (сильнее против шума)
-  5. GBM           — GradientBoostingRegressor (бустинг)
-  6. HistGB        — HistGradientBoostingRegressor (быстрый бустинг, сам справляется с NaN)
-  7. SVR_rbf       — Support Vector Regression (радиальное ядро)
-  8. KNN           — K-Nearest Neighbors
-  9. MLP           — многослойный перцептрон (нейросеть 2 скрытых слоя)
- 10. GaussianProc  — гауссовский процесс (даёт не только прогноз, но и оценку неопределённости)
-
-Итоги эксперимента сохраняются в export/comparison/:
-  - comparison_results.csv   — метрики по каждой модели и цели
-  - comparison_report.md     — отчёт: рейтинг моделей, лучшие модели по целям,
-                              ограничения и перспективы каждого метода
-  - best_model.json          — финальная модель-победитель, обученная на всех данных
-
-Запуск:
-    python python/compare_models.py                 # все методы, cv=5
-    python python/compare_models.py --targets max_density,bulk_density
-    python python/compare_models.py --quick         # быстрая подсетка гиперпараметров
+Участники (14 конфигураций): Ridge, PLS, ElasticNet, DecisionTree,
+RandomForest, ExtraTrees, GBM, HistGB, SVR (RBF), SVR (RBF, log-цель),
+KNN, MLP, MLP (стандартизованная цель), GaussianProcess.
 """
 import argparse
 import json
@@ -39,7 +22,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from scipy.stats import wilcoxon
 from sklearn.base import clone
+from sklearn.cross_decomposition import PLSRegression
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.ensemble import (
     ExtraTreesRegressor,
@@ -67,14 +52,14 @@ from utils.data_loader import load_training_data_raw, TARGET_UNITS  # noqa: E402
 
 warnings.filterwarnings("ignore")
 RANDOM_STATE = 42
+BASELINE = "Linear_Ridge"
 
 
 # ---------------------------------------------------------------------------
-# Регистрация моделей
+# Предобработка и трансформации цели
 # ---------------------------------------------------------------------------
 
 def make_pre_pipeline(estimator):
-    """Общая предобработка: медиана-импутация -> RobustScaler -> модель."""
     return Pipeline([
         ("imputer", SimpleImputer(strategy="median")),
         ("scaler", RobustScaler()),
@@ -83,8 +68,6 @@ def make_pre_pipeline(estimator):
 
 
 class LogTransformer:
-    """log1p / expm1 — сжатие масштаба цели (помогает SVR/MLP на малозначных величинах)."""
-
     @staticmethod
     def __call__(y):
         return np.log1p(y - y.min() + 1e-9) if np.nanmin(y) < 0 else np.log1p(y)
@@ -94,20 +77,40 @@ class LogTransformer:
         return np.expm1(y)
 
 
-def _make_logy_pipeline(estimator, transformer=None):
-    """Pipeline с атрибутом target_transformer — учитывается в honest_cv_predict."""
+class StandardYTransformer:
+    """Стандартизация цели по обучающему фолду: (y-mean)/std, обратное при прогнозе."""
+
+    def __call__(self, y):
+        self.mean_ = float(np.nanmean(y))
+        self.std_ = float(np.nanstd(y))
+        if self.std_ < 1e-12:
+            self.std_ = 1.0
+        return (y - self.mean_) / self.std_
+
+    def inverse(self, y):
+        return np.asarray(y) * self.std_ + self.mean_
+
+
+def _make_ty_pipeline(estimator, transformer=None):
     pipe = make_pre_pipeline(estimator)
     pipe.target_transformer = transformer or LogTransformer()
     return pipe
 
 
+# ---------------------------------------------------------------------------
+# Реестр моделей
+# ---------------------------------------------------------------------------
+
 def build_registry(quick: bool = False):
-    """Возвращает {имя: (pipeline, param_grid)}."""
     reg = {}
 
     reg["Linear_Ridge"] = (
         make_pre_pipeline(Ridge(random_state=RANDOM_STATE)),
         {"model__alpha": [0.1, 1.0, 10.0, 100.0]},
+    )
+    reg["PLS"] = (
+        make_pre_pipeline(PLSRegression()),
+        {"model__n_components": [3, 5, 7, 10]},
     )
     reg["ElasticNet"] = (
         make_pre_pipeline(ElasticNet(max_iter=5000, random_state=RANDOM_STATE)),
@@ -135,7 +138,6 @@ def build_registry(quick: bool = False):
          "model__max_depth": [3, 5]} if not quick else
         {"model__n_estimators": [200], "model__learning_rate": [0.1]},
     )
-    # HistGB сам умеет пропускать NaN — отдельный пайплайн без импутера
     reg["HistGB"] = (
         Pipeline([("model", HistGradientBoostingRegressor(random_state=RANDOM_STATE))]),
         {"model__max_iter": [200, 400], "model__learning_rate": [0.05, 0.1],
@@ -146,10 +148,8 @@ def build_registry(quick: bool = False):
         make_pre_pipeline(SVR()),
         {"model__C": [1.0, 10.0, 100.0], "model__epsilon": [0.01, 0.1]},
     )
-    # SVR с лог-трансформацией цели: масштабы целей в этом датасете ~0.01..10 —
-    # без трансформации epsilon и C подобраны «не под ту шкалу» (см. R² < 0 у чистого SVR)
     reg["SVR_rbf_logy"] = (
-        _make_logy_pipeline(SVR()),
+        _make_ty_pipeline(SVR()),
         {"model__C": [1.0, 10.0, 100.0], "model__epsilon": [0.001, 0.01, 0.1]},
     )
     reg["KNN"] = (
@@ -161,58 +161,118 @@ def build_registry(quick: bool = False):
         {"model__hidden_layer_sizes": [(64, 32), (128, 64)],
          "model__alpha": [1e-3, 1e-2], "model__learning_rate_init": [1e-3]},
     )
+    reg["MLP_normy"] = (
+        _make_ty_pipeline(MLPRegressor(random_state=RANDOM_STATE, max_iter=2000),
+                          transformer=StandardYTransformer()),
+        {"model__hidden_layer_sizes": [(64, 32), (128, 64)],
+         "model__alpha": [1e-3, 1e-2], "model__learning_rate_init": [1e-3]},
+    )
     reg["GaussianProc"] = (
         make_pre_pipeline(GaussianProcessRegressor(
             kernel=ConstantKernel(1.0) * RBF(length_scale=1.0) + WhiteKernel(noise_level=0.1),
             normalize_y=True, alpha=1e-6, random_state=RANDOM_STATE,
         )),
-        {},  # без тюнинга: GP на 251 сэмплах и так быстрый, а grid удваивал бы время
+        {},
     )
     return reg
 
 
+LIMITATIONS = {
+    "Linear_Ridge": "Не улавливает нелинейность; чувствителен к выбросам и мультиколлинеарности.",
+    "PLS": "Компоненты — абстрактные направления, физическая интерпретация весов затруднена; нелинейность не описывается.",
+    "ElasticNet": "L1-часть нестабильно выбирает признаки при сильной корреляции сит.",
+    "DecisionTree": "Кусочно-постоянные прогнозы, склонность к переобучению, нет экстраполяции.",
+    "RandomForest": "Не экстраполирует за диапазон обучающих данных.",
+    "ExtraTrees": "Как RF — ограничен диапазоном обучающих данных.",
+    "GBM": "Чувствителен к гиперпараметрам и шуму на малых выборках.",
+    "HistGB": "Оптимизирован под большие данные; на малых выборках требует регуляризации.",
+    "SVR_rbf": "Квадратичная сложность; чувствителен к C/epsilon; слабая интерпретируемость.",
+    "SVR_rbf_logy": "Как SVR_rbf; эффект логарифмирования зависит от показателя.",
+    "KNN": "Проклятие размерности; обобщение только внутри локальных кластеров обучающих данных.",
+    "MLP": "Нестабилен на малых выборках; черный ящик.",
+    "MLP_normy": "Как MLP; стандартизация цели снимает лишь масштабный артефакт.",
+    "GaussianProc": "Кубическая сложность; требует спецификации ядра; чувствителен к пространству признаков.",
+}
+
+PROSPECTS = {
+    "Linear_Ridge": "Интерпретируемая базовая линия; компонент стекинга.",
+    "PLS": "Преемственность с разработанной ранее моделью (VIP-скоринг); устойчив к мультиколлинеарности.",
+    "ElasticNet": "Разреженный отбор признаков перед сложными моделями.",
+    "DecisionTree": "Прозрачные пороговые правила для технолога.",
+    "RandomForest": "Анализ важности признаков; простой деплой.",
+    "ExtraTrees": "Оценка важности коррелированных гранулометрических признаков; устойчивость к умеренному шуму.",
+    "GBM": "Перспектива при росте базы данных (тонкая настройка + ранний останов).",
+    "HistGB": "Основной кандидат при тысячах образцов: скорость, нативные NaN, категориальные признаки.",
+    "SVR_rbf": "Малые чистые выборки; квантильный вариант для неопределенности.",
+    "SVR_rbf_logy": "Диагностическая конфигурация эффекта масштаба цели.",
+    "KNN": "Поиск рецептурных аналогов, а не основной предиктор.",
+    "MLP": "Гибриды physics-informed при большой базе.",
+    "MLP_normy": "Диагностика: отделяет артефакт масштаба цели от ограничений класса.",
+    "GaussianProc": "Интервалы неопределенности для планирования испытаний и активного пополнения данных.",
+}
+
+
 # ---------------------------------------------------------------------------
-# Честная кросс-валидация
+# Группы, аудит дубликатов, честная CV
 # ---------------------------------------------------------------------------
 
+def recipe_groups(X: pd.DataFrame) -> np.ndarray:
+    """Идентичные рецептуры (совпадение всех признаков) -> один идентификатор группы."""
+    keys = X.round(6).astype(str).agg("|".join, axis=1)
+    return pd.factorize(keys)[0]
+
+
+def audit_duplicates(X: pd.DataFrame, y: pd.DataFrame):
+    groups = recipe_groups(X)
+    counts = pd.Series(groups).value_counts()
+    full_dup_mask = pd.concat([X, y], axis=1).duplicated(keep="first")
+    info = {
+        "n_samples": int(len(X)),
+        "n_recipes": int(len(counts)),
+        "n_repeated": int((counts > 1).sum()),
+        "max_repeats": int(counts.max()),
+        "n_full_duplicates": int(full_dup_mask.sum()),
+    }
+    return groups, full_dup_mask, info
+
+
 def stratified_bins(y_col: np.ndarray, n_splits: int) -> np.ndarray:
-    """Квантильные бины цели для стратификации (стабилизирует CV на малых выборках)."""
     valid = ~np.isnan(y_col)
     bins = np.zeros(len(y_col), dtype=int)
     try:
-        bins[valid] = pd.qcut(y_col[valid], q=min(n_splits * 2, 8), labels=False,
-                              duplicates="drop").astype(int)
+        bins[valid] = pd.qcut(y_col[valid], q=min(n_splits * 2, 8),
+                              labels=False, duplicates="drop").astype(int)
     except Exception:
         pass
     return bins
 
 
 def honest_cv_predict(pipeline, grid, X, y_col, groups=None, n_splits=5):
-    """Честный CV: подбор гиперпараметров И обучение — строго внутри тренировочных фолдов.
-
-    Если заданы `groups` (идентичные рецепты смесей), используется GroupKFold:
-    повторные испытания одного рецепта не попадают одновременно в train и test —
-    иначе дубли утекают в валидацию и R² оказывается искусственно завышенным.
-
-    Если у pipeline задан target_transformer (log1p и т.п.), модель обучается на
-    трансформированной цели, а OOF-предсказание возвращается в исходную шкалу.
-    Это спасает чувствительные к масштабу методы (SVR, MLP) на целях с разбросом ~0.01.
-    """
+    """OOF-прогнозы: подбор гиперпараметров и обучение — строго внутри обучающих фолдов.
+    При заданных groups — GroupKFold снаружи И внутри (настройка тоже групповая)."""
     tf = getattr(pipeline, "target_transformer", None)
-    if groups is not None and len(np.unique(groups)) >= n_splits:
-        splitter = list(GroupKFold(n_splits=n_splits).split(X, y_col, groups))
+    g_arr = np.asarray(groups) if groups is not None else None
+
+    if g_arr is not None and len(np.unique(g_arr)) >= n_splits:
+        splitter = list(GroupKFold(n_splits=n_splits).split(X, y_col, g_arr))
     else:
+        if g_arr is not None:
+            print("      ⚠️ групп меньше, чем фолдов — стратифицированная схема")
         skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=RANDOM_STATE)
-        splitter = skf.split(X, stratified_bins(y_col, n_splits))
+        splitter = list(skf.split(X, stratified_bins(y_col, n_splits)))
 
     oof = np.full(len(y_col), np.nan)
     best_params_list = []
     for tr_idx, te_idx in splitter:
-        valid_tr = tr_idx[~np.isnan(y_col[tr_idx])]  # строки без NaN в цели — только для обучения
+        valid_tr = tr_idx[~np.isnan(y_col[tr_idx])]
         y_fit = y_col[valid_tr]
         if tf is not None:
             y_fit = tf(y_fit)
-        gs = GridSearchCV(clone(pipeline), grid, cv=3, scoring="r2", n_jobs=1)
+        if g_arr is not None:
+            inner_cv = list(GroupKFold(3).split(X.iloc[valid_tr], y_fit, g_arr[valid_tr]))
+        else:
+            inner_cv = 3
+        gs = GridSearchCV(clone(pipeline), grid, cv=inner_cv, scoring="r2", n_jobs=1)
         gs.fit(X.iloc[valid_tr], y_fit)
         best_params_list.append(gs.best_params_)
         pred = gs.best_estimator_.predict(X.iloc[te_idx])
@@ -223,37 +283,8 @@ def honest_cv_predict(pipeline, grid, X, y_col, groups=None, n_splits=5):
 
 
 # ---------------------------------------------------------------------------
-# Метрики и отчёт
+# Метрики и статистическая значимость
 # ---------------------------------------------------------------------------
-
-LIMITATIONS = {
-    "Linear_Ridge": "Не улавливает нелинейность (оптимум битума по плотности); чувствителен к выбросам и мультиколлинеарности.",
-    "ElasticNet": "Как Ridge, но L1-часть может нестабильно выбирать признаки при сильной корреляции сит.",
-    "DecisionTree": "Склонен к переобучению, прогнозы кусочно-постоянны, не экстраполирует за пределы обучающих значений.",
-    "RandomForest": "Не экстраполирует (потолок = максимум обучающей выборки); риск переобучения при малом числе шумных образцов.",
-    "ExtraTrees": "Как RF, чуть более гладкие оценки; тоже ограничен диапазоном обучающих данных.",
-    "GBM": "Чувствителен к гиперпараметрам и шуму; медленный тюнинг; плохо работает с очень малыми выборками (<100).",
-    "HistGB": "Оптимизирован под большие данные; на ~250 сэмплах легко переобучается без регуляризации (min_samples_leaf, l2).",
-    "SVR_rbf": "Плохо масштабируется (O(n^2)); требует тонкой настройки C/epsilon; интерпретируемость низкая.",
-    "KNN": 'Проклятие размерности при 18 признаках; нулевая способность к обобщению вне локальных кластеров; нет «знания» о структуре смеси.',
-    "MLP": "На малых лабораторных выборках нестабилен (сходимость зависит от инициализации); чёрный ящик; требует много данных.",
-    "GaussianProc": "O(n^3) по памяти/времени — неприменим при n > ~10 000; требует ручной спецификации ядра; чувствителен к выбранному пространству признаков.",
-}
-
-PROSPECTS = {
-    "Linear_Ridge": "Базовая линия и интерпретируемая физика: коэффициенты можно сопоставить с ГОСТ-эмпирикой; хорош как компонент стекинга.",
-    "ElasticNet": "Отсекает нерелевантные сита (sparse-решение) — полезен для feature selection перед сложными моделями.",
-    "DecisionTree": "Прозрачные правила для технолога («если битум < 5.2% …»); основа для объяснимого ИИ.",
-    "RandomForest": "Перспективен для importance-анализа признаков и как сильный базовый ансамбль; easy deploy.",
-    "ExtraTrees": "Хорошо оценивает важность коррелированных гранулометрических признаков; кандидат №1 при умеренном шуме.",
-    "GBM": "Лидер табличных соревнований; перспектива — Optuna-тюнинг + early stopping при росте базы данных.",
-    "HistGB": "При накоплении тысяч образцов станет основным методом: нативная работа с NaN, скорость, cat-признаки (тип смеси).",
-    "SVR_rbf": "Полезен при малых чистых выборках; перспектива — неопределённость через квантильный SVR.",
-    "KNN": "Простой поиск аналогов существующих составов («поиск рецептурных близнецов»), а не основной предиктор.",
-    "MLP": "Перспективен при большой базе (>2000 образцов) или в гибриде physics-informed NN.",
-    "GaussianProc": "Уже сейчас даёт интервалы доверия (±σ) — ценно для планирования лабораторных испытаний и активной выборки следующих составов.",
-}
-
 
 def compute_metrics(y_true, y_pred):
     mask = ~(np.isnan(y_true) | np.isnan(y_pred))
@@ -279,19 +310,80 @@ def quality_label(r2):
     return "❌ Низкое"
 
 
+def holm_adjust(pvals):
+    """Пошаговая поправка Холма (множественные сравнения)."""
+    p = np.asarray(pvals, dtype=float)
+    m = len(p)
+    order = np.argsort(p)
+    adj = np.zeros(m)
+    prev = 0.0
+    for k, i in enumerate(order):
+        prev = max(prev, (m - k) * p[i])
+        adj[i] = min(1.0, prev)
+    adj[np.isnan(p)] = np.nan
+    return adj
+
+
+def paired_significance(oof_frames, baseline, candidate, target_order):
+    """Парный односторонний критерий Уилкоксона по абсолютным OOF-ошибкам:
+    H1 — ошибки базовой модели больше (кандидат значимо точнее)."""
+    rows = []
+    if baseline not in oof_frames or candidate not in oof_frames:
+        return rows
+    
+    B, C = oof_frames[baseline], oof_frames[candidate]
+    
+    for t in target_order:
+        ac, ab = f"actual_{t}", f"oof_{t}"
+        
+        # Проверка наличия ключей
+        if ac not in B or ab not in B or ac not in C or ab not in C:
+            continue
+        
+        # ИСПРАВЛЕНИЕ: убираем .values, так как это уже numpy arrays
+        act = B[ac] 
+        err_b = np.abs(act - B[ab])
+        err_c = np.abs(act - C[ab])
+        
+        m = ~(np.isnan(err_b) | np.isnan(err_c))
+        d = err_b[m] - err_c[m]
+        
+        row = {"target": t, "n": int(m.sum()),
+               "median_gain": float(np.median(d)) if len(d) else float("nan"),
+               "W": float("nan"), "p": float("nan")}
+               
+        if len(d) >= 10 and not np.allclose(d, 0):
+            try:
+                stat, p = wilcoxon(d, alternative="greater")
+                row["W"], row["p"] = float(stat), float(p)
+            except ValueError:
+                # Wilcoxon может упасть, если все разницы равны 0 или слишком мало данных
+                pass
+                
+        rows.append(row)
+    return rows
+
+
+# ---------------------------------------------------------------------------
+# Основной сценарий
+# ---------------------------------------------------------------------------
+
 def main():
-    parser = argparse.ArgumentParser(description="Compare ML methods with honest CV")
+    parser = argparse.ArgumentParser(description="Compare ML methods with honest group CV")
     parser.add_argument("--input", default=str(PROJECT_ROOT / "export" / "training_data.csv"))
     parser.add_argument("--outdir", default=str(PROJECT_ROOT / "export" / "comparison"))
-    parser.add_argument("--targets", help="Comma-separated subset of targets")
-    parser.add_argument("--features", help="Comma-separated subset of features")
+    parser.add_argument("--targets")
+    parser.add_argument("--features")
     parser.add_argument("--splits", type=int, default=5)
-    parser.add_argument("--models", help="Comma-separated model names (default: all)")
-    parser.add_argument("--quick", action="store_true", help="Smaller hyperparameter grids")
-    parser.add_argument("--no-save-oof", dest="save_oof", action="store_false", default=True,
-                        help="Не сохранять out-of-fold предсказания (oof_predictions.csv)")
-    parser.add_argument("--no-figures", dest="make_figures", action="store_false", default=True,
-                        help="Не вызывать plot_comparison.py после сравнения")
+    parser.add_argument("--models")
+    parser.add_argument("--quick", action="store_true")
+    parser.add_argument("--no-groups", dest="use_groups", action="store_false", default=True,
+                        help="Стратифицированная CV без группировки (контрольная схема)")
+    parser.add_argument("--drop-full-duplicates", dest="drop_full_dups",
+                        action="store_true", default=False,
+                        help="Удалить полные дубликаты (признаки+цели) — вероятный двойной ввод")
+    parser.add_argument("--no-save-oof", dest="save_oof", action="store_false", default=True)
+    parser.add_argument("--no-figures", dest="make_figures", action="store_false", default=True)
     args = parser.parse_args()
 
     outdir = Path(args.outdir)
@@ -304,32 +396,51 @@ def main():
     if feature_order != sorted(feature_order):
         feature_order = sorted(feature_order)
         X = X[feature_order]
+    X = X.reset_index(drop=True)
+    y = y.reset_index(drop=True)
+
+    groups, full_dup_mask, info = audit_duplicates(X, y)
+    print(f"\n   Аудит данных: {info['n_samples']} наблюдений, "
+          f"{info['n_recipes']} уникальных рецептур; "
+          f"рецептур с повторными испытаниями {info['n_repeated']} "
+          f"(макс. {info['max_repeats']} повторов); "
+          f"полных дубликатов {info['n_full_duplicates']}")
+    if args.drop_full_dups and info["n_full_duplicates"] > 0:
+        keep = ~full_dup_mask
+        X, y = X[keep].reset_index(drop=True), y[keep].reset_index(drop=True)
+        groups, _, info = audit_duplicates(X, y)
+        print(f"   ⚠️ Удалено полных дубликатов: {int((~keep).sum())} "
+              f"(осталось {info['n_samples']})")
 
     registry = build_registry(quick=args.quick)
     if args.models:
         wanted = args.models.split(",")
         registry = {k: v for k, v in registry.items() if k in wanted}
 
-    print(f"\n🔬 Comparing {len(registry)} methods on {len(X)} samples, "
-          f"{len(feature_order)} features, {len(target_order)} targets")
-    print(f"   Honest {args.splits}-fold StratifiedCV (tuning inside each fold)\n")
+    scheme = (f"GroupKFold({args.splits}) по рецептурам" if args.use_groups
+              else f"StratifiedKFold({args.splits})")
+    print(f"\n🔬 Comparing {len(registry)} methods on {len(X)} samples "
+          f"({info['n_recipes']} рецептур), {len(feature_order)} features, "
+          f"{len(target_order)} targets")
+    print(f"   Валидация: {scheme}; импутация/масштабирование/подбор — внутри фолдов\n")
 
     rows = []
-    # OOF-предсказания всех моделей — сырьё для графиков в статье
-    # (pred_vs_actual, остатки, сравнение «модель A vs модель B», т.п.)
     oof_frames = {}
     for name, (pipe, _grid) in registry.items():
         t0 = time.time()
         try:
             for j, target in enumerate(target_order):
                 y_col = y.iloc[:, j].values.astype(float)
-                oof, _ = honest_cv_predict(pipe, _grid, X, y_col, n_splits=args.splits)
+                oof, _ = honest_cv_predict(pipe, _grid, X, y_col,
+                                           groups=groups if args.use_groups else None,
+                                           n_splits=args.splits)
                 m = compute_metrics(y_col, oof)
                 if m is None:
                     continue
                 rows.append({"model": name, "target": target, **m})
-                store = oof_frames.setdefault(name, {"actual": y_col})
-                store[target] = oof
+                store = oof_frames.setdefault(name, {})
+                store[f"actual_{target}"] = y_col
+                store[f"oof_{target}"] = oof
                 print(f"   {name:15s} | {target:18s} | R²={m['r2']: .4f} | "
                       f"RMSE={m['rmse']:.4f} | MAE={m['mae']:.4f} "
                       f"{TARGET_UNITS.get(target, '')}")
@@ -355,7 +466,6 @@ def main():
         pd.concat(oof_rows, ignore_index=True).to_csv(oof_path, index=False)
         print(f"\n📦 OOF-предсказания: {oof_path}")
 
-    # --- Рейтинг: средняя ранговая позиция по R² среди целей ---
     pivot = df.pivot(index="model", columns="target", values="r2")
     rank_by_target = pivot.rank(axis=0, ascending=False)
     rating = rank_by_target.mean(axis=1).sort_values()
@@ -366,18 +476,21 @@ def main():
 
     report = []
     report.append("# Сравнение методов машинного обучения\n")
-    report.append(f"- Данные: `{args.input}` ({len(X)} образцов, {len(feature_order)} признаков)")
-    report.append(f"- Валидация: честный {args.splits}-fold StratifiedCV "
-                  "(импутация, масштабирование и подбор гиперпараметров — внутри каждого фолда)")
+    report.append(f"- Данные: `{args.input}` — {info['n_samples']} наблюдений, "
+                  f"{info['n_recipes']} уникальных рецептур "
+                  f"(повторные испытания у {info['n_repeated']}, "
+                  f"макс. {info['max_repeats']} повторов)")
+    report.append(f"- Валидация: {scheme}; вся предобработка и подбор "
+                  "гиперпараметров — внутри обучающих фолдов")
     report.append(f"- Целевые переменные: {', '.join(target_order)}\n")
 
     report.append("## Сводная таблица (R² по целям)\n")
     report.append(pivot.round(4).to_markdown())
     report.append("")
 
-    report.append("## Средний R² / RMSE / MAE по целям\n")
-    agg = df.groupby("model").agg(mean_r2=("r2", "mean"), mean_rmse=("rmse", "mean"),
-                                  mean_mae=("mae", "mean")).sort_values("mean_r2", ascending=False)
+    report.append("## Средний R² по целям\n")
+    agg = df.groupby("model").agg(mean_r2=("r2", "mean")).sort_values(
+        "mean_r2", ascending=False)
     report.append(agg.round(4).to_markdown())
     report.append("")
 
@@ -396,8 +509,22 @@ def main():
     report.append("")
 
     report.append("## Итоговый победитель\n")
-    report.append(f"**Лучший метод по совокупности критериев** (средний ранг): `{best_model_name}`; "
-                  f"лучший по среднему R²: `{best_overall}`.\n")
+    report.append(f"**Лучший метод по совокупности критериев** (средний ранг): "
+                  f"`{best_model_name}`; лучший по среднему R²: `{best_overall}`.\n")
+
+    sig_rows = paired_significance(oof_frames, BASELINE, best_model_name, target_order)
+    if sig_rows:
+        df_sig = pd.DataFrame(sig_rows)
+        df_sig["p_holm"] = holm_adjust(df_sig["p"].values)
+        df_sig["sig_0.05"] = df_sig["p_holm"] < 0.05
+        report.append("## Статистическая значимость (Уилкоксон, поправка Холма)\n")
+        report.append(f"Парный односторонний критерий по абсолютным OOF-ошибкам: "
+                      f"`{best_model_name}` против `{BASELINE}`; "
+                      f"поправка Холма на {len(df_sig)} сравнения. "
+                      f"median_gain — медианное снижение абсолютной ошибки "
+                      f"(в единицах показателя).\n")
+        report.append(df_sig.round(5).to_markdown(index=False))
+        report.append("")
 
     report.append("## Ограничения и перспективы методов\n")
     for name in registry:
@@ -408,31 +535,36 @@ def main():
         report.append(f"- 🚀 Перспективы: {PROSPECTS.get(name, '—')}\n")
 
     report.append("## Практические рекомендации\n")
-    report.append("1. Для продактив-предсказания использовать модель-победителя, "
-                  "но проверять её на временном/технологическом holdout.")
-    report.append("2. GaussianProc держать как инструмент оценки неопределённости "
-                  "(интервалы ±σ) для планирования новых лабораторных испытаний.")
-    report.append("3. ElasticNet/RF importance — для сокращения числа испытаний "
-                  "(исключение незначимых фракций щебня).")
-    report.append("4. При росте базы >1000 образцов перегрузить сравнение: "
-                  "ожидается выход HistGB/GBM в лидеры.")
-    report.append("5. Стекинг (Ridge meta-learner поверх RF+GBM+GP) — следующий шаг "
-                  "для выигрыша 0.02–0.05 R² без сбора новых данных.")
+    report.append("1. Для прогнозирования — модель-победитель (групповая CV); "
+                  "дополнительно проверить на временном/технологическом holdout.")
+    report.append("2. GaussianProc — инструмент неопределенности (±σ) для планирования "
+                  "новых лабораторных испытаний.")
+    report.append("3. Важность признаков — отдельным скриптом analyze_features.py "
+                  "(permutation importance на контрольных фолдах).")
+    report.append("4. При росте базы >1000 образцов повторить сравнение: ожидается "
+                  "выход HistGB/GBM в лидеры.")
+    report.append("5. Следующий шаг — стекинг (линейный мета-обучатель поверх "
+                  "лучших ансамблей и GP).")
 
     md_path = outdir / "comparison_report.md"
     md_path.write_text("\n".join(report), encoding="utf-8")
 
-    # --- Финальная модель-победитель, обученная на всех данных ---
     print("\n🎓 Training FINAL winner model on ALL data...")
     pipe, grid = registry[best_model_name]
-    final_rows = []
     final_export = {"model_type": best_model_name, "feature_order": feature_order,
-                    "target_order": target_order, "per_target": {}}
+                    "target_order": target_order, "per_target": {},
+                    "cv_scheme": scheme, "n_recipes": info["n_recipes"]}
+    g_arr = np.asarray(groups) if args.use_groups else None
     for j, target in enumerate(target_order):
         y_col = y.iloc[:, j].values.astype(float)
-        mask = ~np.isnan(y_col)
-        gs = GridSearchCV(clone(pipe), grid, cv=args.splits, scoring="r2", n_jobs=1)
-        gs.fit(X[mask], y_col[mask])
+        idx = np.where(~np.isnan(y_col))[0]
+        if g_arr is not None and len(np.unique(g_arr[idx])) >= args.splits:
+            cv_final = list(GroupKFold(args.splits).split(
+                X.iloc[idx], y_col[idx], g_arr[idx]))
+        else:
+            cv_final = args.splits
+        gs = GridSearchCV(clone(pipe), grid, cv=cv_final, scoring="r2", n_jobs=1)
+        gs.fit(X.iloc[idx], y_col[idx])
         final_export["per_target"][target] = {
             "best_params": {k: str(v) for k, v in gs.best_params_.items()},
             "cv_r2": float(gs.best_score_),
@@ -449,19 +581,14 @@ def main():
     print(f"💾 Best model spec: {json_path}")
     print("=" * 80)
 
-    # --- Графики для статьи (R²-тепловые карты, pred-vs-actual, остатки и т.д.) ---
     if args.make_figures:
         try:
             import plot_comparison
-            plot_comparison.main([
-                "--indir", str(outdir),
-                "--data", args.input,
-            ])
+            plot_comparison.main(["--indir", str(outdir), "--data", args.input])
         except SystemExit:
             pass
         except Exception as e:
             print(f"⚠️  Генерация графиков не удалась: {e}")
-            print("   Запустите вручную: python python/plot_comparison.py")
 
     return 0
 

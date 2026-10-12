@@ -27,6 +27,8 @@ def main():
     
     # 3. Обучение модели на Python
     run_command("python python/compare_models.py")
+
+    run_command("python python/plot_comparison.py")
     
     run_command("go build -o lab.exe .")
     

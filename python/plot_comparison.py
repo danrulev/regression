@@ -66,7 +66,7 @@ plt.rcParams.update({
 
 TARGET_LABELS = {
     "max_density": "Макс. плотность",
-    "bulk_density": "Плотность скелета",
+    "bulk_density": "Объемная плотность",
     "rut_depth_mm": "Глубина колеи",
     "water_resistance": "Водостойкость",
 }
@@ -145,7 +145,7 @@ def plot_heatmaps(df: pd.DataFrame, outdir: Path) -> None:
                 if not np.isnan(v):
                     ax.text(j, i, fmt.format(v), ha="center", va="center", fontsize=9,
                             color="black")
-        title = "Качество моделей (R², честный CV)" if "r2" in name else "Ошибка моделей (RMSE, честный CV)"
+        title = "Качество моделей (R²)" if "r2" in name else "Ошибка моделей (RMSE)"
         ax.set_title(title)
         fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
         save(fig, outdir, name)
@@ -158,7 +158,7 @@ def plot_mean_r2_bar(df: pd.DataFrame, outdir: Path) -> None:
     bars = ax.barh(agg.index, agg.values, color=colors)
     for b, v in zip(bars, agg.values):
         ax.text(v + 0.005, b.get_y() + b.get_height() / 2, f"{v:.3f}", va="center", fontsize=9)
-    ax.set_xlabel("Средний R² по всем целям (честный CV)")
+    ax.set_xlabel("Средний R² по всем целям")
     ax.set_title("Сравнение методов машинного обучения")
     ax.axvline(0, color="grey", lw=0.8)
     ax.set_xlim(min(-0.05, agg.min() - 0.05), min(1.0, max(agg.max() + 0.05, 0.05)))
@@ -178,18 +178,17 @@ def _pred_actual_stats(yt, yp):
     return r2, rmse, mae
 
 
-def plot_pred_vs_actual(oof: pd.DataFrame, best_model: str, outdir: Path,
-                        fname: str = "pred_vs_actual_best.png",
-                        suptitle: str | None = None) -> None:
-    targets = [c for c in oof.columns if c != "actual"]
+def plot_pred_vs_actual(oof, best_model, outdir, fname="pred_vs_actual_best.png",
+                        suptitle=None):
+    targets = _targets_of(oof)
     n = len(targets)
     cols = min(n, 2)
     rows = int(np.ceil(n / cols))
     fig, axes = plt.subplots(rows, cols, figsize=(5.5 * cols, 5 * rows), squeeze=False)
     for k, t in enumerate(targets):
         ax = axes[k // cols][k % cols]
-        y_true = oof["actual"].values
-        y_pred = oof[t].values
+        y_true = oof[f"actual_{t}"].values
+        y_pred = oof[f"oof_{t}"].values
         m = ~(np.isnan(y_true) | np.isnan(y_pred))
         yt, yp = y_true[m], y_pred[m]
         r2, rmse, mae = _pred_actual_stats(yt, yp)
@@ -210,18 +209,17 @@ def plot_pred_vs_actual(oof: pd.DataFrame, best_model: str, outdir: Path,
         ax.set_title(f"{label_of(t)}\nR²={r2:.3f} | RMSE={rmse:.3f} {unit} | MAE={mae:.3f} {unit}")
         ax.legend(fontsize=8, loc="upper left")
         ax.grid(alpha=0.3)
-    fig.suptitle(suptitle or f"Предсказание vs Факт — лучшая модель: {best_model} (out-of-fold CV)",
-                 y=1.001)
+    fig.suptitle(suptitle or f"Предсказание vs Факт — {best_model} (out-of-fold CV)", y=1.001)
     for j in range(n, rows * cols):
         axes[j // cols][j % cols].axis("off")
     save(fig, outdir, fname)
 
 
-def plot_residuals(oof: pd.DataFrame, best_model: str, outdir: Path) -> None:
-    targets = [c for c in oof.columns if c != "actual"]
+def plot_residuals(oof, best_model, outdir):
+    targets = _targets_of(oof)
     fig, axes = plt.subplots(len(targets), 1, figsize=(8, 2.6 * len(targets)), squeeze=False)
     for i, t in enumerate(targets):
-        res = (oof["actual"] - oof[t]).dropna()
+        res = (oof[f"actual_{t}"] - oof[f"oof_{t}"]).dropna()
         ax = axes[i][0]
         ax.hist(res, bins=30, color="#1565c0", alpha=0.75, edgecolor="white")
         ax.axvline(0, color="red", ls="--", lw=1.2)
@@ -233,7 +231,31 @@ def plot_residuals(oof: pd.DataFrame, best_model: str, outdir: Path) -> None:
     fig.tight_layout()
     save(fig, outdir, "residuals_best.png")
 
-
+def plot_top_models_pred_vs_actual(oof_all, top_models, target, outdir):
+    by_model = _oof_by_model(oof_all)
+    models = [m for m in top_models if m in by_model and f"oof_{target}" in by_model[m].columns]
+    if not models:
+        return
+    fig, axes = plt.subplots(1, len(models), figsize=(4.6 * len(models), 4.6), squeeze=False)
+    actual = by_model[models[0]][f"actual_{target}"].values
+    lo, hi = np.nanmin(actual), np.nanmax(actual)
+    pad = (hi - lo) * 0.06 or 1.0
+    for ax, m in zip(axes[0], models):
+        yp = by_model[m][f"oof_{target}"].values
+        mask = ~(np.isnan(actual) | np.isnan(yp))
+        yt, p = actual[mask], yp[mask]
+        r2, rmse, mae = _pred_actual_stats(yt, p)
+        ax.plot([lo - pad, hi + pad], [lo - pad, hi + pad], "r--", lw=1)
+        ax.scatter(yt, p, s=16, alpha=0.65, color=model_color(m), edgecolors="none")
+        ax.set_xlim(lo - pad, hi + pad)
+        ax.set_ylim(lo - pad, hi + pad)
+        ax.set_xlabel("Факт")
+        ax.set_ylabel("Предсказание (CV)")
+        ax.set_title(f"{m}\nR²={r2:.3f} | RMSE={rmse:.3f} | MAE={mae:.3f}")
+        ax.grid(alpha=0.3)
+    fig.suptitle(f"Сравнение моделей по цели «{label_of(target)}» (out-of-fold CV)")
+    fig.tight_layout()
+    save(fig, outdir, f"top_models_pred_vs_actual_{target}.png")
 def plot_target_distributions(df_data: pd.DataFrame, targets: list, outdir: Path) -> None:
     fig, axes = plt.subplots(1, len(targets), figsize=(4 * len(targets), 3.4))
     axes = np.atleast_1d(axes)
@@ -246,7 +268,7 @@ def plot_target_distributions(df_data: pd.DataFrame, targets: list, outdir: Path
         ax.text(0.03, 0.95, f"μ={vals.mean():.3f}\nσ={vals.std():.3f}\nn={len(vals)}",
                 transform=ax.transAxes, va="top", fontsize=9,
                 bbox=dict(fc="white", alpha=0.7, ec="grey"))
-    fig.suptitle("Распределения целевых свойств (весь датасет)")
+    fig.suptitle("Распределения значений целевых свойств")
     fig.tight_layout()
     save(fig, outdir, "target_distributions.png")
 
@@ -271,7 +293,7 @@ def plot_metrics_grouped_bar(df: pd.DataFrame, outdir: Path) -> None:
     ax.axhline(0, color="black", lw=0.8)
     ax.set_xticks(x)
     ax.set_xticklabels(pivot.index, rotation=35, ha="right")
-    ax.set_ylabel("R² (честный CV)")
+    ax.set_ylabel("R²")
     ax.set_title("Точность моделей по целевым свойствам")
     ax.legend(fontsize=9)
     ax.grid(axis="y", alpha=0.3)
@@ -307,9 +329,8 @@ def plot_mae_rmse_scatter(df: pd.DataFrame, outdir: Path) -> None:
                    edgecolor="black", linewidth=0.5, label=m, alpha=0.9)
     lim = max(df["rmse"].max(), df["mae"].max()) * 1.1
     ax.plot([0, lim], [0, lim], "k--", lw=0.9, label="RMSE = MAE (нет выбросов)")
-    ax.set_xlabel("MAE (средняя абсолютная ошибка)")
-    ax.set_ylabel("RMSE (корень из среднеквадратичной)")
-    ax.set_title("Компромисс MAE ↔ RMSE (чем выше точка над линией, тем сильнее выбросы)")
+    ax.set_xlabel("MAE")
+    ax.set_ylabel("RMSE")
     ax.legend(fontsize=8, loc="upper left", ncol=2)
     ax.grid(alpha=0.3)
     save(fig, outdir, "mae_rmse_scatter.png")
@@ -318,13 +339,11 @@ def plot_mae_rmse_scatter(df: pd.DataFrame, outdir: Path) -> None:
 # ---------------------------------------------------------------------------
 # 10–11. Прямое сравнение лучших моделей по OOF
 # ---------------------------------------------------------------------------
+def _targets_of(frame: pd.DataFrame) -> list:
+    return [c[len("oof_"):] for c in frame.columns if c.startswith("oof_")]
 
 def _oof_by_model(oof_all: pd.DataFrame) -> dict:
-    out = {}
-    for name, sub in oof_all.groupby("model"):
-        targets = [c for c in sub.columns if c not in ("model", "actual")]
-        out[name] = sub[["actual"] + targets].reset_index(drop=True)
-    return out
+    return {name: sub.reset_index(drop=True) for name, sub in oof_all.groupby("model")}
 
 
 def plot_top_models_pred_vs_actual(oof_all: pd.DataFrame, top_models: list,
@@ -356,10 +375,10 @@ def plot_top_models_pred_vs_actual(oof_all: pd.DataFrame, top_models: list,
     save(fig, outdir, f"top_models_pred_vs_actual_{target}.png")
 
 
-def plot_residual_density(oof_all: pd.DataFrame, top_models: list, outdir: Path) -> None:
-    """Плотности нормализованных остатков: у хорошей модели пик у нуля и «тонкие хвосты»."""
+def plot_residual_density(oof_all, top_models, outdir):
     by_model = _oof_by_model(oof_all)
-    targets = sorted({t for m in by_model.values() for t in m.columns if t != "actual"})
+    targets = sorted({c[len("oof_"):] for sub in by_model.values()
+                      for c in sub.columns if c.startswith("oof_")})
     models = [m for m in top_models if m in by_model]
     if not models:
         return
@@ -367,12 +386,12 @@ def plot_residual_density(oof_all: pd.DataFrame, top_models: list, outdir: Path)
     for ax, t in zip(axes[0], targets):
         for m in models:
             sub = by_model[m]
-            if t not in sub.columns:
+            if f"oof_{t}" not in sub.columns:
                 continue
-            res = (sub["actual"] - sub[t]).dropna().values
+            res = (sub[f"actual_{t}"] - sub[f"oof_{t}"]).dropna().values
             if len(res) < 10 or np.std(res) == 0:
                 continue
-            z = (res - res.mean()) / res.std()  # нормализуем: цели в разных масштабах
+            z = (res - res.mean()) / res.std()
             xs = np.linspace(np.quantile(z, 0.005), np.quantile(z, 0.995), 200)
             ax.plot(xs, gaussian_kde(z)(xs), color=model_color(m), lw=1.6, label=m)
         ax.axvline(0, color="black", ls="--", lw=0.9)
@@ -381,7 +400,7 @@ def plot_residual_density(oof_all: pd.DataFrame, top_models: list, outdir: Path)
         ax.set_ylabel("Плотность")
         ax.grid(alpha=0.3)
     axes[0][0].legend(fontsize=8, loc="upper right")
-    fig.suptitle("Форма распределения ошибок лучших моделей (идеал — дельта у нуля)")
+    fig.suptitle("Форма распределения ошибок лучших моделей")
     fig.tight_layout()
     save(fig, outdir, "residual_density_top.png")
 
@@ -586,10 +605,9 @@ def main(argv=None) -> int:
         if best_model not in set(oof_all["model"]):
             best_model = oof_all["model"].iloc[0]
         sub = oof_all[oof_all.model == best_model].reset_index(drop=True)
-        targets = [c for c in sub.columns if c not in ("model", "actual")]
-        plot_pred_vs_actual(sub[["actual"] + targets], best_model, outdir)
-        plot_residuals(sub[["actual"] + targets], best_model, outdir)
-        for t in targets:
+        plot_pred_vs_actual(sub, best_model, outdir)
+        plot_residuals(sub, best_model, outdir)
+        for t in _targets_of(sub):
             plot_top_models_pred_vs_actual(oof_all, top3, t, outdir)
         plot_residual_density(oof_all, top3, outdir)
     else:
