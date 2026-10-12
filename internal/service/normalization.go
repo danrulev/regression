@@ -12,7 +12,7 @@ import (
 	"sort"
 )
 
-const includeReciprocalRatio = false
+const includeReciprocalRatio = true
 
 type NormParams struct {
 	FeatureName string  `json:"feature_name"`

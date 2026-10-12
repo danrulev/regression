@@ -18,6 +18,12 @@
       "std": 13.207401070897664,
       "method": "zscore"
     },
+    "bitumen_filler_ratio": {
+      "feature_name": "bitumen_filler_ratio",
+      "mean": 1.0576129492393145,
+      "std": 0.33232237150074734,
+      "method": "zscore"
+    },
     "dust_binder_ratio": {
       "feature_name": "dust_binder_ratio",
       "mean": 0.9144612990468549,
@@ -133,6 +139,7 @@
     "bitumen_agg_ratio",
     "bitumen_content",
     "bitumen_content_sq",
+    "bitumen_filler_ratio",
     "dust_binder_ratio",
     "filler_content",
     "modifier_content",

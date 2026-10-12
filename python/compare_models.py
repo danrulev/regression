@@ -8,10 +8,13 @@ compare_models.py — сравнительный эксперимент мето
 Флаг --no-groups переключает на стратифицированную схему (контрольная оценка
 смещения от повторов). Флаг --drop-full-duplicates удаляет полностью
 идентичные строки (вероятный двойной ввод) с отчетом о числе удаленных.
+Флаг --remove-outliers включает IQR-фильтр (1.5×IQR) по целевой переменной,
+применяемый СТРОГО внутри обучающих фолдов.
 
-Участники (14 конфигураций): Ridge, PLS, ElasticNet, DecisionTree,
-RandomForest, ExtraTrees, GBM, HistGB, SVR (RBF), SVR (RBF, log-цель),
-KNN, MLP, MLP (стандартизованная цель), GaussianProcess.
+Участники (15 конфигураций): Ridge, PLS, PLS-VIP (VIP-guided feature selection),
+ElasticNet, DecisionTree, RandomForest, ExtraTrees, GBM, HistGB,
+SVR (RBF), SVR (RBF, log-цель), KNN, MLP, MLP (стандартизованная цель),
+GaussianProcess.
 """
 import argparse
 import json
@@ -23,7 +26,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon
-from sklearn.base import clone
+from sklearn.base import clone, BaseEstimator, RegressorMixin
 from sklearn.cross_decomposition import PLSRegression
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.ensemble import (
@@ -53,6 +56,116 @@ from utils.data_loader import load_training_data_raw, TARGET_UNITS  # noqa: E402
 warnings.filterwarnings("ignore")
 RANDOM_STATE = 42
 BASELINE = "Linear_Ridge"
+
+
+# ---------------------------------------------------------------------------
+# Спец-обёртки: outlier removal и PLS-VIP
+# ---------------------------------------------------------------------------
+
+class OutlierRemovingRegressor(BaseEstimator, RegressorMixin):
+    """Удаляет выбросы по IQR-правилу по y СТРОГО в момент fit (только train-фолд).
+
+    Никакой утечки: выбросы определяются по обучающей подвыборке и не влияют
+    на тестовые наблюдения. Порог по умолчанию — 1.5*IQR (классика Тьюки).
+    """
+
+    def __init__(self, estimator=None, iqr_mult=1.5):
+        self.estimator = estimator
+        self.iqr_mult = iqr_mult
+
+    def fit(self, X, y):
+        y_arr = np.asarray(y).ravel()
+        q1, q3 = np.percentile(y_arr, [25, 75])
+        iqr = q3 - q1
+        lo = q1 - self.iqr_mult * iqr
+        hi = q3 + self.iqr_mult * iqr
+        mask = (y_arr >= lo) & (y_arr <= hi)
+
+        idx = np.where(mask)[0]
+        if hasattr(X, "iloc"):
+            X_clean = X.iloc[idx]
+        else:
+            X_clean = X[idx]
+        y_clean = y_arr[idx]
+
+        self.estimator_ = clone(self.estimator)
+        self.estimator_.fit(X_clean, y_clean)
+        self.n_outliers_ = int((~mask).sum())
+        self.n_train_used_ = int(mask.sum())
+        return self
+
+    def predict(self, X):
+        return self.estimator_.predict(X)
+
+
+class PLSVIPRegressor(BaseEstimator, RegressorMixin):
+    """PLS с отбором признаков на основе VIP-скоринга (VIP > threshold).
+
+    Вся логика — внутри fit: сначала preliminary PLS на всех признаках,
+    затем отбор, затем финальный PLS на подмножестве. Применяется внутри
+    обучающего фолда — то есть никакой утечки отбор признаков не даёт.
+    """
+
+    def __init__(self, n_components=5, prelim_components=5,
+                 vip_threshold=0.8, scale=False):
+        self.n_components = n_components
+        self.prelim_components = prelim_components
+        self.vip_threshold = vip_threshold
+        self.scale = scale
+
+    @staticmethod
+    def _calc_vip(pls):
+        t = pls.x_scores_
+        w = pls.x_weights_
+        q = pls.y_loadings_
+        p, h = w.shape
+        vips = np.zeros(p)
+
+        # s_j = (t_j^T t_j) * (q_j^T q_j) — вклад j-й компоненты
+        s = np.diag(t.T @ t @ q.T @ q).astype(float).ravel()  # shape (h,)
+        total_s = float(np.sum(s))
+        if total_s <= 0:
+            return np.ones(p)
+
+        w_norm = np.linalg.norm(w, axis=0)                    # shape (h,)
+        w_norm = np.where(w_norm < 1e-12, 1e-12, w_norm)
+
+        for i in range(p):
+            weight = (w[i, :] / w_norm) ** 2                  # shape (h,)
+            vips[i] = float(np.sqrt(p * float(s @ weight) / total_s))
+        return vips
+
+    def fit(self, X, y):
+        X_arr = X.values if hasattr(X, "values") else np.asarray(X)
+        y_arr = np.asarray(y).ravel()
+        n_samples, n_features = X_arr.shape
+
+        n_prelim = max(1, min(self.prelim_components, n_features, n_samples - 1))
+        pls_prelim = PLSRegression(n_components=n_prelim, scale=self.scale)
+        pls_prelim.fit(X_arr, y_arr)
+        vips = self._calc_vip(pls_prelim)
+
+        mask = vips > self.vip_threshold
+        if int(mask.sum()) < 3:
+            # Fallback: не даём модели остаться без признаков
+            k = min(max(3, n_features // 2), n_features)
+            top = np.argsort(vips)[::-1][:k]
+            mask = np.zeros_like(vips, dtype=bool)
+            mask[top] = True
+
+        self.selected_mask_ = mask
+        X_sel = X_arr[:, mask]
+
+        n_comp = max(1, min(self.n_components, X_sel.shape[1], X_sel.shape[0] - 1))
+        self.pls_ = PLSRegression(n_components=n_comp, scale=self.scale)
+        self.pls_.fit(X_sel, y_arr)
+        self.n_components_ = n_comp
+        self.n_selected_ = int(mask.sum())
+        return self
+
+    def predict(self, X):
+        X_arr = X.values if hasattr(X, "values") else np.asarray(X)
+        return self.pls_.predict(X_arr[:, self.selected_mask_]).ravel()
 
 
 # ---------------------------------------------------------------------------
@@ -101,7 +214,7 @@ def _make_ty_pipeline(estimator, transformer=None):
 # Реестр моделей
 # ---------------------------------------------------------------------------
 
-def build_registry(quick: bool = False):
+def build_registry(quick: bool = False, remove_outliers: bool = False):
     reg = {}
 
     reg["Linear_Ridge"] = (
@@ -111,6 +224,14 @@ def build_registry(quick: bool = False):
     reg["PLS"] = (
         make_pre_pipeline(PLSRegression()),
         {"model__n_components": [3, 5, 7, 10]},
+    )
+    # NEW: PLS с VIP-guided feature selection
+    reg["PLS_VIP"] = (
+        make_pre_pipeline(PLSVIPRegressor(vip_threshold=0.8, prelim_components=5)),
+        {
+            "model__n_components": [3, 5, 7],
+            "model__vip_threshold": [0.8],
+        },
     )
     reg["ElasticNet"] = (
         make_pre_pipeline(ElasticNet(max_iter=5000, random_state=RANDOM_STATE)),
@@ -174,12 +295,28 @@ def build_registry(quick: bool = False):
         )),
         {},
     )
+
+    # Опциональная обёртка OutlierRemovingRegressor поверх всех пайплайнов
+    if remove_outliers:
+        wrapped = {}
+        for name, (pipe, grid) in reg.items():
+            new_grid = {f"estimator__{k}": v for k, v in grid.items()}
+            wrapper = OutlierRemovingRegressor(estimator=pipe, iqr_mult=1.5)
+            tf = getattr(pipe, "target_transformer", None)
+            if tf is not None:
+                # пробрасываем трансформер цели на внешний уровень, чтобы
+                # honest_cv_predict нашёл его через getattr
+                wrapper.target_transformer = tf
+            wrapped[name] = (wrapper, new_grid)
+        reg = wrapped
+
     return reg
 
 
 LIMITATIONS = {
     "Linear_Ridge": "Не улавливает нелинейность; чувствителен к выбросам и мультиколлинеарности.",
     "PLS": "Компоненты — абстрактные направления, физическая интерпретация весов затруднена; нелинейность не описывается.",
+    "PLS_VIP": "Отбор признаков может быть неустойчив при малой выборке; VIP-порог — внешний гиперпараметр.",
     "ElasticNet": "L1-часть нестабильно выбирает признаки при сильной корреляции сит.",
     "DecisionTree": "Кусочно-постоянные прогнозы, склонность к переобучению, нет экстраполяции.",
     "RandomForest": "Не экстраполирует за диапазон обучающих данных.",
@@ -197,6 +334,7 @@ LIMITATIONS = {
 PROSPECTS = {
     "Linear_Ridge": "Интерпретируемая базовая линия; компонент стекинга.",
     "PLS": "Преемственность с разработанной ранее моделью (VIP-скоринг); устойчив к мультиколлинеарности.",
+    "PLS_VIP": "Разреживание признаков с сохранением PLS-интерпретируемости; хорошо для деплоя.",
     "ElasticNet": "Разреженный отбор признаков перед сложными моделями.",
     "DecisionTree": "Прозрачные пороговые правила для технолога.",
     "RandomForest": "Анализ важности признаков; простой деплой.",
@@ -330,36 +468,32 @@ def paired_significance(oof_frames, baseline, candidate, target_order):
     rows = []
     if baseline not in oof_frames or candidate not in oof_frames:
         return rows
-    
+
     B, C = oof_frames[baseline], oof_frames[candidate]
-    
+
     for t in target_order:
         ac, ab = f"actual_{t}", f"oof_{t}"
-        
-        # Проверка наличия ключей
         if ac not in B or ab not in B or ac not in C or ab not in C:
             continue
-        
-        # ИСПРАВЛЕНИЕ: убираем .values, так как это уже numpy arrays
-        act = B[ac] 
+
+        act = B[ac]
         err_b = np.abs(act - B[ab])
         err_c = np.abs(act - C[ab])
-        
+
         m = ~(np.isnan(err_b) | np.isnan(err_c))
         d = err_b[m] - err_c[m]
-        
+
         row = {"target": t, "n": int(m.sum()),
                "median_gain": float(np.median(d)) if len(d) else float("nan"),
                "W": float("nan"), "p": float("nan")}
-               
+
         if len(d) >= 10 and not np.allclose(d, 0):
             try:
                 stat, p = wilcoxon(d, alternative="greater")
                 row["W"], row["p"] = float(stat), float(p)
             except ValueError:
-                # Wilcoxon может упасть, если все разницы равны 0 или слишком мало данных
                 pass
-                
+
         rows.append(row)
     return rows
 
@@ -382,6 +516,9 @@ def main():
     parser.add_argument("--drop-full-duplicates", dest="drop_full_dups",
                         action="store_true", default=False,
                         help="Удалить полные дубликаты (признаки+цели) — вероятный двойной ввод")
+    parser.add_argument("--remove-outliers", dest="remove_outliers",
+                        action="store_true", default=False,
+                        help="IQR-фильтр выбросов по y внутри обучающих фолдов (1.5*IQR)")
     parser.add_argument("--no-save-oof", dest="save_oof", action="store_false", default=True)
     parser.add_argument("--no-figures", dest="make_figures", action="store_false", default=True)
     args = parser.parse_args()
@@ -412,13 +549,15 @@ def main():
         print(f"   ⚠️ Удалено полных дубликатов: {int((~keep).sum())} "
               f"(осталось {info['n_samples']})")
 
-    registry = build_registry(quick=args.quick)
+    registry = build_registry(quick=args.quick, remove_outliers=args.remove_outliers)
     if args.models:
         wanted = args.models.split(",")
         registry = {k: v for k, v in registry.items() if k in wanted}
 
     scheme = (f"GroupKFold({args.splits}) по рецептурам" if args.use_groups
               else f"StratifiedKFold({args.splits})")
+    if args.remove_outliers:
+        scheme += "; IQR-фильтр (1.5×IQR) внутри обучающих фолдов"
     print(f"\n🔬 Comparing {len(registry)} methods on {len(X)} samples "
           f"({info['n_recipes']} рецептур), {len(feature_order)} features, "
           f"{len(target_order)} targets")
@@ -539,11 +678,13 @@ def main():
                   "дополнительно проверить на временном/технологическом holdout.")
     report.append("2. GaussianProc — инструмент неопределенности (±σ) для планирования "
                   "новых лабораторных испытаний.")
-    report.append("3. Важность признаков — отдельным скриптом analyze_features.py "
+    report.append("3. PLS_VIP — компактная интерпретируемая модель с отобранными "
+                  "по VIP признаками; удобна для деплоя на ограниченный вход.")
+    report.append("4. Важность признаков — отдельным скриптом analyze_features.py "
                   "(permutation importance на контрольных фолдах).")
-    report.append("4. При росте базы >1000 образцов повторить сравнение: ожидается "
+    report.append("5. При росте базы >1000 образцов повторить сравнение: ожидается "
                   "выход HistGB/GBM в лидеры.")
-    report.append("5. Следующий шаг — стекинг (линейный мета-обучатель поверх "
+    report.append("6. Следующий шаг — стекинг (линейный мета-обучатель поверх "
                   "лучших ансамблей и GP).")
 
     md_path = outdir / "comparison_report.md"
@@ -553,7 +694,8 @@ def main():
     pipe, grid = registry[best_model_name]
     final_export = {"model_type": best_model_name, "feature_order": feature_order,
                     "target_order": target_order, "per_target": {},
-                    "cv_scheme": scheme, "n_recipes": info["n_recipes"]}
+                    "cv_scheme": scheme, "n_recipes": info["n_recipes"],
+                    "remove_outliers": bool(args.remove_outliers)}
     g_arr = np.asarray(groups) if args.use_groups else None
     for j, target in enumerate(target_order):
         y_col = y.iloc[:, j].values.astype(float)
